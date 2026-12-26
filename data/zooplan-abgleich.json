@@ -1,5 +1,5 @@
 {
- "_hinweis": "Von Hand gepflegt. Fakten (Namen, Bereiche, Einschränkungen) aus dem Zooplan, Stand Oktober 2026. quelle: text = im Plan benannt, bild = nur abgebildet, Bestimmung unsicher. treffer: tier = Tier in OSM benannt, anlage = nur Gebäude/Anlage, fehlt = nichts gefunden. status: winter = im Winter evtl. eingeschränkt, umbau = Anlage soll umgestaltet werden (kann trotzdem offen sein).",
+ "_hinweis": "Von Hand gepflegt. Fakten (Namen, Bereiche, Einschränkungen) aus dem Zooplan, Stand Oktober 2026. quelle: text = im Plan benannt, bild = nur abgebildet, Bestimmung unsicher. treffer: tier = Tier in OSM benannt, anlage = nur Gebäude/Anlage, fehlt = nichts gefunden. status: winter = im Winter evtl. eingeschränkt, umbau = Anlage soll umgestaltet werden (kann trotzdem offen sein). blick: Aussichtspunkte und Eingänge aus OSM, an denen man das Tier vermutlich sieht.",
  "zooplan_stand": "2026-10",
  "tiere": [
   {
@@ -24,7 +24,10 @@
    "osm": [
     "way/22376948"
    ],
-   "hinweis": "Nur das Aquariumsgebäude ist erfasst"
+   "hinweis": "Nur das Aquariumsgebäude ist erfasst",
+   "blick": [
+    "node/9843307616"
+   ]
   },
   {
    "name": "Fische (Aquarium)",
@@ -37,7 +40,10 @@
     "way/49423490",
     "way/1072927395"
    ],
-   "hinweis": "Gebäude, Ringbecken und Panoramabecken erfasst, keine Arten"
+   "hinweis": "Gebäude, Ringbecken und Panoramabecken erfasst, keine Arten",
+   "blick": [
+    "node/9843307616"
+   ]
   },
   {
    "name": "Krokodile/Reptilien (Terrarium)",
@@ -48,7 +54,10 @@
    "osm": [
     "way/22376948"
    ],
-   "hinweis": "Art vor Ort bestimmen"
+   "hinweis": "Art vor Ort bestimmen",
+   "blick": [
+    "node/9843307616"
+   ]
   },
   {
    "name": "Koala",
@@ -58,6 +67,9 @@
    "treffer": "tier",
    "osm": [
     "way/22471868"
+   ],
+   "blick": [
+    "node/9843306194"
    ]
   },
   {
@@ -101,7 +113,10 @@
     "way/1498577952"
    ],
    "status": "winter",
-   "hinweis": "OSM nennt die Anlage, keine Arten"
+   "hinweis": "OSM nennt die Anlage, keine Arten",
+   "blick": [
+    "node/13723607632"
+   ]
   },
   {
    "name": "Schneeleopard",
@@ -153,6 +168,9 @@
    "treffer": "tier",
    "osm": [
     "way/22471874"
+   ],
+   "blick": [
+    "node/241111196"
    ]
   },
   {
@@ -164,7 +182,10 @@
    "osm": [
     "way/22471872"
    ],
-   "hinweis": "Lebt im Elefantentempel, nur das Gebäude ist erfasst"
+   "hinweis": "Lebt im Elefantentempel, nur das Gebäude ist erfasst",
+   "blick": [
+    "node/241111196"
+   ]
   },
   {
    "name": "Anoa",
@@ -229,6 +250,11 @@
    "treffer": "tier",
    "osm": [
     "way/22471859"
+   ],
+   "blick": [
+    "node/5974919385",
+    "node/5974919785",
+    "node/9498350314"
    ]
   },
   {
@@ -240,6 +266,10 @@
    "osm": [
     "way/22471852",
     "way/22471862"
+   ],
+   "blick": [
+    "node/5975177387",
+    "node/9498350314"
    ]
   },
   {
@@ -250,6 +280,10 @@
    "treffer": "tier",
    "osm": [
     "way/22471857"
+   ],
+   "blick": [
+    "node/5974919786",
+    "node/9498350314"
    ]
   },
   {
@@ -260,6 +294,10 @@
    "treffer": "tier",
    "osm": [
     "way/22471855"
+   ],
+   "blick": [
+    "node/5974965185",
+    "node/9498350314"
    ]
   },
   {
@@ -314,7 +352,10 @@
    "osm": [
     "way/35164022"
    ],
-   "status": "winter"
+   "status": "winter",
+   "blick": [
+    "node/5974954085"
+   ]
   },
   {
    "name": "Giraffe",
@@ -325,6 +366,12 @@
    "osm": [
     "way/22471837",
     "node/5974837585"
+   ],
+   "blick": [
+    "node/414731528",
+    "node/5974902385",
+    "node/3684207390",
+    "node/5974822685"
    ]
   },
   {
@@ -348,7 +395,12 @@
     "node/5974769290"
    ],
    "status": "winter",
-   "hinweis": "In OSM als Grevy-Zebra"
+   "hinweis": "In OSM als Grevy-Zebra",
+   "blick": [
+    "node/5974902385",
+    "node/3684207390",
+    "node/5974822685"
+   ]
   },
   {
    "name": "Säbelantilope",
@@ -360,7 +412,12 @@
     "node/13821063349"
    ],
    "status": "winter",
-   "hinweis": "Artname aus OSM"
+   "hinweis": "Artname aus OSM",
+   "blick": [
+    "node/5974902385",
+    "node/3684207390",
+    "node/5974822685"
+   ]
   },
   {
    "name": "Löwe",
@@ -370,6 +427,9 @@
    "treffer": "tier",
    "osm": [
     "way/22471850"
+   ],
+   "blick": [
+    "node/414731534"
    ]
   },
   {
@@ -413,7 +473,12 @@
     "node/13823198951"
    ],
    "status": "winter",
-   "hinweis": "Gazelle im Plan nur abgebildet, Artname aus OSM"
+   "hinweis": "Gazelle im Plan nur abgebildet, Artname aus OSM",
+   "blick": [
+    "node/5974902385",
+    "node/3684207390",
+    "node/5974822685"
+   ]
   },
   {
    "name": "Spitzmaulnashorn",
@@ -479,7 +544,10 @@
     "way/1360589172"
    ],
    "status": "winter",
-   "hinweis": "OSM nennt die Voliere, keine Arten"
+   "hinweis": "OSM nennt die Voliere, keine Arten",
+   "blick": [
+    "node/12595363976"
+   ]
   },
   {
    "name": "Meerschweinchen",

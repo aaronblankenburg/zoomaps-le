@@ -4,9 +4,9 @@
 
 Schwach sind nicht die Wege, sondern drei andere Dinge:
 
-1. **Blickpunkte.** OSM kennt Gehege, aber kaum, wo man das Tier sieht. Vorschläge aus Gehegerand und Weg bleiben Schätzungen, bis sie vor Ort geprüft sind. Zebra, Säbelantilope und Thomsongazelle sind nur Punkte mitten in der Savanne, 35 bis 61 m vom Weg.
+1. **Blickpunkte.** OSM kennt zehn Aussichtspunkte und mehrere Gebäudeeingänge, für die meisten Gehege aber nicht, wo man das Tier sieht. Vorschläge aus Gehegerand und Weg bleiben Schätzungen, bis sie vor Ort geprüft sind. Zebra, Säbelantilope und Thomsongazelle sind nur Punkte mitten in der Savanne, 35 bis 61 m vom Weg.
 2. **Aktueller Zustand.** Ob Tore offen sind und wo die Baustelle gerade sperrt, steht nicht verlässlich in OSM. Drei Besucherwege berühren die Baustelle. Fallen sie weg, bleiben trotzdem alle verorteten Tiere erreichbar.
-3. **Plätze.** Sechs Flächen haben nur einen Umriss. Ohne eigene Querverbindungen liefe die Route am Rand entlang und wäre zu lang, vor allem auf dem Platz vor dem Koala-Haus gleich hinter dem Eingang.
+3. **Plätze.** Sechs Flächen haben nur einen Umriss. Der Graph (Phase 2) ergänzt berechnete Querverbindungen. Bänke, Beete und Absperrungen, die nicht in OSM stehen, kennt er nicht.
 
 Gondwanaland ist innen überraschend gut erfasst (rund 1 km Wege), aber ohne Tierstandorte. Ein einzelnes Ziel am Eingang ist deshalb für das MVP richtig.
 
@@ -17,7 +17,8 @@ Nicht geprüft: ob die OSM-Lage mit der Wirklichkeit übereinstimmt. Das geht nu
 Wichtig für das MVP:
 
 - [ ] Standorte der fehlenden Tiere: Wellensittich, Husarenaffe, Meerschweinchen, Pudu, Streichelkral Pongoland, zweite Hirschart an den Waldgehegen
-- [ ] Besuchereingänge von Aquarium/Terrarium, Koala-Haus, Elefantentempel und Giraffenhaus
+- [ ] Brücke zwischen Arche und zentralem Platz (way/105928464, way/480367804): für Besucher offen? Gesperrt kostet sie bis zu 101 m Umweg
+- [ ] Besuchereingänge von Aquarium/Terrarium, Koala-Haus, Elefantentempel und Giraffenhaus: Stimmen die Eingänge aus OSM?
 - [ ] Baustelle: Welche der Wege 36328225, 36328226 und 643105876 sind offen?
 - [ ] Tore im Besuchernetz: offen, saisonal oder zu? Besonders die drei zwischen Okapi, Waldgehegen und Urwalddorf
 - [ ] Blickpunkte für Savannentiere und für große Gehege mit mehreren Einblicken (Menschenaffen, Elefant, Löwe, Tiger)

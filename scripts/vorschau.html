@@ -32,7 +32,7 @@
   text { font-size: 11px; fill: #33421f; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 3px; pointer-events: none; }
 </style>
 <header>
-  <h1>Datenvorschau Phase 1</h1>
+  <h1>Datenvorschau</h1>
   <div id="filter"></div>
 </header>
 <main><svg id="karte" role="img" aria-label="Wege und Gehege im Zoo Leipzig"></svg><div id="info" aria-live="polite"></div></main>
@@ -50,7 +50,7 @@ const linie = (c) => 'M' + c.map((p) => p.join(' ')).join('L');
 const EBENEN = [
   ['grenze', 'Zoogrenze', null], ['wasser', 'Wasser', '#c5dcec'], ['baustelle', 'Baustelle', '#f3d9a8'], ['gehege', 'Gehege', '#a9c37d'],
   ['gebaeude', 'Gebäude', '#dcd6cf'], ['gesperrt', 'Gesperrte Wege', '#8b8f8a'], ['zweifel', 'Zweifelsfälle', '#b7791f'],
-  ['besucher', 'Besucherwege (Farbe = Komponente)', FARBEN[0]], ['punkte', 'Tiere/WC als Punkt', '#6d8a45'], ['luecken', 'Lücken', '#d0006f'], ['namen', 'Namen', null],
+  ['besucher', 'Besucherwege (Farbe = Komponente)', FARBEN[0]], ['punkte', 'Tiere/WC als Punkt', '#6d8a45'], ['luecken', 'Lücken', '#d0006f'], ['sicht', 'Sichtpunkte (hohl = ungeprüft)', '#c2410c'], ['namen', 'Namen', null],
 ];
 const G = {};
 for (const [id, titel, f] of EBENEN) {
@@ -98,6 +98,9 @@ for (const l of D.luecken) {
   zeige(el('circle', { class: 'luecke', cx: l.a[0], cy: l.a[1], r: 6, 'pointer-events': 'all' }, G.luecken), l.text);
 }
 for (const k of D.kreuzungen) zeige(el('circle', { class: 'luecke', cx: k.a[0], cy: k.a[1], r: 4, 'pointer-events': 'all' }, G.luecken), k.text);
+for (const s of D.sichtpunkte) {
+  zeige(el('circle', { cx: s.a[0], cy: s.a[1], r: 2.5, fill: s.tags.geprueft ? '#c2410c' : '#fff', stroke: '#c2410c', 'stroke-width': 2 }, G.sicht), s.name, s.tags);
+}
 const start = el('circle', { cx: D.eingang[0], cy: D.eingang[1], r: 5, fill: '#111', stroke: '#fff' }, svg);
 zeige(start, 'Haupteingang');
 

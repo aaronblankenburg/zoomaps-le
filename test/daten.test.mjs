@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { haversine, imRing } from '../scripts/lib/geo.mjs';
+import { GONDWANALAND, begehbar, naechsteKante } from '../scripts/lib/graph.mjs';
+import { ladeOsm, punkt } from '../scripts/lib/osm.mjs';
+
+const lies = async (p) => JSON.parse(await readFile(new URL(`../data/${p}`, import.meta.url), 'utf8'));
+const graph = await lies('graph.json');
+const { tiere } = await lies('tiere.json');
+const { eingang, ausgang } = graph.meta;
+
+test('Kanten: Länge > 0, passt zur Geometrie, Knoten vorhanden, IDs eindeutig', () => {
+  assert.equal(new Set(graph.kanten.map((k) => k.id)).size, graph.kanten.length);
+  for (const k of graph.kanten) {
+    assert.ok(k.laenge > 0, k.id);
+    const m = k.geometrie.reduce((x, p, i) => (i ? x + haversine(k.geometrie[i - 1], p) : 0), 0);
+    assert.ok(Math.abs(m - k.laenge) < 0.02, k.id);
+    assert.deepEqual(graph.knoten[k.von], k.geometrie[0]);
+    assert.deepEqual(graph.knoten[k.nach], k.geometrie.at(-1));
+    assert.equal(k.gesperrt, 'grund' in k, k.id);
+  }
+});
+
+test('Tiere: Felder, eindeutige IDs, gültige Ziele', () => {
+  const ids = new Set(tiere.map((t) => t.id));
+  assert.equal(ids.size, tiere.length);
+  for (const t of tiere) {
+    assert.ok(['aktiv', 'winter', 'umbau', 'ohne_standort'].includes(t.status), t.id);
+    assert.ok(t.name && t.bereich && typeof t.hinweis === 'string', t.id);
+    if (t.ziel) assert.ok(ids.has(t.ziel) && t.sichtpunkte.length === 0, t.id);
+    else assert.equal(t.sichtpunkte.length === 0, t.status === 'ohne_standort', t.id);
+    for (const s of t.sichtpunkte) assert.equal(typeof s.geprueft, 'boolean', t.id);
+  }
+});
+
+test('Jeder Sichtpunkt: höchstens 30 m vom Weg, hin und zurück erreichbar', () => {
+  const hin = begehbar(graph, eingang), zumAusgang = begehbar(graph, ausgang, { rueckwaerts: true });
+  assert.ok(hin.has(ausgang));
+  for (const t of tiere) for (const s of t.sichtpunkte) {
+    const { abstand, kante } = naechsteKante(graph, [s.lon, s.lat]);
+    assert.ok(abstand <= 30, `${t.id}: ${abstand.toFixed(0)} m`);
+    assert.ok(hin.has(kante.von) && hin.has(kante.nach), `${t.id}: nicht erreichbar`);
+    assert.ok(zumAusgang.has(kante.nach) || zumAusgang.has(kante.von), `${t.id}: kein Weg zum Ausgang`);
+  }
+});
+
+test('Außer Gondwanaland liegt kein Ziel in der Halle', async () => {
+  const osm = await ladeOsm();
+  const halle = osm.way.get(GONDWANALAND).nodes.map((n) => punkt(osm, n));
+  for (const t of tiere) for (const s of t.sichtpunkte) assert.ok(!imRing([s.lon, s.lat], halle), t.id);
+});

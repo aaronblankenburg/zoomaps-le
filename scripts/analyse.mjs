@@ -2,8 +2,9 @@
 // Phase 1: wertet die abgelegten OSM-Rohdaten aus (ohne Netz) und schreibt
 //   data/REPORT.md, data/osm/zoo.geojson und vorschau/index.html
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { haversine, imRing, projiziere, schneideZu, schnitt, zuMeter } from './lib/geo.mjs';
-import { einstufung, ladeOsm, punkt, ringe } from './lib/osm.mjs';
+import { haversine, imRing, projiziere, schnitt, zuMeter } from './lib/geo.mjs';
+import { ladeOsm, punkt, ringe } from './lib/osm.mjs';
+import { ladeWege } from './lib/wege.mjs';
 
 const wurzel = new URL('../', import.meta.url);
 const osm = await ladeOsm();
@@ -12,42 +13,7 @@ const EINGANG = 2419480991; // entrance=main am Haupteingang
 const LUECKE_M = 5;
 const UMWEG_M = 25; // unter 5 m Luftlinie, aber mehr als das zu laufen = verdächtig
 
-const zoo = [...osm.relation.values()].find((r) => r.tags.tourism === 'zoo');
-const [grenze] = ringe(osm, zoo).map((r) => r.map((n) => punkt(osm, n)));
-
-// ---------- Wege zuschneiden ----------
-// Teilstück = { way, a, b, pa, pb, m }. Am Rand entstehen Schnittknoten "way:index:t".
-// Plätze können auch Multipolygone sein; ihr Außenumriss wirkt wie ein Way mit area=yes.
-const quellen = [...osm.way.values()].filter((w) => w.tags.highway).map((w) => ({ ...w, ref: `way/${w.id}` }));
-for (const r of osm.relation.values()) {
-  if (!r.tags.highway || r.tags.type !== 'multipolygon') continue;
-  for (const nodes of ringe(osm, r)) quellen.push({ id: r.id, ref: `relation/${r.id}`, nodes, tags: { ...r.tags, area: 'yes' } });
-}
-const wege = [];
-for (const way of quellen) {
-  const teile = [];
-  for (let i = 1; i < way.nodes.length; i++) {
-    const [a, b] = [way.nodes[i - 1], way.nodes[i]];
-    const [pa, pb] = [punkt(osm, a), punkt(osm, b)];
-    for (const [t0, t1] of schneideZu(pa, pb, grenze)) {
-      const auf = (t) => [pa[0] + t * (pb[0] - pa[0]), pa[1] + t * (pb[1] - pa[1])];
-      const s = {
-        a: t0 === 0 ? a : `${way.id}:${i}:${t0.toFixed(4)}`, b: t1 === 1 ? b : `${way.id}:${i}:${t1.toFixed(4)}`,
-        pa: auf(t0), pb: auf(t1),
-      };
-      s.m = haversine(s.pa, s.pb);
-      if (s.m > 0.01) teile.push(s);
-    }
-  }
-  if (!teile.length) continue;
-  const w = {
-    id: way.id, ref: way.ref, tags: way.tags, teile, klasse: einstufung(way.tags),
-    flaeche: way.tags.area === 'yes', m: teile.reduce((x, s) => x + s.m, 0),
-    geschnitten: teile.some((s) => typeof s.a === 'string' || typeof s.b === 'string') || teile.length < way.nodes.length - 1,
-  };
-  for (const s of teile) s.way = w;
-  wege.push(w);
-}
+const { wege, grenze, zoo } = ladeWege(osm);
 const linien = wege.filter((w) => !w.flaeche);
 
 // ---------- Graph-Hilfen ----------
@@ -408,6 +374,7 @@ const geojson = {
 await writeFile(new URL('data/osm/zoo.geojson', wurzel), JSON.stringify(geojson) + '\n');
 
 // ---------- Vorschau ----------
+const tiere = JSON.parse(await readFile(new URL('data/tiere.json', wurzel), 'utf8').catch(() => '{"tiere":[]}')).tiere;
 const xy = (p) => { const [x, y] = zuMeter(p); return [+x.toFixed(2), +(-y).toFixed(2)]; };
 const daten = {
   stand: osm.stand,
@@ -417,6 +384,9 @@ const daten = {
   })),
   luecken: luecken.map((l) => ({ a: xy(l.p), b: xy(l.punkt), text: `Lücke ${m1(l.abstand)} m: ${l.eigen.ref} → ${l.w.ref}` })),
   kreuzungen: kreuzungen.filter((k) => k.gleich).map((k) => ({ a: xy(k.p), text: `Kreuzung ohne Punkt: ${k.s.ref} × ${k.t.ref}` })),
+  sichtpunkte: tiere.flatMap((t) => t.sichtpunkte.map((s, i) => ({
+    a: xy([s.lon, s.lat]), name: t.name, tags: { id: t.id, punkt: i + 1, status: t.status, geprueft: s.geprueft, lat: s.lat, lon: s.lon },
+  }))),
   eingang: xy(pos.get(start)),
   komponenten: V.liste.map((k) => ({ m: Math.round(k.m), wege: k.wege.length })),
 };
