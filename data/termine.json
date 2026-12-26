@@ -1,0 +1,27 @@
+{
+"quelle": "https://www.zoo-leipzig.de/zoobesuch-planen/fuetterungen-kommentierungen/",
+"stand": "2026-12-26",
+"termine": [
+ { "zeit": "10:00", "name": "Pinguine", "art": ["K"], "ziel": "humboldtpinguin", "wo": "Pinguinküste" },
+ { "zeit": "10:15", "name": "Elefantenbaden", "art": ["K"], "ziel": "asiatischer-elefant", "wo": "Elefantentempel, Unterwassereinblick" },
+ { "zeit": "10:15", "name": "Amurtiger, danach Amurleoparden", "art": ["K"], "ziel": "amurtiger", "wo": "Tiger-Taiga, dann Leoparden-Tal" },
+ { "zeit": "10:30", "name": "Panoramabecken", "art": ["F", "K"], "ziel": "fische-aquarium", "wo": "Aquarium" },
+ { "zeit": "10:30", "name": "Robben", "art": ["K"], "ziel": "felsentribuene", "tier": "kalifornischer-seeloewe", "wo": "Felsentribüne" },
+ { "zeit": "11:00", "name": "Riesenotter", "art": ["F", "K"], "ziel": "riesenotter", "wo": "Gondwanaland" },
+ { "zeit": "11:30", "name": "Ringbecken", "art": ["F", "K"], "ziel": "fische-aquarium", "wo": "Aquarium, Obergeschoss" },
+ { "zeit": "12:00", "name": "Schneeleoparden", "art": ["K"], "ziel": "schneeleopard", "wo": "Hochgebirgslandschaft Himalaya" },
+ { "zeit": "13:15", "name": "Afrikanische Savannentiere", "art": ["K"], "ziel": "kiwara-lodge", "tier": "zebra", "wo": "Kiwara-Lodge" },
+ { "zeit": "13:15", "name": "Schuppentiere", "art": ["F"], "ziel": "schuppentier", "wo": "Elefantentempel, Untergeschoss" },
+ { "zeit": "13:30", "name": "Menschenaffen", "art": ["F", "K"], "ziel": "gorilla", "wo": "Pongoland, Außenanlage (genaue Stelle unbekannt), nur bei passendem Wetter" },
+ { "zeit": "13:30", "name": "Tiere im Terrarium", "art": ["K"], "ziel": "krokodile-reptilien-terrarium", "wo": "Terrarium" },
+ { "zeit": "13:30", "name": "Robben", "art": ["K"], "ziel": "felsentribuene", "tier": "kalifornischer-seeloewe", "wo": "Felsentribüne" },
+ { "zeit": "14:00", "name": "Afrikanische Raubtiere", "art": ["K"], "ziel": "loewe", "wo": "Löwensavanne" },
+ { "zeit": "14:00", "name": "Riesenotter", "art": ["F", "K"], "ziel": "riesenotter", "wo": "Gondwanaland" },
+ { "zeit": "14:30", "name": "Schabrackentapir", "art": ["K"], "ziel": "schabrackentapir", "wo": "Gondwanaland" },
+ { "zeit": "14:30", "name": "Pinguine", "art": ["K"], "ziel": "humboldtpinguin", "wo": "Pinguinküste" },
+ { "zeit": "15:00", "name": "Elefanten", "art": ["K"], "ziel": "asiatischer-elefant", "wo": "Elefantentempel" },
+ { "zeit": "15:30", "name": "Menschenaffen", "art": ["F", "K"], "ziel": "gorilla", "wo": "Pongoland, Außenanlage (genaue Stelle unbekannt), nur bei passendem Wetter" },
+ { "zeit": "15:30", "name": "Quallen", "art": ["K"], "ziel": "quallen", "wo": "Aquarium" },
+ { "zeit": "15:30", "name": "Robben", "art": ["K"], "ziel": "felsentribuene", "tier": "kalifornischer-seeloewe", "wo": "Felsentribüne" }
+]
+}
