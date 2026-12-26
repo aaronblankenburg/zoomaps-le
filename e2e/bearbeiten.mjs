@@ -12,7 +12,7 @@ import { haversine } from '../src/lib/geo.ts';
 const projekt = fileURLToPath(new URL('..', import.meta.url));
 
 test('Orte bearbeiten', async (t) => {
-  const kopie = await mkdtemp(join(tmpdir(), 'tierpfad-dev-'));
+  const kopie = await mkdtemp(join(tmpdir(), 'zoopfad-dev-'));
   let server, b;
   t.after(async () => { await b?.beende(); await server?.close(); await rm(kopie, { recursive: true, force: true }); });
   for (const d of ['src', 'scripts', 'data', 'public', 'index.html', 'package.json', 'tsconfig.json', 'vite.config.ts']) await cp(join(projekt, d), join(kopie, d), { recursive: true });

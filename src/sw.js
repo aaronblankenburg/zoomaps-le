@@ -1,6 +1,6 @@
 // Vorlage. Dateiliste und Version setzt vite.config.ts beim Build ein.
 const DATEIEN = /*DATEIEN*/[];
-const VORSILBE = 'tierpfad-';
+const VORSILBE = 'zoopfad-';
 const CACHE = VORSILBE + /*VERSION*/'';
 
 self.addEventListener('install', (e) => {

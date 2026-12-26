@@ -7,13 +7,13 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize } from 'node:path';
 
-const PFAD = '/tierpfad/';
+const PFAD = '/zoopfad-le/';
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
 const warte = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 /** fremd: Adresse eines schon laufenden Servers statt dist/. */
 export async function starte(fremd) {
-  const ordner = await mkdtemp(join(tmpdir(), 'tierpfad-'));
+  const ordner = await mkdtemp(join(tmpdir(), 'zoopfad-'));
   const site = join(ordner, 'site');
   if (!fremd) await cp(new URL('../dist', import.meta.url), site, { recursive: true });
   const server = createServer(async (q, r) => {

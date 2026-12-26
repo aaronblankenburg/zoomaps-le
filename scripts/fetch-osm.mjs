@@ -13,7 +13,7 @@ const abfrage = await readFile(new URL('./overpass.ql', import.meta.url), 'utf8'
 
 const antwort = await fetch(ENDPUNKT, {
   method: 'POST',
-  headers: { 'User-Agent': 'tierpfad-datencheck/0.1' },
+  headers: { 'User-Agent': 'zoopfad-datencheck/0.1' },
   body: new URLSearchParams({ data: abfrage }),
   signal: AbortSignal.timeout(120_000),
 });

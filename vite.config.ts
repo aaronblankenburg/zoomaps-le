@@ -9,7 +9,7 @@ import { defineConfig, type Plugin } from 'vite';
 function offline(): Plugin {
   let ziel = 'dist';
   return {
-    name: 'tierpfad-offline',
+    name: 'zoopfad-offline',
     apply: 'build',
     configResolved(c) { ziel = c.build.outDir; },
     async closeBundle() {
@@ -32,7 +32,7 @@ function bearbeiten(): Plugin {
   let ruheBis = 0;
   let kette: Promise<unknown> = Promise.resolve();
   return {
-    name: 'tierpfad-bearbeiten',
+    name: 'zoopfad-bearbeiten',
     apply: 'serve',
     configureServer(server) {
       const setze = async (eingabe: string) => {
