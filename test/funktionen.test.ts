@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { istAlt, minuten, tagesplan, zooMinuten, type Termin } from '../src/lib/termine.ts';
+import { geoeffnetAm, zeitlage, type Oeffnungszeiten } from '../src/lib/oeffnung.ts';
 import { ordne } from '../src/lib/tour.ts';
 import { beschreibe } from '../src/lib/wegtext.ts';
 import type { Punkt } from '../src/lib/geo.ts';
@@ -65,4 +66,23 @@ test('Wegbeschreibung: Richtung, Abbiegen, Zacken weg, Orientierung', () => {
   assert.deepEqual(s.map((x) => Math.round(x.meter / 10) * 10), [100, 80, 80]);
   assert.deepEqual(s.map((x) => x.bei), [undefined, 'Löwe', undefined]);
   assert.equal(beschreibe([P(0, 0), P(0, 50), P(-50, 50)])[1].richtung, 'links');
+});
+
+test('Öffnungszeiten: jeder Tag des Jahres genau einmal, Wechsel, Ausnahmen, Zeitlage', async () => {
+  const z = await lies('oeffnungszeiten') as Oeffnungszeiten;
+  for (let i = 0; i < 366; i++) {
+    const d = new Date(Date.UTC(2028, 0, 1 + i, 11)), tag = d.toISOString().slice(5, 10);
+    assert.equal(z.zeiten.filter((x) => x.von <= tag && tag <= x.bis).length, 1, tag);
+  }
+  const zu = (d: string) => geoeffnetAm(z, new Date(`${d}T12:00:00Z`)).zu;
+  assert.deepEqual(['2027-03-20', '2027-03-21', '2027-04-30', '2027-05-01', '2027-09-30', '2027-10-01', '2027-10-31', '2027-11-01', '2026-12-24', '2026-12-25', '2026-12-31'].map(zu),
+    ['17:00', '18:00', '18:00', '19:00', '19:00', '18:00', '18:00', '17:00', '15:00', '17:00', '15:00']);
+  // Kurz nach Mitternacht in Leipzig zählt schon der neue Tag.
+  assert.equal(geoeffnetAm(z, new Date('2027-04-30T22:30:00Z')).zu, '19:00');
+  const lage = (d: string, geh: number, halte: number) => { const l = zeitlage(z, new Date(d), geh, halte); return [l.wann, l.zu, l.rest, l.urteil]; };
+  assert.deepEqual(lage('2026-12-27T15:00:00+01:00', 40, 5), ['offen', '17:00', 80, 'reicht']);
+  assert.deepEqual(lage('2026-12-27T16:00:00+01:00', 40, 5), ['offen', '17:00', 20, 'knapp']);
+  assert.deepEqual(lage('2026-12-27T16:30:00+01:00', 40, 5), ['offen', '17:00', -10, 'zuviel']);
+  assert.deepEqual(lage('2026-12-27T08:00:00+01:00', 40, 5), ['heute', '17:00', 440, 'reicht']);
+  assert.deepEqual(lage('2026-12-30T17:00:00+01:00', 40, 5), ['morgen', '15:00', 320, 'reicht']);
 });

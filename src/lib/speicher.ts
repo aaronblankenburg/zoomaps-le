@@ -1,5 +1,5 @@
 /** Einstellungen und Merkliste, nur auf diesem Gerät. Ohne eigene Wahl wird nichts gespeichert. */
-export interface Gespeichert { sprache?: 'de' | 'en'; kontrast?: boolean; rollen?: boolean; merkliste?: string[]; tour?: { halte: string[][]; nr: number } }
+export interface Gespeichert { sprache?: 'de' | 'en'; kontrast?: boolean; rollen?: boolean; merkliste?: string[]; tour?: { halte: string[][]; nr: number; vorschau?: boolean } }
 const SCHLUESSEL = 'zoopfad';
 
 export function lies(): Gespeichert {

@@ -154,6 +154,20 @@ test('Bedienung im Handyformat', { timeout: 90_000 }, async (t) => {
     await b.klick('weg');
   });
 
+  await t.test('„Ganzer Zoo“ bleibt, auch wenn weiter GPS-Meldungen kommen', async () => {
+    for (const [name, lat, lon, genau] of [['außerhalb', 51.3, 12.3, 10], ['ungenau', 51.3505, 12.3683, 90], ['im Zoo', 51.3505, 12.3683, 10]]) {
+      await ort(lat, lon, genau);
+      await b.oeffne(`?neu=${encodeURIComponent(name)}`);
+      await b.waehle('start', 'haupteingang');
+      await b.waehle('ziel', 'koala');
+      await b.bis("!document.getElementById('uebersicht').hidden");
+      await new Promise((ok) => setTimeout(ok, 800));
+      await b.klick('uebersicht');
+      for (let i = 1; i <= 4; i++) { await ort(lat + i / 1e5, lon, genau); await new Promise((ok) => setTimeout(ok, 400)); }
+      assert.ok(await b.js("document.getElementById('uebersicht').hidden"), name);
+    }
+  });
+
   await t.test('Pflichthinweise, keine Dritten, keine Cookies, keine Fehler', async () => {
     assert.equal(await b.js("document.querySelector('#quelle a').href"), 'https://www.openstreetmap.org/copyright');
     assert.ok(await b.js("document.querySelector('#quelle span').checkVisibility() && document.querySelector('#quelle a').checkVisibility()"));

@@ -8,10 +8,10 @@ import { aufKante, benutzbar, finde, gehminuten, type Lage, type Route } from '.
 import { lies, merke } from './lib/speicher.ts';
 import { beurteile, type Position } from './lib/standort.ts';
 import { suche } from './lib/suche.ts';
-import type { Kartenansicht } from './karte.ts';
+import type { Kartenansicht, Schild } from './karte.ts';
 import { BILDER } from './bilder.ts';
 import { WELTEN, ZEICHEN } from './welten.ts';
-import { abzeichen, frischeAuf, starteListen, terminLage, termineBei, tourLeiste, tourSchilder, zeigeWegtext } from './listen.ts';
+import { abzeichen, frischeAuf, starteListen, terminLage, termineBei, dauerText, ordneNeu, tourLeiste, tourPlan, tourRest, tourSchilder, tourZeit, zeigeWegtext } from './listen.ts';
 import { starteOffline } from './offline.ts';
 import { englisch, t, uebersetzeSeite } from './sprache.ts';
 
@@ -54,6 +54,63 @@ function lagen(w: Wahl): Kandidat[] {
 const wegZwischen = (a: Wahl, b: Ort) => finde(graph, lagen(a).map((k) => k.lage), lagen(b).map((k) => k.lage), optionen());
 let letzte: { route: Route; ziel: Ort; ende: Ort['punkte'][number] } | null = null;
 
+/** Mehrere Halte hintereinander. Jeder Abschnitt beginnt dort, wo der vorige endet. */
+function strecke(von: Wahl, halte: Ort[]) {
+  const s = { meter: 0, treppen: false, geometrie: [] as Punkt[], zubringer: [] as [Punkt, Punkt][], beginn: null as Punkt | null, fehlt: [] as Ort[] };
+  for (const o of halte) {
+    const a = lagen(von), b = lagen(o), r = finde(graph, a.map((k) => k.lage), b.map((k) => k.lage), optionen());
+    if (!r) { s.fehlt.push(o); continue; }
+    const enden = [a[r.start], b[r.ziel]];
+    s.meter += r.meter;
+    s.treppen ||= !!r.treppen;
+    s.geometrie.push(...r.geometrie);
+    s.zubringer.push(...enden.filter((k) => haversine(k.ort, k.lage.punkt) > 2).map((k): [Punkt, Punkt] => [k.ort, k.lage.punkt]));
+    s.beginn ??= enden[0].ort;
+    von = { ...o, punkte: [{ punkt: enden[1].ort, geprueft: enden[1].geprueft }] };
+  }
+  return { ...s, ende: von };
+}
+const ausgang = orte.find((o) => o.id === 'ausgang')!;
+/** Die Berechnung ist bei 25 Halten nicht umsonst, GPS meldet sich aber jede Sekunde. */
+function gemerkteStrecke() {
+  let alt = '', wert: { tour: ReturnType<typeof strecke>; hinaus: ReturnType<typeof strecke> };
+  return (von: Wahl, halte: Ort[]) => {
+    const orteText = (o: Wahl) => (o === 'gps' ? position?.punkt.map((x) => x.toFixed(4)) : o?.punkte.map((p) => p.punkt));
+    const neu = JSON.stringify([zustand.rollen, orteText(von), halte.map((o) => o.id)]);
+    if (neu !== alt) { const tour = strecke(von, halte); wert = { tour, hinaus: strecke(tour.ende, [ausgang]) }; alt = neu; }
+    return wert;
+  };
+}
+const letztesZiel = (r: Route, nach: Kandidat[]): Ort => ({ ...zustand.ziel!, punkte: [{ punkt: nach[r.ziel].ort, geprueft: nach[r.ziel].geprueft }] });
+const planStrecke = gemerkteStrecke(), restStrecke = gemerkteStrecke();
+
+/** Vorschau der ganzen Tour: Strecke auf der Karte, Gehzeit, Länge und ob die Öffnungszeit reicht. */
+function zeigePlan(plan: NonNullable<ReturnType<typeof tourPlan>>, einpassen: boolean) {
+  // Nach dem Neuladen ist noch kein Start gewählt.
+  if (!zustand.start) { zustand.start = orte.find((o) => o.id === 'haupteingang')!; vorlaeufig = true; $('start').querySelector('span')!.textContent = zustand.start.name; $('start').classList.remove('leer'); }
+  const { start } = zustand, sucht = start === 'gps' && !position;
+  const { tour, hinaus } = planStrecke(start, plan.halte), da = plan.halte.length - tour.fehlt.length;
+  $('plan-start').textContent = t('ab {0}', start === 'gps' ? t('Mein Standort') : start.name);
+  $('plan-los').onclick = plan.los;
+  $('plan-zu').onclick = plan.schliesse;
+  const inhalt: HTMLElement[] = [];
+  if (sucht) inhalt.push(absatz('kopf', t('Meine Tour')), absatz('hinweis', t('Standort wird gesucht …')));
+  else {
+    const min = gehminuten(tour.meter, GEHTEMPO_KMH), raus = gehminuten(hinaus.meter, GEHTEMPO_KMH);
+    const km = tour.meter < 1000 ? meterText(tour.meter) : `${(tour.meter / 1000).toLocaleString(englisch ? 'en' : 'de', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} km`;
+    inhalt.push(absatz('kopf', `${dauerText(min)} · ${km}`));
+    inhalt.push(absatz('hinweis', [
+      t('Nur Gehzeit, dazu {0} Min. zum Ausgang', raus), tour.treppen ? t('Treppen') : '',
+    ].filter(Boolean).join(' · ')));
+    if (tour.fehlt.length) inhalt.push(absatz('achtung', t('Kein Weg bekannt zu: {0}.', tour.fehlt.map((o) => o.name).join(', '))));
+    if (da) { const z = tourZeit(min + raus, da); inhalt.push(absatz(z.warnt ? 'achtung' : 'hinweis', z.text)); }
+  }
+  const aus = $('plan-text'), text = inhalt.map((e) => e.className + e.textContent).join('|');
+  if (aus.dataset.text !== text) { aus.dataset.text = text; aus.replaceChildren(...inhalt); }
+  karte?.zeige(tour.geometrie, start === 'gps' ? null : tour.beginn, null, tour.zubringer);
+  if (einpassen && tour.geometrie.length) { setzeFolge(false); karte?.passeEin([...tour.geometrie, ...tour.zubringer.flat()]); }
+}
+
 function absatz(klasse: string, text: string) {
   const p = document.createElement('p');
   p.className = klasse;
@@ -80,7 +137,20 @@ function aktualisiere(einpassen = true) {
   const inhalt: HTMLElement[] = [];
   const route = start && ziel ? finde(graph, von.map((k) => k.lage), nach.map((k) => k.lage), optionen()) : null;
 
-  if (route) {
+  const plan = ziel ? null : tourPlan();
+  $('plan').hidden = !plan;
+  $('kompakt').hidden = !!plan;
+  const tour = tourLeiste(ziel);
+  // Unterwegs nur warnen, wenn es selbst ohne Anschauen nicht mehr reicht.
+  let zuSpaet = '';
+  if (route && tour?.da) {
+    const { tour: rest, hinaus } = restStrecke(letztesZiel(route, nach), tourRest());
+    const z = tourZeit(gehminuten(route.meter + rest.meter + hinaus.meter, GEHTEMPO_KMH), tourRest().length + 1);
+    if (z.offen && !z.schaffbar) zuSpaet = z.zu;
+  }
+
+  if (plan) zeigePlan(plan, einpassen);
+  else if (route) {
     const [s, z] = [von[route.start], nach[route.ziel]];
     if (route.meter < 5) inhalt.push(absatz('gross', t('Du bist schon da')));
     else {
@@ -91,6 +161,7 @@ function aktualisiere(einpassen = true) {
       inhalt.push(p);
     }
     const hinweise = [
+      zuSpaet ? t('Der ganze Rest der Tour ist bis {0} Uhr nicht mehr zu schaffen.', zuSpaet) : '',
       termineBei(ziel!), route.treppen ? t('Route führt über Treppen.') : '',
       zustand.rollen && route.rau >= 5 ? t('Davon etwa {0} m auf unebenem Belag.', Math.round(route.rau)) : '',
       zustand.rollen && route.unbekannt >= 10 ? t('Auf {0} m ist der Belag nicht bekannt.', Math.round(route.unbekannt)) : '',
@@ -123,11 +194,11 @@ function aktualisiere(einpassen = true) {
   const text = inhalt.map((e) => e.textContent).join('|');
   if (aus.dataset.text !== text) { aus.dataset.text = text; aus.replaceChildren(...inhalt); }
 
-  const tour = tourLeiste(ziel);
   $('tour').hidden = !tour;
   if (tour) { $('tour').firstElementChild!.replaceChildren(tour.bild, tour.text); $('tour-weiter').textContent = tour.knopf; $('tour-weiter').onclick = tour.weiter; }
-  zeigeKompakt(route, tour);
+  zeigeKompakt(route, tour, zuSpaet);
   karte?.zeigeSchilder('tour', tourSchilder());
+  zeigeTerminSchilder();
   frischeAuf();
 }
 
@@ -146,7 +217,7 @@ function klappeGruppen(auf: boolean) {
   $('gruppen-auf').setAttribute('aria-expanded', String(auf));
 }
 /** Die Zeile unter der Karte: Suche oder, mit Ziel, Gehzeit und nächster Schritt. */
-function zeigeKompakt(route: Route | null, tour: ReturnType<typeof tourLeiste>) {
+function zeigeKompakt(route: Route | null, tour: ReturnType<typeof tourLeiste>, zuSpaet: string) {
   const { start, ziel, rollen } = zustand, belegt = !!ziel || !!tour;
   for (const id of ['wohin', 'tour-kurz', 'feld-auf']) $(id).hidden = belegt;
   $('lage').hidden = !belegt;
@@ -161,7 +232,7 @@ function zeigeKompakt(route: Route | null, tour: ReturnType<typeof tourLeiste>) 
   const gross = !ziel ? t('Meine Tour') : route ? (route.meter < 5 ? t('Du bist schon da') : `${t('{0} Min.', gehminuten(route.meter, GEHTEMPO_KMH))} · ${meterText(route.meter)}`)
     : start && (start !== 'gps' || position) ? t('Keine Route gefunden') : ziel.name;
   // Was unterwegs überrascht, steht auch hier. Alles andere im aufgeklappten Feld.
-  const achtung = !route ? '' : route.treppen ? t('Treppen') : rollen && (route.rau >= 5 || route.unbekannt >= 10) ? t('Belag beachten')
+  const achtung = !route ? '' : zuSpaet ? t('Tour bis {0} Uhr nicht zu schaffen', zuSpaet) : route.treppen ? t('Treppen') : rollen && (route.rau >= 5 || route.unbekannt >= 10) ? t('Belag beachten')
     : rollen && ziel!.art === 'wc' && ziel!.id !== NAECHSTE_WC && !ziel!.rollstuhl ? t('nicht rollstuhlgerecht') : '';
   const name = tour && (tour.da || !ziel) ? tour.kurz : gross === ziel?.name ? t(start ? 'Standort wird gesucht …' : 'Start fehlt noch') : ziel!.name;
   const klein = [achtung, name].filter(Boolean).join(' · ');
@@ -174,11 +245,15 @@ function zeigeKompakt(route: Route | null, tour: ReturnType<typeof tourLeiste>) 
   knopf.replaceChildren(ziel ? abzeichen(ziel) : tour!.bild.cloneNode(true), s);
 }
 
+let terminSchilder: Schild[] = [];
+/** In der Vorschau einer Tour würden die Termine deren Strecke verdecken. */
+const zeigeTerminSchilder = () => karte?.zeigeSchilder('termine', $('plan').hidden ? terminSchilder : []);
 /** Kommentierungen und Fütterungen bezogen auf die jetzige Uhrzeit, auf der Karte und in der Zeile darüber. */
 function zeigeTermine() {
   const { oben, unten, schilder } = terminLage(), [b, s] = $('jetzt').children;
   b.textContent = oben; s.textContent = unten;
-  karte?.zeigeSchilder('termine', schilder);
+  terminSchilder = schilder;
+  zeigeTerminSchilder();
   frischeAuf();
 }
 
@@ -203,10 +278,11 @@ function starteGps() {
     const neu: Position = { punkt: [g.coords.longitude, g.coords.latitude], genauigkeit: g.coords.accuracy };
     const urteil = beurteile(neu, daten.grenze, GPS_MAX_UNGENAU_M);
     genau = urteil === 'gut';
-    const vorher = zuletzt, erste = !position || (genau && vorlaeufig);
+    // Nur der erste brauchbare Standort darf die Ansicht ändern, nicht jede weitere Meldung.
+    const vorher = zuletzt, erste = genau && (!position || vorlaeufig);
     zuletzt = urteil === 'ausserhalb' ? null : neu.punkt;
     karte?.zeigePosition(zuletzt && neu);
-    if (urteil === 'gut') { position = neu; gpsMeldung = ''; weggetippt = ''; if (!zustand.start || vorlaeufig) { zustand.start = 'gps'; vorlaeufig = false; } }
+    if (urteil === 'gut') { position = neu; gpsMeldung = ''; weggetippt = ''; if (!zustand.start || vorlaeufig) { zustand.start = 'gps'; vorlaeufig = false; } if (erste && zustand.start === 'gps') ordneNeu(); }
     else if (urteil === 'ausserhalb') { position = null; gpsMeldung = t('Du bist gerade nicht im Zoo. Bitte wähle den Start von Hand.'); }
     else {
       gpsMeldung = t('Dein Standort ist nur auf {0} m genau.', Math.round(neu.genauigkeit)) + ' ' +
@@ -214,7 +290,7 @@ function starteGps() {
     }
     if (urteil === 'ausserhalb') setzeFolge(false);
     const folgt = folge;
-    aktualisiere(erste && !folgt);
+    aktualisiere(erste && zustand.start === 'gps' && !folgt);
     if (folgt && zuletzt) karte?.zentriere(zuletzt, !vorher);
   }, (f) => {
     genau = false;
@@ -235,6 +311,7 @@ function waehle(seite: Seite, w: Wahl) {
     // Der Punkt auf der Karte bleibt auch bei einem von Hand gewählten Start.
     if (w !== 'gps') gefragt = false; else if (!position) starteGps(); else weggetippt = '';
     zustand.start = w;
+    if (w !== 'gps' || position) ordneNeu();
   } else zustand.ziel = w as Ort;
   aktualisiere();
   if (zustand.start && zustand.ziel) klappe(false);
@@ -338,6 +415,7 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('#gruppen button'))
 });
 $('gruppen-auf').addEventListener('click', () => klappeGruppen(!$('gruppen').classList.contains('auf')));
 $('uebersicht').addEventListener('click', () => { setzeFolge(false); karte?.passeEin([]); });
+$('plan-start').addEventListener('click', () => oeffneSuche('start'));
 $('wohin').addEventListener('click', () => oeffneSuche('ziel'));
 $('weg').addEventListener('click', () => { zustand.ziel = null; aktualisiere(); $($('lage').hidden ? 'wohin' : 'lage-auf').focus(); });
 for (const id of ['feld-auf', 'lage-auf']) $(id).addEventListener('click', () => klappe(true));
@@ -370,6 +448,7 @@ starteListen({
   waehleZiel: (o) => waehle('ziel', o),
   // Wer mit GPS geht, bleibt dabei.
   startetBei: (o) => { if (zustand.start !== 'gps' || !position) { waehle('start', o); vorlaeufig = true; } },
+  zeigePlan: () => { zustand.ziel = null; klappe(false); aktualisiere(); if (!$('plan').hidden) $('plan-los').focus(); },
   startetHier: () => {
     if (genau) { zustand.start = 'gps'; vorlaeufig = false; return; }
     const o = zustand.ziel!;
@@ -381,7 +460,8 @@ starteListen({
 });
 aktualisiere(false);
 zeigeTermine();
-setInterval(zeigeTermine, 10_000);
+// Mit der Uhr ändert sich auch, ob eine geplante Tour noch zu schaffen ist.
+setInterval(() => { zeigeTermine(); if (!$('plan').hidden) aktualisiere(false); }, 10_000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) zeigeTermine(); });
 // Die Karte ist groß und braucht WebGL. Suche und Strecke funktionieren auch ohne sie.
 import('./karte.ts').then(({ Kartenansicht }) => { 

@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { starte } from './browser.mjs';
 
-test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 120_000 }, async (t) => {
+test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 150_000 }, async (t) => {
   const b = await starte();
   t.after(b.beende);
   const liste = () => b.text('liste-inhalt');
   const schilder = (k) => b.js(`[...document.querySelectorAll('.schild.${k}')].map((x) => x.ariaLabel)`);
+  const sichtbar = (id) => b.js(`document.getElementById('${id}').checkVisibility()`);
   const zeile = (s) => b.js(`[...document.querySelectorAll('#liste-inhalt button.zeile')].find((x) => x.innerText.includes('${s}')).click()`);
 
   await t.test('Ohne eigene Auswahl wird nichts gespeichert', async () => {
@@ -58,6 +59,26 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 120_000 }, 
     for (const hoch of [0, 900, 1e6]) assert.ok(await b.js(`(() => { document.getElementById('liste-inhalt').scrollTop = ${hoch}; const k = document.querySelector('#liste-inhalt .haupt'), r = k.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === k; })()`), `${hoch}`);
     assert.match(await b.js("document.querySelector('#liste-inhalt .haupt').innerText"), /Tour planen \(4\)/);
     await b.js("document.querySelector('#liste-inhalt .haupt').click()");
+    // Vorschau um 14:05: ganze Strecke, Gehzeit, Länge und Schließzeit am 26. Dezember.
+    assert.ok(await sichtbar('plan') && !await sichtbar('kompakt'));
+    assert.match(await b.text('plan-text'), /^\d+ Min\. · (\d,\d km|\d+ m)\s+Nur Gehzeit, dazu \d+ Min\. zum Ausgang[^]*schließt heute um 17 Uhr\. Zum Anschauen bleiben etwa \d Std\./);
+    assert.equal((await schilder('halt')).length, 4);
+    assert.ok(await b.js("!!document.querySelector('.marke.start') && !document.querySelector('.marke.ziel')"));
+    assert.ok(await b.js("document.getElementById('plan-start').getBoundingClientRect().right < innerWidth - 5"));
+    // Auch die Vorschau lässt der Karte Platz, und Terminschilder verdecken die Strecke nicht.
+    assert.ok(await b.js("document.getElementById('karte').offsetHeight / innerHeight") > 0.7);
+    assert.equal((await schilder('laeuft')).length, 0);
+    // Anderer Start, danach Neuladen: Die Vorschau bleibt.
+    const vorher = await b.text('plan-text');
+    await b.waehle('start', 'giraffe');
+    assert.match(await b.text('plan-start'), /Giraffe/);
+    assert.notEqual(await b.text('plan-text'), vorher);
+    // Tier antippen und zurück.
+    await b.waehle('ziel', 'zebra');
+    assert.ok(!await sichtbar('plan'));
+    await b.klick('los');
+    assert.ok(await sichtbar('plan'));
+    await b.klick('plan-los');
     assert.match(await b.text('kompakt'), /1\/4[^]*Gesehen, weiter/);
     assert.match(await b.text('tour'), /Ziel 1 von 4/);
     assert.ok(await b.js("!!document.querySelector('#tour .abzeichen')"));
@@ -91,6 +112,7 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 120_000 }, 
     await b.klick('tour-auf');
     for (const id of ['giraffe', 'asiatischer-elefant', 'okapi']) await b.js(`document.querySelector('#liste-inhalt input[value="${id}"]').click()`);
     await b.js("document.querySelector('#liste-inhalt .haupt').click()");
+    await b.klick('plan-los');
     for (let i = 0; i < 2; i++) {
       const ende = await lage('ziel');
       await b.klick('los');
@@ -106,6 +128,7 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 120_000 }, 
     await b.bis("!!document.querySelector('.marke.ich')");
     await b.klick('tour-auf');
     await b.js("document.querySelector('#liste-inhalt .haupt').click()");
+    await b.klick('plan-los');
     await b.waehle('start', 'koala');
     assert.match(await b.text('start'), /Koala/);
     await b.klick('los');
@@ -123,6 +146,34 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 120_000 }, 
     await b.klick('liste-zu');
     await recht('denied');
     await b.oeffne('?neu=6');
+  });
+
+  await t.test('Tour gegen die Öffnungszeit: knapp, nicht zu schaffen, schon zu, unterwegs', async () => {
+    const um = async (zeit, passt) => {
+      await b.stelleUhr(zeit);
+      await b.oeffne(`?neu=${encodeURIComponent(zeit)}`);
+      if (await b.js("document.getElementById('plan').hidden")) {
+        await b.klick('tour-auf');
+        for (const id of ['okapi', 'koala', 'ozelot', 'capybara', 'schuppentier']) await b.js(`(() => { const k = document.querySelector('#liste-inhalt input[value="${id}"]'); if (!k.checked) k.click(); })()`);
+        await b.js("document.querySelector('#liste-inhalt .haupt').click()");
+      }
+      await b.waehle('start', 'haupteingang');
+      assert.match(await b.text('plan-text'), passt, zeit);
+    };
+    await um('2026-12-30T12:00:00+01:00', /schließt heute um 17 Uhr\. Zum Anschauen/);
+    await um('2026-12-30T16:10:00+01:00', /17 Uhr\. Das (wird knapp|ist nicht)/);
+    await um('2026-12-31T14:50:00+01:00', /15 Uhr\. Das ist nicht zu schaffen: Selbst ohne Anschauen fehlen etwa/);
+    assert.ok(await b.js("!!document.querySelector('#plan-text .achtung')"));
+    await um('2026-12-30T20:00:00+01:00', /für heute geschlossen\. Morgen ist von 9 bis 15 Uhr/);
+    await um('2026-07-01T07:00:00+02:00', /heute von 9 bis 19 Uhr/);
+    await um('2026-12-31T14:50:00+01:00', /nicht zu schaffen/);
+    await b.klick('plan-los');
+    assert.match(await b.text('kompakt'), /Tour bis 15 Uhr nicht zu schaffen/);
+    await b.klick('tour-auf');
+    await b.js("document.querySelector('#liste-inhalt .neben').click()");
+    await b.klick('liste-zu');
+    await b.stelleUhr('2026-12-26T14:05:00+01:00');
+    await b.oeffne('?neu=7');
   });
 
   await t.test('Hoher Kontrast bleibt nach dem Neuladen', async () => {
