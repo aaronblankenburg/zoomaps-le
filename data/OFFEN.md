@@ -1,11 +1,9 @@
 # Offene Punkte
 
-Unsichere oder fehlende Daten. Nichts davon ist geraten oder ergänzt worden. Stand: Phase 2, OSM vom 2026-12-26.
+Unsichere oder fehlende Daten. Nichts davon ist geraten oder ergänzt worden. Stand: Phase 3, OSM vom 2026-12-26.
 
 ## Zuerst klären
 
-- **Brücke zwischen Arche und zentralem Platz** (way/105928464, way/480367804): in OSM ein Wirtschaftsweg ohne Angabe zum Zugang, deshalb gesperrt. Ein Besucherweg endet genau dort, und der Zooplan zeigt in dieser Gegend eine Abkürzung. Gesperrt sind bis zu 101 m Umweg nötig, rund ein Fünftel aller Tier-zu-Tier-Strecken ist betroffen. Freigeben:
-  `npm run korrektur -- 105928464 gesperrt=false "vor Ort geprüft"` und dasselbe für 480367804
 - **Wirtschaftsweg am Kiwara-Dorf und bei den Löwen** (way/22376939, way/107684848, way/107684840, way/107684845): bis zu 67 m Umweg
 - **Alle Sichtpunkte** in `tiere.json` stehen auf `geprueft: false`
 
@@ -41,7 +39,7 @@ Strauß, Nasenbär, Großer Mara, Waldrapp, Schopfhirsch, Skudde, Honigbienen. N
 
 - Baustelle way/1580079447 (Asiatische Inselwelten, laut OSM bis 2028) berührt way/36328225, way/36328226 und way/643105876
 - Notausgänge Gondwanaland (way/760560303, way/760560294, way/760560302): in OSM ohne Sperrung. im Graphen gesperrt
-- Zehn Zweifelsfälle, siehe REPORT.md: im Graphen gesperrt, bis sie geprüft sind. Zwei davon (way/139726605, way/760560296) haben keine Verbindung zum Netz und fehlen ganz
+- Zehn Zweifelsfälle, siehe REPORT.md: im Graphen gesperrt, bis sie geprüft sind. Ausnahme: die Brücke zur Arche (way/105928464, way/480367804) ist nach Auskunft des Projektinhabers freigegeben, siehe `korrekturen.geojson`. Zwei weitere (way/139726605, way/760560296) haben keine Verbindung zum Netz und fehlen ganz
 - Sieben Tore ohne Angabe, ob sie offen sind, siehe REPORT.md
 - way/760560308: Ende 1,4 m neben way/760560310 in Gondwanaland, vermutlich verschiedene Ebenen
 - way/663451497 kreuzt way/663451498 ohne gemeinsamen Punkt, vermutlich Ober- und Untergeschoss

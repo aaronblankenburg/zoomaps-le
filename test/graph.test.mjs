@@ -90,6 +90,24 @@ test('Fehlerhafte Korrekturen brechen laut ab', () => {
   assert.throws(() => bau(netz(), [linie([P(0, 0), P(50, 0)], { aktion: 'aendern', gesperrt: 'ja' })]), /ungültiger Wert/);
 });
 
+test('Weg schneidet Platzrand ohne gemeinsamen Punkt', () => {
+  const platz = weg('way/9', [[11, P(0, 0)], [12, P(40, 0)], [13, P(40, 40)], [14, P(0, 40)], [11, P(0, 0)]], { highway: 'footway', area: 'yes' });
+  const quer = weg('way/8', [[1, P(-20, 10)], [2, P(20, 10)]]), ab = weg('way/7', [[13, P(40, 40)], [15, P(60, 60)]]);
+  const g = bau([platz, quer, ab]), RAND = 'way/9/rand-way/8-0';
+  assert.ok(Object.keys(g.knoten).includes(RAND));
+  assert.ok(g.kanten.some((k) => k.id.includes('/quer') && [k.von, k.nach].sort().join() === ['13', RAND].sort().join()));
+  const bruecke = { ...quer, tags: { highway: 'footway', layer: '1' } };
+  assert.ok(!Object.keys(bau([platz, bruecke, ab]).knoten).some((k) => k.includes('rand')));
+});
+
+test('Querlinien sind an ihrem Schnittpunkt verbunden', () => {
+  const platz = weg('way/9', [[1, P(0, 0)], [2, P(40, 0)], [3, P(40, 40)], [4, P(0, 40)], [1, P(0, 0)]], { highway: 'footway', area: 'yes' });
+  const g = bau([platz, ...[1, 2, 3, 4].map((i) => weg(`way/1${i}`, [[i, [P(0, 0), P(40, 0), P(40, 40), P(0, 40)][i - 1]], [20 + i, P(i < 3 ? -20 : 60, i * 9)]]))]);
+  const mitte = Object.entries(g.knoten).find(([, p]) => haversine(p, P(20, 20)) < 0.1);
+  assert.ok(mitte);
+  assert.equal(g.kanten.filter((k) => k.von === mitte[0] || k.nach === mitte[0]).length, 4);
+});
+
 test('Platz: diagonal statt am Rand, aber nicht durch ein Hindernis', () => {
   const ring = [[1, P(0, 0)], [2, P(40, 0)], [3, P(40, 40)], [4, P(0, 40)], [1, P(0, 0)]].map(([id, c]) => ({ id, c }));
   assert.deepEqual(querverbindungen(ring, [1, 3]).map((k) => k.sort()), [[1, 3]]);

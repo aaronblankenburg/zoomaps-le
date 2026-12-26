@@ -28,6 +28,26 @@ export function attribute(w, { notausgaenge = new Set() } = {}) {
 
 const mitte = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 
+/** Gibt zwei Wegen auf gleicher Ebene an jedem Schnitt ohne gemeinsamen Punkt einen Knoten. */
+function verknuepfe(v, w, name) {
+  if ((v.tags.layer ?? '0') !== (w.tags.layer ?? '0')) return;
+  let n = 0;
+  for (let i = 0; i < w.teile.length; i++) for (let j = 0; j < v.teile.length; j++) {
+    const s = w.teile[i], r = v.teile[j];
+    if ([r.a, r.b].includes(s.a) || [r.a, r.b].includes(s.b)) continue;
+    const t = schnitt(s.pa, s.pb, r.pa, r.pb);
+    if (t === null) continue;
+    const c = [s.pa[0] + t * (s.pb[0] - s.pa[0]), s.pa[1] + t * (s.pb[1] - s.pa[1])];
+    const nah = (x) => [[x.a, x.pa], [x.b, x.pb]].find(([, p]) => haversine(p, c) < 0.3);
+    const [ws, rs] = [nah(s), nah(r)];
+    if (ws && rs) continue;
+    const [id, p] = ws ?? rs ?? [`${name}-${n++}`, c];
+    const teile = (x) => [{ ...x, b: id, pb: p, m: haversine(x.pa, p) }, { ...x, a: id, pa: p, m: haversine(p, x.pb) }];
+    if (!rs) v.teile.splice(j, 1, ...teile(r));
+    if (!ws) { w.teile.splice(i, 1, ...teile(s)); j = -1; }
+  }
+}
+
 /** Kürzeste Wege über einen Platz: Sichtlinien zwischen den Ecken, die weder den Umriss noch ein Hindernis schneiden. */
 export function querverbindungen(ring, zugaenge, hindernisse = []) {
   const ids = ring.slice(0, -1).map((r) => r.id);
@@ -162,15 +182,20 @@ export function baueGraph(wegeRoh, { korrekturen = { features: [] }, notausgaeng
 
   for (const platz of wege.filter((w) => w.flaeche)) {
     const zu = platz.teile.every((s, i) => !i || s.a === platz.teile[i - 1].b) && platz.teile.at(-1).b === platz.teile[0].a;
+    const begehbare = wege.filter((w) => !w.flaeche && !w.quer && w.klasse !== 'gesperrt');
+    begehbare.forEach((w) => verknuepfe(platz, w, `${platz.ref}/rand-${w.ref}`));
     if (!zu) continue; // an der Zoogrenze angeschnitten, der Umriss genügt
     const ring = [{ id: platz.teile[0].a, c: platz.teile[0].pa }, ...platz.teile.map((s) => ({ id: s.b, c: s.pb }))];
     const andere = new Set(wege.filter((w) => w !== platz && !w.quer).flatMap((w) => w.teile.flatMap((s) => [s.a, s.b])));
     const zugaenge = [...new Set(ring.map((r) => r.id))].filter((id) => andere.has(id));
     const pos = new Map(ring.map((r) => [r.id, r.c]));
-    querverbindungen(ring, zugaenge, hindernisse).forEach(([a, b], i) => wege.push({
+    const quer = querverbindungen(ring, zugaenge, hindernisse).map(([a, b], i) => ({
       ref: `${platz.ref}/quer${i}`, tags: platz.tags, quer: true,
       teile: [{ a, b, pa: pos.get(a), pb: pos.get(b), m: haversine(pos.get(a), pos.get(b)), attr: { ...platz.teile[0].attr } }],
     }));
+    // Wer mitten auf dem Platz steht, soll zwischen den Linien wechseln können.
+    quer.forEach((q, i) => [...begehbare, ...quer.slice(0, i)].forEach((w, j) => verknuepfe(w, q, `${q.ref}x${j}`)));
+    wege.push(...quer);
   }
   korrigiere(wege, korrekturen);
 

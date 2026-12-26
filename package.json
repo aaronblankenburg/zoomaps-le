@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "node scripts/graph.mjs && node scripts/karte.mjs && tsc && vite build",
     "preview": "vite preview",
     "osm:holen": "node scripts/fetch-osm.mjs",
     "graph": "node scripts/graph.mjs",

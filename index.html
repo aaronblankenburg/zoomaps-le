@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Tierpfad – Wege im Zoo Leipzig</title>
+  <meta name="description" content="Inoffizielle Fußgänger-Navigation für den Zoo Leipzig: kürzester Weg von Tier zu Tier, auch offline.">
+  <meta name="theme-color" content="#17261c">
+  <meta name="referrer" content="no-referrer">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+</head>
+<body>
+  <main>
+    <div id="kartenrahmen">
+      <div id="karte"></div>
+      <p id="kartenfehler" hidden>Die Karte lässt sich auf diesem Gerät nicht anzeigen. Strecke und Gehzeit funktionieren trotzdem.</p>
+      <p id="quelle"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a></p>
+      <button id="uebersicht" type="button" class="rund">Ganzer Zoo</button>
+    </div>
+    <section id="feld" aria-label="Route planen">
+      <div id="neu" role="status" hidden><span>Neue Version verfügbar.</span><button id="neu-laden" type="button">Jetzt laden</button></div>
+      <div id="ergebnis" aria-live="polite"></div>
+      <div id="meldung" role="status" hidden><p></p><button id="von-hand" type="button">Start von Hand wählen</button></div>
+      <div id="auswahl">
+        <div id="felder">
+          <button id="start" type="button" class="ort"><small>Start</small><span></span></button>
+          <button id="ziel" type="button" class="ort"><small>Ziel</small><span></span></button>
+        </div>
+        <button id="tauschen" type="button" aria-label="Start und Ziel tauschen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15m0 0-4-4m4 4 4-4M16 20V5m0 0-4 4m4-4 4 4"/></svg></button>
+      </div>
+      <div id="fuss">
+        <label><input id="ohne-treppen" type="checkbox"> Ohne Treppen</label>
+        <button id="info-auf" type="button">Info</button>
+      </div>
+      <p id="inoffiziell">Inoffizielles Projekt, nicht mit der Zoo Leipzig GmbH verbunden</p>
+    </section>
+  </main>
+
+  <dialog id="suche" aria-labelledby="suche-titel">
+    <header><h2 id="suche-titel"></h2><button id="suche-zu" type="button">Schließen</button></header>
+    <ul id="treffer"></ul>
+    <form id="suchform"><input id="eingabe" type="search" placeholder="Tier suchen" aria-label="Tier suchen" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
+  </dialog>
+
+  <dialog id="info" aria-labelledby="info-titel">
+    <h2 id="info-titel">Über Tierpfad</h2>
+    <p>Inoffizielles Projekt, nicht mit der Zoo Leipzig GmbH verbunden.</p>
+    <p>Die Wege stammen aus OpenStreetMap, Stand <span id="stand"></span>. Sperrungen und Umbauten vor Ort können abweichen. Es gilt die Beschilderung im Zoo.</p>
+    <p>Dein Standort bleibt im Browser und wird weder gespeichert noch gesendet. Es gibt kein Tracking und keine Cookies.</p>
+    <p>Kartendaten: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>, <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>. Kartendarstellung: <a href="./lizenz-maplibre.txt" target="_blank">MapLibre GL JS</a>.</p>
+    <form method="dialog"><button>Schließen</button></form>
+  </dialog>
+  <noscript>Tierpfad braucht JavaScript.</noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

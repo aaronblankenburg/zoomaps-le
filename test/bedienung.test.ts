@@ -11,6 +11,7 @@ const namen = (q: string) => suche(alle, q).map((x) => x.name);
 test('Suche: Umlaute, Reihenfolge, Bereich', () => {
   for (const q of ['Löwe', 'loewe', 'lowe', ' LÖWE ']) assert.equal(namen(q)[0], 'Löwe', q);
   assert.equal(namen('löwe').length, 3);
+  for (const q of ['lö', 'loe']) assert.deepEqual(suche([e('Loris'), e('Löwe')], q).map((x) => x.name), ['Löwe'], q);
   assert.deepEqual(namen('grosser'), ['Großer Ameisenbär']);
   assert.deepEqual(namen('ameisenbaer'), ['Großer Ameisenbär']);
   assert.equal(namen('südam').length, 3);
