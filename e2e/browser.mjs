@@ -1,0 +1,99 @@
+// Kleiner Testaufbau ohne Abhängigkeiten: liefert dist/ unter einem Unterpfad wie bei
+// GitHub Pages aus und steuert Chrome über das DevTools-Protokoll.
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { extname, join, normalize } from 'node:path';
+
+const PFAD = '/tierpfad/';
+const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
+const warte = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+export async function starte() {
+  const ordner = await mkdtemp(join(tmpdir(), 'tierpfad-'));
+  const site = join(ordner, 'site');
+  await cp(new URL('../dist', import.meta.url), site, { recursive: true });
+  const server = createServer(async (q, r) => {
+    const p = decodeURIComponent(new URL(q.url, 'http://x').pathname);
+    try {
+      if (!p.startsWith(PFAD)) throw new Error('außerhalb');
+      const datei = join(site, normalize('/' + (p.slice(PFAD.length) || 'index.html')));
+      const inhalt = await readFile(datei);
+      r.writeHead(200, { 'content-type': TYP[extname(datei)] ?? 'application/octet-stream', 'cache-control': 'max-age=600' }).end(inhalt);
+    } catch { r.writeHead(404).end(); }
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const { port } = server.address();
+  const herkunft = `http://localhost:${port}`, url = herkunft + PFAD;
+
+  const profil = join(ordner, 'profil');
+  const chrome = spawn(process.env.CHROME ?? 'google-chrome', ['--headless=new', '--enable-unsafe-swiftshader', '--no-first-run',
+    `--user-data-dir=${profil}`, '--remote-debugging-port=0', ...(process.env.CHROME_FLAGS?.split(' ') ?? []), 'about:blank'], { stdio: 'ignore' });
+  let startfehler = null;
+  chrome.on('error', (f) => { startfehler = f; });
+  const beende = async () => {
+    if (chrome.exitCode === null && !startfehler) { chrome.kill(); await once(chrome, 'exit'); }
+    server.closeAllConnections();
+    server.close();
+    await rm(ordner, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  };
+
+  try {
+    let seite;
+    for (let i = 0; i < 150 && !seite; i++) {
+      if (startfehler) throw startfehler;
+      await warte(100);
+      try {
+        const [debug] = (await readFile(join(profil, 'DevToolsActivePort'), 'utf8')).split('\n');
+        seite = (await (await fetch(`http://127.0.0.1:${debug}/json`)).json()).find((x) => x.type === 'page');
+      } catch { /* Chrome startet noch */ }
+    }
+    if (!seite) throw new Error('Chrome antwortet nicht');
+    const ws = new WebSocket(seite.webSocketDebuggerUrl);
+    await once(ws, 'open');
+    let nr = 0;
+    const offen = new Map(), ereignisse = [];
+    ws.onmessage = (m) => {
+      const d = JSON.parse(m.data);
+      if (!d.id) { ereignisse.push(d); return; }
+      const { ok, nein } = offen.get(d.id);
+      if (d.error) nein(new Error(d.error.message)); else ok(d.result);
+    };
+    const sende = (method, params = {}) => new Promise((ok, nein) => { offen.set(++nr, { ok, nein }); ws.send(JSON.stringify({ id: nr, method, params })); });
+    const js = async (expression) => {
+      const r = await sende('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+      if (r.exceptionDetails) throw new Error(`${expression}: ${r.exceptionDetails.exception?.description}`);
+      return r.result.value;
+    };
+    const bis = async (bedingung, ms = 15000) => {
+      for (const ende = Date.now() + ms; Date.now() < ende; await warte(50)) if (await js(bedingung).catch(() => false)) return;
+      throw new Error(`Nicht eingetreten: ${bedingung}\nBedienfeld: ${await js("document.getElementById('feld')?.innerText")}`);
+    };
+    for (const d of ['Runtime', 'Network', 'Page', 'Log']) await sende(`${d}.enable`);
+    await sende('Emulation.setDeviceMetricsOverride', { width: 390, height: 780, deviceScaleFactor: 2, mobile: true });
+    await sende('Emulation.setTouchEmulationEnabled', { enabled: true });
+
+    const text = (id) => js(`document.getElementById('${id}').innerText`);
+    const klick = (id) => js(`document.getElementById('${id}').click()`);
+    return {
+      url, herkunft, sende, js, bis, text, klick, beende,
+      oeffne: async (zusatz = '') => {
+        await sende('Page.navigate', { url: url + zusatz });
+        await bis("location.pathname !== 'blank' && !!document.querySelector('#karte canvas')");
+      },
+      waehle: async (seite, eingabe) => {
+        await klick(seite);
+        await sende('Input.insertText', { text: eingabe });
+        await js("document.getElementById('suchform').requestSubmit()");
+      },
+      schreibe: async (datei, aendere) => { const p = join(site, datei); await writeFile(p, aendere(await readFile(p, 'utf8'))); },
+      serverAus: async () => { server.closeAllConnections(); server.close(); await once(server, 'close'); },
+      serverAn: async () => { server.listen(port, '127.0.0.1'); await once(server, 'listening'); },
+      fremdeAnfragen: () => ereignisse.filter((e) => e.method === 'Network.requestWillBeSent').map((e) => e.params.request.url).filter((u) => /^(https?|wss?):/.test(u) && !u.startsWith(url)),
+      fehler: () => ereignisse.filter((e) => e.method === 'Runtime.exceptionThrown' || (e.method === 'Runtime.consoleAPICalled' && e.params.type === 'error') || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error')).map((e) => JSON.stringify(e.params).slice(0, 400)),
+    };
+  } catch (f) { await beende(); throw f; }
+}

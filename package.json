@@ -19,7 +19,8 @@
     "bericht": "node scripts/analyse.mjs",
     "karte": "node scripts/karte.mjs",
     "daten": "node scripts/graph.mjs && node scripts/sichtpunkte.mjs && node scripts/analyse.mjs && node scripts/karte.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "test:app": "node --test e2e/bedienung.mjs e2e/offline.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^6.23.1"
