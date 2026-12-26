@@ -20,6 +20,12 @@ const halle = osm.way.get(GONDWANALAND).nodes.map((n) => punkt(osm, n));
 const da = begehbar(graph, EINGANG);
 // Kandidaten: alle 2 m auf offenen, vom Eingang erreichbaren Wegen außerhalb von Gondwanaland
 const nutzbar = (k) => !k.gesperrt && da.has(k.von) && da.has(k.nach) && !k.geometrie.some((p) => imRing(p, halle));
+// Ohne Treppen erreichbare Wege gehen vor: ein Weg oben auf einem Bauwerk liegt sonst scheinbar am nächsten.
+const eben = begehbar({ kanten: graph.kanten.filter((k) => !k.treppe) }, EINGANG);
+const naechster = (p) => {
+  const b = naechsteKante(graph, p, (k) => nutzbar(k) && !k.treppe && eben.has(k.von) && eben.has(k.nach));
+  return b.abstand <= 30 ? b : naechsteKante(graph, p, nutzbar);
+};
 const kandidaten = [];
 for (const k of graph.kanten.filter(nutzbar)) for (let i = 1; i < k.geometrie.length; i++) {
   const [a, b] = [k.geometrie[i - 1], k.geometrie[i]];
@@ -55,7 +61,7 @@ function vorschlaege(t) {
     const [typ, id] = ref.split('/');
     const o = osm[typ].get(+id);
     if (o.tags.building && t.blick) continue;
-    if (typ === 'node') { if (!t.blick) auto.push(...[naechsteKante(graph, punkt(osm, +id), nutzbar)].filter((b) => b.abstand <= 30).map((b) => ({ p: b.punkt, d: b.abstand }))); continue; }
+    if (typ === 'node') { if (!t.blick) auto.push(...[naechster(punkt(osm, +id))].filter((b) => b.abstand <= 30).map((b) => ({ p: b.punkt, d: b.abstand }))); continue; }
     for (const ring of umrisse(ref)) for (const p of kandidaten) {
       const r = randpunkt(p, ring);
       const d = imRing(p, ring) ? 0 : r.abstand;

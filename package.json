@@ -18,7 +18,7 @@
     "korrektur": "node scripts/korrektur.mjs",
     "bericht": "node scripts/analyse.mjs",
     "karte": "node scripts/karte.mjs",
-    "daten": "node scripts/graph.mjs && node scripts/sichtpunkte.mjs && node scripts/karte.mjs && node scripts/analyse.mjs",
+    "daten": "node scripts/graph.mjs && node scripts/sichtpunkte.mjs && node scripts/analyse.mjs && node scripts/karte.mjs",
     "test": "node --test"
   },
   "dependencies": {
