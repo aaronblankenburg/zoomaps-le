@@ -88,7 +88,7 @@ Impressum und Datenschutzerklärung stehen in `public/impressum.html` und `publi
 - Code: MIT (`LICENSE`)
 - Alles unter `data/` sowie die daraus eingebetteten Daten in `vorschau/index.html` und in der gebauten App: ODbL 1.0 (`data/LICENSE`), © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright)
 - MapLibre GL JS: BSD-3-Clause, der Lizenztext liegt der gebauten App bei
-- Tierbilder in `src/tierbilder/`: eigene Zeichnungen, MIT. Ausnahme `schuppentier.svg`: Silhouette von Steven Traver, [PhyloPic](https://www.phylopic.org/images/f628f6fe-6e2d-4173-a20f-265dc7d2d04f), CC0, eingefärbt
+- Tierbilder in `src/tierbilder/`: eigene Zeichnungen, MIT. Die Körperform von `schuppentier.svg` orientiert sich an einer Silhouette von Steven Traver, [PhyloPic](https://www.phylopic.org/images/f628f6fe-6e2d-4173-a20f-265dc7d2d04f), CC0
 - Schrift Chelsea Market: SIL Open Font License, liegt ebenfalls bei
 
 Die Farben je Themenwelt und die Bildzeichen (Emojis des Geräts) stehen in `src/welten.ts`. Die Gestaltung lehnt sich an die Stimmung des Zooplans an, übernimmt aber keine seiner Grafiken, Icons oder Logos.
