@@ -12,6 +12,7 @@ function offline(): Plugin {
     configResolved(c) { ziel = c.build.outDir; },
     async closeBundle() {
       await copyFile('node_modules/maplibre-gl/LICENSE.txt', join(ziel, 'lizenz-maplibre.txt'));
+      await copyFile('node_modules/@fontsource/chelsea-market/LICENSE', join(ziel, 'lizenz-schrift.txt'));
       const alle = (await readdir(ziel, { recursive: true, withFileTypes: true })).filter((d) => d.isFile())
         .map((d) => relative(ziel, join(d.parentPath, d.name))).filter((d) => d !== 'sw.js' && !d.endsWith('.map')).sort();
       const vorlage = await readFile('src/sw.js', 'utf8');

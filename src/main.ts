@@ -6,6 +6,7 @@ import { aufKante, finde, gehminuten, type Lage } from './lib/route.ts';
 import { beurteile, type Position } from './lib/standort.ts';
 import { suche } from './lib/suche.ts';
 import type { Kartenansicht } from './karte.ts';
+import { WELTEN, ZEICHEN } from './welten.ts';
 import { starteOffline } from './offline.ts';
 
 type Wahl = Ort | 'gps' | null;
@@ -140,21 +141,36 @@ function waehle(seite: Seite, w: Wahl) {
 const dialog = $<HTMLDialogElement>('suche'), eingabe = $<HTMLInputElement>('eingabe');
 let seite: Seite = 'start';
 
-function zeigeTreffer() {
+/** nur: Auswahl nach einem Tipp auf ein Gehege mit mehreren Tieren. */
+function zeigeTreffer(nur?: Ort[]) {
   const zeile = (name: string, zusatz: string, w: Wahl, aus = false) => {
     const li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button';
     b.disabled = aus;
     const s = document.createElement('span'), k = document.createElement('small');
     s.textContent = name; k.textContent = zusatz;
-    b.append(s, k);
+    const z = document.createElement('i');
+    z.setAttribute('aria-hidden', 'true');
+    if (w && w !== 'gps') { z.dataset.zeichen = ZEICHEN[w.id] ?? ''; z.style.setProperty('--welt', WELTEN[w.bereich].satt); }
+    b.append(z, s, k);
     b.onclick = () => { dialog.close(); waehle(seite, w); };
     li.append(b);
     return li;
   };
-  const treffer = suche(orte, eingabe.value);
-  const liste = treffer.map((o) => zeile(o.name, o.punkte.length ? o.bereich : 'Standort fehlt noch', o, !o.punkte.length));
-  if (seite === 'start' && !eingabe.value.trim()) {
+  const zeilen = (os: Ort[], mitBereich: boolean) =>
+    os.map((o) => zeile(o.name, !o.punkte.length ? 'Standort fehlt noch' : mitBereich ? o.bereich : '', o, !o.punkte.length));
+  const leer = !eingabe.value.trim() && !nur;
+  const treffer = nur ?? suche(orte, eingabe.value);
+  // Ohne Eingabe nach Themenwelten gegliedert, sonst nach Treffergüte.
+  const liste = !leer ? zeilen(treffer, true) : Object.entries(WELTEN).flatMap(([welt, { satt }]) => {
+    const kopf = document.createElement('li'), h = document.createElement('h3');
+    kopf.className = 'welt';
+    kopf.style.setProperty('--welt', satt);
+    h.textContent = welt;
+    kopf.append(h);
+    return [kopf, ...zeilen(treffer.filter((o) => o.bereich === welt), false)];
+  });
+  if (seite === 'start' && leer) {
     const gps = zeile('Mein Standort', 'per GPS', 'gps');
     gps.className = 'gps';
     liste.unshift(gps);
@@ -163,13 +179,14 @@ function zeigeTreffer() {
   $('treffer').replaceChildren(...liste);
   $('treffer').scrollTop = 0;
 }
-function oeffneSuche(s: Seite) {
+function oeffneSuche(s: Seite, nur?: Ort[]) {
   seite = s;
   $('suche-titel').textContent = s === 'start' ? 'Wo startest du?' : 'Wohin möchtest du?';
   eingabe.value = '';
-  zeigeTreffer();
+  zeigeTreffer(nur);
   dialog.showModal();
-  eingabe.focus();
+  // Bei einer kurzen Auswahl würde die Tastatur nur stören.
+  if (nur) $('treffer').querySelector('button')?.focus(); else eingabe.focus();
 }
 // iOS verkleinert die Seite nicht, wenn die Tastatur aufgeht. Das Suchfeld soll darüber bleiben.
 const sicht = window.visualViewport;
@@ -182,7 +199,7 @@ sicht?.addEventListener('resize', passeSuche);
 sicht?.addEventListener('scroll', passeSuche);
 passeSuche();
 
-eingabe.addEventListener('input', zeigeTreffer);
+eingabe.addEventListener('input', () => zeigeTreffer());
 $('suchform').addEventListener('submit', (e) => { e.preventDefault(); if (eingabe.value.trim()) $('treffer').querySelector<HTMLButtonElement>('button:not(:disabled)')?.click(); });
 $('suche-zu').addEventListener('click', () => dialog.close());
 $('start').addEventListener('click', () => oeffneSuche('start'));
@@ -198,8 +215,14 @@ $('uebersicht').addEventListener('click', () => karte?.passeEin([]));
 $('info-auf').addEventListener('click', () => $<HTMLDialogElement>('info').showModal());
 $('stand').textContent = stand;
 
+function tippeAufTier(ids: string[]) {
+  const wahl = orte.filter((o) => ids.includes(o.id) && o.punkte.length);
+  if (wahl.length === 1) waehle('ziel', wahl[0]);
+  else if (wahl.length) oeffneSuche('ziel', wahl);
+}
+
 aktualisiere(false);
 // Die Karte ist groß und braucht WebGL. Suche und Strecke funktionieren auch ohne sie.
-import('./karte.ts').then(({ Kartenansicht }) => { karte = new Kartenansicht($('karte')); aktualisiere(); })
+import('./karte.ts').then(({ Kartenansicht }) => { karte = new Kartenansicht($('karte'), tippeAufTier); aktualisiere(); })
   .catch((f: unknown) => { console.error(f); $('kartenfehler').hidden = false; });
 starteOffline($('neu'), $<HTMLButtonElement>('neu-laden'));

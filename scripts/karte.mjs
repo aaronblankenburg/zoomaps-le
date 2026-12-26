@@ -1,14 +1,22 @@
 #!/usr/bin/env node
 // Baut data/karte.json: schlanke Kartenebenen für die App aus zoo.geojson und graph.json.
 import { readFile, writeFile } from 'node:fs/promises';
+import { imRing } from '../src/lib/geo.ts';
+import { slug } from './lib/slug.mjs';
 
 const lies = async (p) => JSON.parse(await readFile(new URL(`../data/${p}`, import.meta.url), 'utf8'));
 const [zoo, graph, { tiere }] = await Promise.all(['osm/zoo.geojson', 'graph.json', 'zooplan-abgleich.json'].map(lies));
 
 const rund = (c) => (typeof c[0] === 'number' ? c.map((x) => +x.toFixed(6)) : c.map(rund));
 const f = (geometry, properties) => ({ type: 'Feature', geometry: { ...geometry, coordinates: rund(geometry.coordinates) }, properties });
-const namen = new Map();
-for (const t of tiere) for (const ref of t.osm) namen.set(ref, [...(namen.get(ref) ?? []), t.name.replace(/ \(.*\)$/, '')]);
+// Zu jedem OSM-Objekt: Beschriftung, Themenwelt und die Tiere, die man dort auswählen kann.
+const zuordnung = new Map([['way/760560327', { name: 'Gondwanaland', bereich: 'Gondwanaland', tiere: ['gondwanaland'] }]]);
+for (const t of tiere) for (const ref of t.osm) {
+  if (t.bereich === 'Gondwanaland') continue;
+  const e = zuordnung.get(ref) ?? { bereich: t.bereich, tiere: [] };
+  const kurz = t.name.replace(/ \(.*\)$/, '');
+  zuordnung.set(ref, { ...e, name: e.name ? `${e.name}, ${kurz}` : kurz, tiere: [...e.tiere, slug(t.name)] });
+}
 
 const flaechen = [], punkte = [], wege = [];
 let grenze;
@@ -18,12 +26,18 @@ for (const { geometry: g, properties: p } of zoo.features) {
   // Ganze Themenwelten enthalten Wege und andere Gehege, sind also selbst keines.
   if (p.tags.tourism === 'attraction' && g.type !== 'Point') continue;
   // Nur Namen aus dem Abgleich, damit alles Beschriftete auch zu finden ist.
-  const name = namen.get(p.osm)?.join(', ');
-  if (g.type === 'Point') punkte.push(f(g, { art: p.art, ...(p.art !== 'wc' && name && { name }) }));
+  const mehr = zuordnung.get(p.osm) ?? {};
+  if (g.type === 'Point') punkte.push(f(g, { art: p.art, ...mehr }));
   else if (g.type === 'Polygon') {
     if (p.art === 'wc') { const r = g.coordinates[0].slice(1); punkte.push(f({ type: 'Point', coordinates: [0, 1].map((i) => r.reduce((x, q) => x + q[i], 0) / r.length) }, { art: 'wc' })); }
-    flaechen.push(f(g, { art: p.art === 'wc' ? 'gebaeude' : p.art, ...(p.art !== 'gebaeude' && p.art !== 'wasser' && p.art !== 'wc' && name && { name }) }));
+    flaechen.push(f(g, { art: p.art === 'wc' ? 'gebaeude' : p.art, ...mehr }));
   }
+}
+// Gehege ohne eigenen Eintrag gehören zur Themenwelt der Tiere, die als Punkt darin liegen (Savanne).
+for (const g of flaechen) {
+  if (g.properties.art !== 'gehege' || g.properties.bereich) continue;
+  const tier = punkte.find((p) => p.properties.bereich && imRing(p.geometry.coordinates, g.geometry.coordinates[0]));
+  if (tier) g.properties.bereich = tier.properties.bereich;
 }
 for (const k of graph.kanten) {
   if (k.gesperrt || k.id.includes('/quer')) continue;

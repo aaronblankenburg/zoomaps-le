@@ -6,6 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { GONDWANALAND, EINGANG, begehbar, naechsteKante } from './lib/graph.mjs';
 import { haversine, imRing, projiziere, schnitt } from '../src/lib/geo.ts';
 import { ladeOsm, punkt, ringe } from './lib/osm.mjs';
+import { slug } from './lib/slug.mjs';
 
 const NEU = process.argv.includes('--neu');
 const NAH_M = 8, ABSTAND_M = 30, HOECHSTENS = 4, SCHRITT_M = 2;
@@ -83,7 +84,6 @@ function vorschlaege(t) {
   return punkte;
 }
 
-const slug = (s) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const sp = (p) => ({ lat: +p[1].toFixed(6), lon: +p[0].toFixed(6), geprueft: false });
 const WINTER = 'Im Winter eventuell nur eingeschränkt zu sehen.';
 const UMBAU = 'Anlage wird laut Zooplan noch umgestaltet.';

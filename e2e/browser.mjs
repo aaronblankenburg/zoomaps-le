@@ -78,8 +78,11 @@ export async function starte() {
 
     const text = (id) => js(`document.getElementById('${id}').innerText`);
     const klick = (id) => js(`document.getElementById('${id}').click()`);
+    const tippe = async (x, y) => {
+      for (const type of ['mousePressed', 'mouseReleased']) await sende('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+    };
     return {
-      url, herkunft, sende, js, bis, text, klick, beende,
+      tippe, url, herkunft, sende, js, bis, text, klick, beende,
       oeffne: async (zusatz = '') => {
         await sende('Page.navigate', { url: url + zusatz });
         await bis("location.pathname !== 'blank' && !!document.querySelector('#karte canvas')");
@@ -93,7 +96,8 @@ export async function starte() {
       serverAus: async () => { server.closeAllConnections(); server.close(); await once(server, 'close'); },
       serverAn: async () => { server.listen(port, '127.0.0.1'); await once(server, 'listening'); },
       fremdeAnfragen: () => ereignisse.filter((e) => e.method === 'Network.requestWillBeSent').map((e) => e.params.request.url).filter((u) => /^(https?|wss?):/.test(u) && !u.startsWith(url)),
-      fehler: () => ereignisse.filter((e) => e.method === 'Runtime.exceptionThrown' || (e.method === 'Runtime.consoleAPICalled' && e.params.type === 'error') || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error')).map((e) => JSON.stringify(e.params).slice(0, 400)),
+      fehler: () => ereignisse.filter((e) => e.method === 'Runtime.exceptionThrown' || (e.method === 'Runtime.consoleAPICalled' && e.params.type === 'error') || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error')).slice(0, 3)
+        .map((e) => e.params.exceptionDetails?.exception?.description ?? JSON.stringify(e.params).slice(0, 400)),
     };
   } catch (f) { await beende(); throw f; }
 }

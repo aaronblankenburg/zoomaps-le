@@ -69,3 +69,6 @@ Für einen ganzen Weg genügt: `npm run korrektur -- 36328225 gesperrt=true "Bau
 - Code: MIT (`LICENSE`)
 - Alles unter `data/` sowie die daraus eingebetteten Daten in `vorschau/index.html` und in der gebauten App: ODbL 1.0 (`data/LICENSE`), © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright)
 - MapLibre GL JS: BSD-3-Clause, der Lizenztext liegt der gebauten App bei
+- Schrift Chelsea Market: SIL Open Font License, liegt ebenfalls bei
+
+Die Farben je Themenwelt und die Bildzeichen (Emojis des Geräts) stehen in `src/welten.ts`. Die Gestaltung lehnt sich an die Stimmung des Zooplans an, übernimmt aber keine seiner Grafiken, Icons oder Logos.

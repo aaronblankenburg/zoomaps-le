@@ -7,10 +7,26 @@ test('Bedienung im Handyformat', { timeout: 90_000 }, async (t) => {
   t.after(b.beende);
   await b.oeffne();
 
+  await t.test('Tier auf der Karte antippen', async () => {
+    // Feste Stellen in der Startansicht bei 390 x 780. Die Abzeichen erscheinen erst nach dem Zeichnen.
+    const bis = async (x, y, fertig) => {
+      for (let i = 0; i < 40; i++) {
+        await b.tippe(x, y);
+        await new Promise((ok) => setTimeout(ok, 150));
+        if (await b.js(fertig)) return;
+      }
+      assert.fail(`Tippen auf ${x},${y} ohne Wirkung: ${await b.text('ziel')}`);
+    };
+    await bis(323, 302, "document.getElementById('ziel').innerText.includes('Gondwanaland')");
+    await bis(175, 314, "document.getElementById('suche').open");
+    assert.deepEqual(await b.js("[...document.querySelectorAll('#treffer button span')].map((x) => x.innerText)"), ['Spitzmaulnashorn', 'Gepard']);
+    await b.klick('suche-zu');
+  });
+
   await t.test('Suche, Route und Tauschen', async () => {
     await b.klick('start');
     await b.sende('Input.insertText', { text: 'loe' });
-    assert.match(await b.text('treffer'), /^Löwe/);
+    assert.equal(await b.js("document.querySelector('#treffer button span').innerText"), 'Löwe');
     await b.klick('suche-zu');
     await b.waehle('start', 'löwe');
     await b.waehle('ziel', 'koala');

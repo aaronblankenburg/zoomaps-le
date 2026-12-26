@@ -1,0 +1,27 @@
+/** Farben je Themenwelt: `hell` für Flächen, `satt` für Ränder, Abzeichen und Überschriften. */
+export const WELTEN: Record<string, { hell: string; satt: string }> = {
+  'Eingang und Ausgang': { hell: '#efe3c8', satt: '#4a3a28' },
+  'Gründer-Garten': { hell: '#dcc09a', satt: '#6f4320' },
+  Asien: { hell: '#f2b9a0', satt: '#b3261e' },
+  Pongoland: { hell: '#b4d49b', satt: '#1f6b34' },
+  Afrika: { hell: '#f3d07f', satt: '#8f5f00' },
+  Südamerika: { hell: '#f8bd8c', satt: '#b84a08' },
+  Gondwanaland: { hell: '#d6db7a', satt: '#626b00' },
+};
+
+/**
+ * Bildzeichen aus der Emoji-Schrift des Geräts, keine eigenen oder fremden Grafiken.
+ * Tiere ohne passendes Emoji fehlen hier absichtlich und bekommen einen Farbpunkt.
+ */
+export const ZEICHEN: Record<string, string> = {
+  haupteingang: '🎟️', ausgang: '🚪', gondwanaland: '🌴',
+  krallenaffen: '🐒', quallen: '🪼', 'fische-aquarium': '🐠', 'krokodile-reptilien-terrarium': '🐊', koala: '🐨', wellensittich: '🦜',
+  lippenbaer: '🐻', rhesusaffe: '🐒', loris: '🦜', schneeleopard: '🐆', 'asiatischer-elefant': '🐘', anoa: '🐃', pustelschwein: '🐗',
+  wildpferd: '🐎', amurtiger: '🐅', amurleopard: '🐆', gorilla: '🦍', schimpanse: '🐵', bonobo: '🐵', 'orang-utan': '🦧',
+  leierhirsch: '🦌', 'weitere-hirschart-waldgehege': '🦌', giraffe: '🦒', 'flamingo-afrika': '🦩', zebra: '🦓', loewe: '🦁',
+  'ziegen-streichelkral-kiwara-dorf': '🐐', spitzmaulnashorn: '🦏', gepard: '🐆', husarenaffe: '🐒', lama: '🦙', 'aras-amazonien': '🦜',
+  meerschweinchen: '🐹', 'chaco-pekari': '🐗', maehnenwolf: '🐺', humboldtpinguin: '🐧', pudu: '🦌',
+  'kalifornischer-seeloewe': '🦭', 'ziegen-el-ranchito': '🐐', 'flamingo-suedamerika': '🦩',
+  faultier: '🦥', riesenotter: '🦦', zwergotter: '🦦', ozelot: '🐆', strahlenschildkroete: '🐢', 'braune-landschildkroete': '🐢',
+  eulenkopfmeerkatze: '🐒', dianameerkatze: '🐒', zwergflusspferd: '🦛', 'sunda-gavial': '🐊', komodowaran: '🦎', 'affen-der-tropischen-affeninsel': '🐒',
+};
