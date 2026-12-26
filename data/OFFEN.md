@@ -29,6 +29,23 @@ Korrigieren: `npm run dev`, dann „Orte bearbeiten“.
 - Im Plan, aber nicht aufgenommen: Eventfläche Kiwara-Kopje
 - In OSM, aber nicht im Plan, deshalb nicht aufgenommen: Toilette node/422729885 beim Himalaya, Teichcafé, Eiscafé im Kiwara-Dorf, Ranchito Bar, Imbisse im Urwalddorf, Café Hacienda am Rosental, Restaurant Gründergarten, Zoo-Shop Pongoland
 
+## Kommentierungen und Fütterungen
+
+Zeiten von der Website des Zoos, abgerufen am 2026-12-26. Die Uhrzeiten stimmen mit dem Plan vom Oktober 2026 überein.
+
+- Dauer nicht angegeben. „Jetzt“ für 15 Minuten ab Beginn ist eine Annahme der App
+- Ob die Zeiten an allen Wochentagen und in jeder Saison gelten, ist nicht angegeben
+- Menschenaffen: laut Plan nur Fütterung, laut Website auch Kommentierung. Quallen umgekehrt. Es gilt die Website
+- Menschenaffen: Außenanlage nicht genannt. Die Route führt vorläufig zu den Gorillas
+- Afrikanische Raubtiere: Route führt zu den Löwen. Der Plan nennt auch die Nummern 46 und 47
+
+## Rollstuhl und Kinderwagen
+
+- Steigungen: in OSM nur auf etwa 1 % der Wege erfasst. Wegbreiten fehlen fast ganz
+- Belag: etwa 650 m ohne Angabe
+- Toilette Happiness Station: laut OSM (node/12318612564) rollstuhlgerecht, im Plan nicht so gekennzeichnet. Es gilt der Plan
+- Aufzüge sind eigene Orte, nicht Teil des Wegenetzes
+
 ## Art unklar
 
 - Plan 1: Krallenaffen, nur abgebildet

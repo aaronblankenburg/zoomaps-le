@@ -69,9 +69,20 @@ test('Gesperrte Kanten, keine Route, Treppen', () => {
   assert.equal(finde(zwei, [], [auf(zwei, c)]), null);
   const t = quadrat({ treppe: true });
   const [s, z] = [aufKante(t, P(0, 10), { max: 5 })!, aufKante(t, P(100, 10), { max: 5 })!];
-  const mit = finde(t, [s], [z])!, ohne = finde(t, [s], [z], { ohneTreppen: true })!;
+  const mit = finde(t, [s], [z])!, ohne = finde(t, [s], [z], { rollen: true })!;
   nah(mit.meter, 120); assert.equal(mit.treppen, 1);
   nah(ohne.meter, 280); assert.equal(ohne.treppen, 0);
+});
+
+test('Rollstuhl: rauer Weg nur ohne vernünftigen Umweg, Hängebrücke nie, Meter bleiben echt', () => {
+  const lauf = (belag: 'rau' | 'ungeeignet', von: number) => {
+    const g = quadrat({ belag });
+    const [s, z] = [aufKante(g, P(0, von), { max: 5 })!, aufKante(g, P(100, von), { max: 5 })!];
+    return finde(g, [s], [z], { rollen: true })!;
+  };
+  nah(lauf('rau', 10).meter, 280); // Umweg 280 statt 20 + 4 x 100
+  assert.equal(lauf('rau', 10).rau, 0);
+  nah(lauf('ungeeignet', 10).meter, 280);
 });
 
 test('Mehrere Starts und Ziele: das günstigste Paar gewinnt', () => {

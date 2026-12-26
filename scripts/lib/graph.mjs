@@ -6,7 +6,16 @@ export const GONDWANALAND = 760560327;
 
 const KORREKTUR_TOLERANZ_M = 2;
 const ANSCHLUSS_M = 5;
-const FELDER = ['treppe', 'innen', 'einbahn', 'gesperrt', 'saisonal'];
+const FELDER = ['treppe', 'innen', 'einbahn', 'gesperrt', 'saisonal', 'belag'];
+const BELAEGE = ['fest', 'kies', 'rau', 'ungeeignet', 'unbekannt'];
+
+/** Wie gut ein Weg mit Rollstuhl oder Kinderwagen rollt, nur nach OSM. Steigungen sind dort kaum erfasst. */
+export function belag(t) {
+  if (t['bridge:structure'] === 'simple-suspension' || t.wheelchair === 'no') return 'ungeeignet';
+  if (/^(woodchips|sett|cobblestone|unhewn_cobblestone|grass|grass_paver|sand|earth|dirt|ground|mud|pebblestone)$/.test(t.surface) || /^(bad|very_bad|horrible)$/.test(t.smoothness)) return 'rau';
+  if (/^(gravel|fine_gravel|unpaved)$/.test(t.surface)) return 'kies';
+  return t.surface ? 'fest' : 'unbekannt';
+}
 
 /** Kantenattribute eines Wegs aus seinen OSM-Tags. einbahn: 0 = beide, 1 = in Zeichenrichtung, -1 = dagegen. */
 export function attribute(w, { notausgaenge = new Set() } = {}) {
@@ -22,6 +31,7 @@ export function attribute(w, { notausgaenge = new Set() } = {}) {
     einbahn: richtung === 'yes' ? 1 : richtung === '-1' ? -1 : 0,
     gesperrt: grund !== null,
     saisonal: false,
+    belag: belag(t),
     ...(grund && { grund }),
   };
 }
@@ -128,7 +138,7 @@ export function korrigiere(wege, korrekturen) {
     if (f.geometry?.type !== 'LineString' || f.geometry.coordinates.length < 2) throw new Error(`${wo}: LineString erwartet`);
     const werte = Object.fromEntries(FELDER.filter((k) => k in p).map((k) => [k, p[k]]));
     for (const [k, v] of Object.entries(werte)) {
-      if (k === 'einbahn' ? ![0, 1, -1].includes(v) : typeof v !== 'boolean') throw new Error(`${wo}: ungültiger Wert für ${k}`);
+      if (k === 'belag' ? !BELAEGE.includes(v) : k === 'einbahn' ? ![0, 1, -1].includes(v) : typeof v !== 'boolean') throw new Error(`${wo}: ungültiger Wert für ${k}`);
     }
     const c = f.geometry.coordinates;
     if (p.aktion === 'neu') {
@@ -137,7 +147,7 @@ export function korrigiere(wege, korrekturen) {
       const punkte = c.map((q, i) => ({ id: `k${nr + 1}:p${i}`, c: q }));
       if (enden[0]) punkte[0] = enden[0];
       if (enden[1]) punkte[punkte.length - 1] = enden[1];
-      const w = { ref: `korrektur/${nr + 1}`, tags: {}, teile: [], attr: { treppe: false, innen: false, einbahn: 0, gesperrt: false, saisonal: false, ...werte } };
+      const w = { ref: `korrektur/${nr + 1}`, tags: {}, teile: [], attr: { treppe: false, innen: false, einbahn: 0, gesperrt: false, saisonal: false, belag: 'unbekannt', ...werte } };
       for (let i = 1; i < punkte.length; i++) {
         const [a, b] = [punkte[i - 1], punkte[i]];
         const m = haversine(a.c, b.c);

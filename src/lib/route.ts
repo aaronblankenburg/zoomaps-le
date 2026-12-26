@@ -11,16 +11,22 @@ export interface Kante {
   einbahn: number;
   gesperrt: boolean;
   saisonal: boolean;
+  /** Fehlt er, gilt der Weg als fest. */
+  belag?: 'fest' | 'kies' | 'rau' | 'ungeeignet' | 'unbekannt';
   geometrie: Punkt[];
 }
 export interface Graph { knoten: Record<string, Punkt>; kanten: Kante[] }
 
 /** Lage auf einer Kante: `m` Meter ab `von`, `abstand` Meter neben dem Weg. */
 export interface Lage { kante: Kante; m: number; punkt: Punkt; abstand: number }
-export interface Route { meter: number; geometrie: Punkt[]; treppen: number; start: number; ziel: number }
-export interface Optionen { ohneTreppen?: boolean }
+export interface Route { meter: number; geometrie: Punkt[]; treppen: number; rau: number; unbekannt: number; start: number; ziel: number }
+/** rollen: für Rollstuhl und Kinderwagen. Keine Treppen und Hängebrücken, unebene Wege nur, wenn es kaum anders geht. */
+export interface Optionen { rollen?: boolean }
 
-export const benutzbar = (k: Kante, o: Optionen = {}) => !k.gesperrt && !(o.ohneTreppen && k.treppe);
+export const benutzbar = (k: Kante, o: Optionen = {}) => !k.gesperrt && !(o.rollen && (k.treppe || k.belag === 'ungeeignet'));
+/** Umwegfaktor: 100 m rauer Weg zählen im Modus „rollen“ wie 400 m fester. */
+const AUFSCHLAG: Record<string, number> = { kies: 1.3, unbekannt: 1.3, rau: 4 };
+const faktor = (k: Kante, o: Optionen) => (o.rollen && AUFSCHLAG[k.belag ?? ''] || 1);
 
 /**
  * Lotet einen Punkt auf die nächste benutzbare Kante.
@@ -123,13 +129,13 @@ export function finde(graph: Graph, starts: Lage[], ziele: Lage[], o: Optionen =
 
   starts.forEach((s, i) => {
     if (!benutzbar(s.kante, o)) return;
-    const k = s.kante;
-    if (vor(k)) besser(k.nach, s.abstand + k.laenge - s.m, { kante: k, ab: s.m, bis: k.laenge, vorher: null, start: i });
-    if (zurueck(k)) besser(k.von, s.abstand + s.m, { kante: k, ab: s.m, bis: 0, vorher: null, start: i });
+    const k = s.kante, f = faktor(k, o);
+    if (vor(k)) besser(k.nach, s.abstand + (k.laenge - s.m) * f, { kante: k, ab: s.m, bis: k.laenge, vorher: null, start: i });
+    if (zurueck(k)) besser(k.von, s.abstand + s.m * f, { kante: k, ab: s.m, bis: 0, vorher: null, start: i });
     // Start und Ziel auf derselben Kante: direkt, sofern die Richtung erlaubt ist.
     ziele.forEach((z, j) => {
       if (z.kante !== k || !(z.m >= s.m ? vor(k) || z.m === s.m : zurueck(k))) return;
-      fertig(s.abstand + Math.abs(z.m - s.m) + z.abstand, { kante: k, ab: s.m, bis: z.m, vorher: null, start: i }, j);
+      fertig(s.abstand + Math.abs(z.m - s.m) * f + z.abstand, { kante: k, ab: s.m, bis: z.m, vorher: null, start: i }, j);
     });
   });
 
@@ -147,16 +153,16 @@ export function finde(graph: Graph, starts: Lage[], ziele: Lage[], o: Optionen =
     if (best && d >= (best as { d: number }).d) break;
     const start = her.get(n)!.start;
     for (const { z, j, ab } of enden.get(n) ?? []) {
-      fertig(d + Math.abs(z.m - ab) + z.abstand, { kante: z.kante, ab, bis: z.m, vorher: n, start }, j);
+      fertig(d + Math.abs(z.m - ab) * faktor(z.kante, o) + z.abstand, { kante: z.kante, ab, bis: z.m, vorher: n, start }, j);
     }
     for (const { kante, nach } of nachbarn.get(n) ?? []) {
       const hin = nach === kante.nach && n === kante.von;
-      besser(nach, d + kante.laenge, { kante, ab: hin ? 0 : kante.laenge, bis: hin ? kante.laenge : 0, vorher: n, start });
+      besser(nach, d + kante.laenge * faktor(kante, o), { kante, ab: hin ? 0 : kante.laenge, bis: hin ? kante.laenge : 0, vorher: n, start });
     }
   }
   if (!best) return null;
 
-  const { d, letzter, ziel } = best as { d: number; letzter: Schritt; ziel: number };
+  const { letzter, ziel } = best as { d: number; letzter: Schritt; ziel: number };
   const schritte: Schritt[] = [];
   for (let s: Schritt | undefined = letzter; s; s = s.vorher === null ? undefined : her.get(s.vorher)) schritte.unshift(s);
   const geometrie: Punkt[] = [];
@@ -165,7 +171,11 @@ export function finde(graph: Graph, starts: Lage[], ziele: Lage[], o: Optionen =
     if (!l || haversine(l, p) > 0.01) geometrie.push(p);
   }
   const treppen = schritte.filter((s) => s.kante.treppe && Math.abs(s.bis - s.ab) > 0.1).length;
-  return { meter: d, geometrie, treppen, start: letzter.start, ziel };
+  const meter = (f: (k: Kante) => boolean) => schritte.reduce((x, s) => (f(s.kante) ? x + Math.abs(s.bis - s.ab) : x), 0);
+  return {
+    meter: meter(() => true) + starts[letzter.start].abstand + ziele[ziel].abstand, geometrie, treppen,
+    rau: meter((k) => k.belag === 'rau'), unbekannt: meter((k) => k.belag === 'unbekannt'), start: letzter.start, ziel,
+  };
 }
 
 export const gehminuten = (meter: number, kmh: number) => Math.max(1, Math.ceil(meter / (kmh * 1000 / 60)));

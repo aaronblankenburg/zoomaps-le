@@ -1,9 +1,10 @@
 import { LngLatBounds, Map as Karte, Marker, setWorkerUrl, type GeoJSONSource, type StyleSpecification } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import type { Feature, FeatureCollection } from 'geojson';
-import { einrichtungsKarte, karte as daten } from './daten.ts';
+import { einrichtungsKarte, karte as daten, kartenort, orte } from './daten.ts';
 import type { Punkt } from './lib/geo.ts';
 import { kreis, type Position } from './lib/standort.ts';
+import { englisch, t } from './sprache.ts';
 import { ARTEN, WELTEN, ZEICHEN } from './welten.ts';
 
 // Der Quellenhinweis steht fest im HTML, damit er auch ohne Karte sichtbar bleibt.
@@ -19,6 +20,7 @@ const welt = (ton: 'hell' | 'satt', sonst: string) => ['match', ['get', 'bereich
 const bilder = new Map<string, ImageData>();
 for (const { features } of [daten.flaechen, daten.punkte]) for (const { properties: p } of features) {
   if (!p?.tiere) continue;
+  if (englisch) p.name = (p.tiere as string[]).map((id) => orte.find((o) => o.id === id)?.name.replace(/ \(.*\)/, '') ?? p.name).join(', ');
   // Bei mehreren Tieren zeigt das Abzeichen das erste, für das es ein Zeichen gibt.
   const id = (p.tiere as string[]).find((t) => ZEICHEN[t]);
   p.bild = id ?? `punkt-${p.bereich}`;
@@ -29,7 +31,8 @@ for (const [art, { bereich, zeichen }] of Object.entries(ARTEN)) bilder.set(`art
 
 /** Eine Gruppe steht immer in genau einer der beiden Ebenen. */
 function gruppenfilter(ebene: 'orte-nah' | 'orte-an', an: Set<string>) {
-  const drin = ['in', ['get', 'gruppe'], ['literal', [...an]]];
+  // Statt einer ganzen Gruppe kann auch eine einzelne Art eingeschaltet sein, etwa „aufzug“.
+  const drin = ['any', ...['gruppe', 'art'].map((f) => ['in', ['get', f], ['literal', [...an]]])];
   return (ebene === 'orte-an' ? drin : ['!', drin]) as never;
 }
 
@@ -105,6 +108,18 @@ function abzeichen(zeichen: string | undefined, farbe: string, eckig = false): I
   return x.getImageData(0, 0, g, g);
 }
 
+/** Kontrastmodus: weiße Wege mit schwarzem Rand auf hellem Grund, Beschriftung schwarz auf weiß. */
+const KONTRAST: [ebene: string, eigenschaft: string, wert: unknown][] = [
+  ['grund', 'background-color', '#bdbdbd'], ['gelaende', 'fill-color', '#e6e6e6'], ['gehege', 'fill-color', '#fff'],
+  ['gehege-rand', 'line-color', '#000'], ['gehege-rand', 'line-opacity', 1], ['wasser', 'fill-color', '#9fd0ff'], ['wasser', 'fill-outline-color', '#000'],
+  ['gebaeude', 'fill-color', '#c4c4c4'], ['gebaeude', 'fill-outline-color', '#000'], ['weg-rand', 'line-color', '#000'], ['weg', 'line-color', '#fff'],
+  ['platz', 'fill-outline-color', '#000'], ['treppe', 'line-color', '#000'], ['route', 'line-color', '#0033cc'], ['route-rand', 'line-color', '#000'], ['zubringer', 'line-color', '#0033cc'],
+  ...['tiere-halle', 'tiere-punkte', 'tiere-flaechen', 'orte-nah', 'orte-an'].flatMap((e): [string, string, unknown][] => [[e, 'text-color', '#000'], [e, 'text-halo-color', '#fff'], [e, 'text-halo-width', 2.5]]),
+];
+
+/** Anklickbares Schild auf der Karte, etwa die nächste Fütterung oder ein Halt der Tour. */
+export interface Schild { ort: string; klasse: string; text: string; /** nur nah heran sichtbar */ zusatz?: string; zeichen?: string; ansage: string; klick: () => void }
+
 function marke(klasse: string): HTMLElement {
   const e = document.createElement('div');
   e.className = `marke ${klasse}`;
@@ -124,12 +139,15 @@ export class Kartenansicht {
       container: behaelter, style: stil, bounds: this.grenzen, fitBoundsOptions: { padding: 12 },
       maxBounds: [[w - 0.006, s - 0.004], [o + 0.006, n + 0.004]], minZoom: 13, maxZoom: 20.5,
       attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false,
-      locale: { 'Map.Title': 'Karte des Zoogeländes' },
+      locale: { 'Map.Title': t('Karte des Zoogeländes') },
     });
     this.map.touchZoomRotate.disableRotation();
     this.map.keyboard.disableRotation();
     this.bereit = new Promise((ok) => this.map.once('load', ok));
     this.map.once('style.load', () => { for (const [id, bild] of bilder) this.map.addImage(id, bild, { pixelRatio: 2 }); });
+    // In der Übersicht zeigen Schilder nur Zeit und Bild, sonst verdecken sie einander.
+    const nah = () => behaelter.classList.toggle('nah', this.map.getZoom() >= 17);
+    this.map.on('zoom', nah);
     const ebenen = ['tiere-halle', 'tiere-punkte', 'tiere-flaechen', 'orte-an', 'orte-nah'];
     this.map.on('click', ebenen, (e) => {
       // Je nach MapLibre-Version kommen Listen als Array oder als JSON-Text zurück.
@@ -138,6 +156,37 @@ export class Kartenansicht {
     });
     this.map.on('mouseenter', ebenen, () => { this.map.getCanvas().style.cursor = 'pointer'; });
     this.map.on('mouseleave', ebenen, () => { this.map.getCanvas().style.cursor = ''; });
+  }
+
+  private schilder = new Map<string, { kennung: string; marken: Marker[] }>();
+  /** Ersetzt die Schilder einer Gruppe, aber nur bei Änderung, damit der Fokus nicht springt. */
+  zeigeSchilder(gruppe: string, liste: Schild[]) {
+    const kennung = JSON.stringify(liste), alt = this.schilder.get(gruppe);
+    if (alt?.kennung === kennung) return;
+    alt?.marken.forEach((m) => m.remove());
+    const marken = liste.flatMap((s) => {
+      const p = kartenort(s.ort);
+      if (!p) return [];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `schild ${s.klasse}${s.zeichen ? '' : ' ohne-bild'}`;
+      b.append(s.zeichen ? `${s.zeichen} ${s.text}` : s.text);
+      if (s.zusatz) { const z = document.createElement('span'); z.textContent = ` ${s.zusatz}`; b.append(z); }
+      b.addEventListener('click', (e) => { e.stopPropagation(); s.klick(); });
+      const m = new Marker({ element: b, ...(s.klasse.startsWith('halt') ? { anchor: 'left', offset: [12, 0] } : { anchor: 'bottom', offset: [0, -14] }) }).setLngLat(p).addTo(this.map);
+      // MapLibre vergibt selbst eine Beschriftung, deshalb erst danach.
+      b.setAttribute('aria-label', s.ansage);
+      return [m];
+    });
+    this.schilder.set(gruppe, { kennung, marken });
+  }
+
+  async setzeKontrast(an: boolean) {
+    await this.bereit;
+    for (const [ebene, eigenschaft, wert] of KONTRAST) {
+      const normal = (stil.layers.find((l) => l.id === ebene)!.paint as Record<string, unknown>)[eigenschaft];
+      this.map.setPaintProperty(ebene, eigenschaft as never, (an ? wert : normal) as never);
+    }
   }
 
   /** Blendet Gruppen von Einrichtungen in allen Zoomstufen ein. */
@@ -169,6 +218,6 @@ export class Kartenansicht {
     const b = punkte.length ? punkte.reduce((x, p) => x.extend(p), new LngLatBounds()) : this.grenzen;
     const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Erst nach dem Layout: das Bedienfeld kann gerade seine Höhe geändert haben.
-    requestAnimationFrame(() => { this.map.resize(); this.map.fitBounds(b, { padding: punkte.length ? { top: 105, bottom: 40, left: 40, right: 40 } : 12, maxZoom: 18.5, animate: !ruhig, duration: 600 }); });
+    requestAnimationFrame(() => { this.map.resize(); this.map.fitBounds(b, { padding: punkte.length ? { top: 105, bottom: this.map.getContainer().clientHeight < 360 ? 90 : 40, left: 40, right: 40 } : 12, maxZoom: 18.5, animate: !ruhig, duration: 600 }); });
   }
 }

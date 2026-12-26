@@ -23,7 +23,7 @@ Voraussetzung ist Node ab Version 22.18, für `test:app` zusätzlich Chrome (and
 | `src/` | Oberfläche, Karte (MapLibre GL) und Service Worker |
 | `scripts/` | Erzeugt die Daten, läuft ohne Netz. Ausnahme: `fetch-osm.mjs` |
 | `data/osm/` | OSM-Rohdaten und Zuschnitt auf das Zoogelände, nie von Hand ändern |
-| `data/tiere.json`, `data/einrichtungen.json`, `data/korrekturen.geojson`, `data/zooplan-abgleich.json` | Von Hand gepflegt |
+| `data/tiere.json`, `data/einrichtungen.json`, `data/termine.json`, `data/korrekturen.geojson`, `data/zooplan-abgleich.json` | Von Hand gepflegt |
 | `data/graph.json`, `data/karte.json`, `data/REPORT.md` | Erzeugt, aber eingecheckt |
 | `test/`, `e2e/` | Tests ohne und mit Browser |
 
@@ -56,11 +56,18 @@ Verschobene Punkte tragen `hand: true`. `npm run sichtpunkte -- --neu` rechnet n
 
 **Orte wie Gastronomie, Toiletten, Spielplätze, Erlebnisse und Service** stehen in `data/einrichtungen.json`, mit denselben Feldern wie Tiere und `art` (siehe `ARTEN` in `src/welten.ts`). Grundlage ist `einrichtungen` in `data/zooplan-abgleich.json`; `npm run sichtpunkte` ergänzt fehlende. Im Bearbeitungsmodus blendet die Symbolleiste links die Gruppen ein, verschoben wird wie bei Tieren.
 
+**Kommentierungen und Fütterungen** stehen in `data/termine.json`: `zeit`, `name`, `art` (`F` Fütterung, `K` Kommentierung), `ziel` (Kennung aus `tiere.json` oder `einrichtungen.json`) und `wo`. Bei neuen Zeiten auch `stand` ändern. Ist er älter als 90 Tage, weist die App darauf hin. Die Uhr läuft immer in Leipziger Zeit. „Jetzt“ gilt 15 Minuten ab Beginn (`LAUFEND_MIN` in `src/lib/termine.ts`), weil der Zoo keine Dauer angibt.
+
+**Englisch:** Neue Namen, Hinweise und Texte brauchen einen Eintrag in `src/englisch.ts`. `npm test` nennt fehlende.
+
+**Rollstuhl & Kinderwagen:** `belag` im Graphen kommt aus OSM (`fest`, `kies`, `rau`, `ungeeignet`, `unbekannt`). Treppen und ungeeignete Wege sind ausgeschlossen, rauer Belag zählt vierfach, Kies und unbekannter Belag 1,3-fach (`src/lib/route.ts`).
+
 **Luftbild:** Den Knopf gibt es nur im Entwicklungsserver. Er lädt Bilder vom Landesamt für Geobasisinformation Sachsen, Quelle: GeoSN, dl-de/by-2-0. Die Nennung steht auch in der Info-Box der App, weil Orte danach gesetzt sein können.
 
 **Wege** nie in den OSM-Dateien ändern, sondern in `data/korrekturen.geojson`. Jede Korrektur ist ein LineString mit:
 
 - `aktion`: `aendern` (alle Wegstücke unter der Linie) oder `neu` (neuer Weg; Enden bis 5 m vom Netz werden angeschlossen)
+- `belag`: einer der Werte oben
 - `treppe`, `innen`, `gesperrt`, `saisonal`: `true`/`false`; `einbahn`: `1` in Zeichenrichtung, `-1` dagegen, `0` beide
 - `hinweis`: Pflicht
 

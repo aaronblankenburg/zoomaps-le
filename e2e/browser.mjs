@@ -87,6 +87,15 @@ export async function starte(fremd) {
     for (const d of ['Runtime', 'Network', 'Page', 'Log']) await sende(`${d}.enable`);
     await sende('Emulation.setDeviceMetricsOverride', { width: 390, height: 780, deviceScaleFactor: 2, mobile: true });
     await sende('Emulation.setTouchEmulationEnabled', { enabled: true });
+    // Feste Sprache und Uhr (20 Uhr, keine Termine mehr), damit nichts von Tageszeit und Rechner abhängt.
+    let uhrSkript;
+    const stelleUhr = async (iso) => {
+      if (uhrSkript) await sende('Page.removeScriptToEvaluateOnNewDocument', { identifier: uhrSkript });
+      ({ identifier: uhrSkript } = await sende('Page.addScriptToEvaluateOnNewDocument', { source: `Date.now = () => ${Date.parse(iso)};` }));
+    };
+    await stelleUhr('2026-12-26T20:00:00+01:00');
+    const sprache = (l) => sende('Page.addScriptToEvaluateOnNewDocument', { source: `Object.defineProperty(navigator, 'language', { get: () => '${l}' });` });
+    await sprache('de-DE');
 
     const text = (id) => js(`document.getElementById('${id}').innerText`);
     const klick = (id) => js(`document.getElementById('${id}').click()`);
@@ -116,7 +125,7 @@ export async function starte(fremd) {
       return [r[0] + r[2] / 2 + (x(lon) - (x0 + x1) / 2) * k, r[1] + r[3] / 2 + (y(lat) - (y0 + y1) / 2) * k];
     };
     return {
-      ort, ziehe, tippe, url, herkunft, sende, js, bis, text, klick, beende,
+      stelleUhr, sprache, ort, ziehe, tippe, url, herkunft, sende, js, bis, text, klick, beende,
       oeffne: async (zusatz = '') => {
         await sende('Page.navigate', { url: url + zusatz });
         await bis("location.pathname !== 'blank' && !!document.querySelector('#karte canvas')");

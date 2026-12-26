@@ -2,20 +2,24 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './stil.css';
 import { GEHTEMPO_KMH, GPS_MAX_ABSTAND_M, GPS_MAX_UNGENAU_M, MAX_ABSTAND_M } from './konfig.ts';
-import { graph, karte as daten, NAECHSTE_WC, orte, stand, type Ort } from './daten.ts';
+import { graph, karte as daten, NAECHSTE_WC, orte, rollstuhlWc, stand, type Ort } from './daten.ts';
 import { haversine, type Punkt } from './lib/geo.ts';
-import { aufKante, finde, gehminuten, type Lage } from './lib/route.ts';
+import { aufKante, benutzbar, finde, gehminuten, type Lage, type Route } from './lib/route.ts';
+import { lies, merke } from './lib/speicher.ts';
 import { beurteile, type Position } from './lib/standort.ts';
 import { suche } from './lib/suche.ts';
 import type { Kartenansicht } from './karte.ts';
 import { WELTEN, ZEICHEN } from './welten.ts';
+import { frischeAuf, starteListen, terminLage, termineBei, tourLeiste, tourSchilder, zeigeWegtext } from './listen.ts';
 import { starteOffline } from './offline.ts';
+import { englisch, t, uebersetzeSeite } from './sprache.ts';
 
+uebersetzeSeite();
 type Wahl = Ort | 'gps' | null;
 type Seite = 'start' | 'ziel';
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
-const zustand = { start: null as Wahl, ziel: null as Ort | null, ohneTreppen: false };
+const zustand = { start: null as Wahl, ziel: null as Ort | null, rollen: !!lies().rollen };
 let position: Position | null = null; // letzte brauchbare Position
 let gpsMeldung = '';
 let gpsUhr: number | null = null;
@@ -23,7 +27,7 @@ let karte: Kartenansicht | null = null;
 
 // ---------- Route ----------
 interface Kandidat { lage: Lage; ort: Punkt; geprueft: boolean }
-const optionen = () => ({ ohneTreppen: zustand.ohneTreppen });
+const optionen = () => ({ rollen: zustand.rollen });
 
 function lagen(w: Wahl): Kandidat[] {
   if (w === 'gps') {
@@ -31,13 +35,17 @@ function lagen(w: Wahl): Kandidat[] {
     const lage = aufKante(graph, position.punkt, { ...optionen(), max: GPS_MAX_ABSTAND_M, innenAufschlag: 10 });
     return lage ? [{ lage, ort: position.punkt, geprueft: true }] : [];
   }
-  return (w?.punkte ?? []).flatMap((s) => {
+  const punkte = w?.id === NAECHSTE_WC && zustand.rollen ? rollstuhlWc : w?.punkte ?? [];
+  return punkte.flatMap((s) => {
     let lage = aufKante(graph, s.punkt, { max: MAX_ABSTAND_M });
-    // Liegt der Sichtpunkt auf einer Treppe, zählt nur ein stufenloser Weg direkt daneben.
-    if (lage?.kante.treppe && zustand.ohneTreppen) lage = aufKante(graph, s.punkt, { ...optionen(), max: 5 });
+    // Liegt der Sichtpunkt auf einer Treppe, zählt mit Rollstuhl nur ein stufenloser Weg direkt daneben.
+    if (lage && !benutzbar(lage.kante, optionen())) lage = aufKante(graph, s.punkt, { ...optionen(), max: 5 });
     return lage ? [{ lage, ort: s.punkt, geprueft: s.geprueft }] : [];
   });
 }
+
+const wegZwischen = (a: Wahl, b: Ort) => finde(graph, lagen(a).map((k) => k.lage), lagen(b).map((k) => k.lage), optionen());
+let letzte: { route: Route; ziel: Ort } | null = null;
 
 function absatz(klasse: string, text: string) {
   const p = document.createElement('p');
@@ -49,9 +57,9 @@ const meterText = (m: number) => `${m < 100 ? Math.round(m) : Math.round(m / 10)
 
 function aktualisiere(einpassen = true) {
   const { start, ziel } = zustand;
-  for (const [seite, w, leer] of [['start', start, 'Tier oder Standort wählen'], ['ziel', ziel, 'Tier oder Ort wählen']] as const) {
+  for (const [seite, w, leer] of [['start', start, t('Tier oder Standort wählen')], ['ziel', ziel, t('Tier oder Ort wählen')]] as const) {
     const s = $(seite).querySelector('span')!;
-    s.textContent = w === 'gps' ? 'Mein Standort' : w?.name ?? leer;
+    s.textContent = w === 'gps' ? t('Mein Standort') : w?.name ?? leer;
     $(seite).classList.toggle('leer', !w);
   }
   $<HTMLButtonElement>('tauschen').disabled = start === 'gps' || (!start && !ziel);
@@ -67,25 +75,39 @@ function aktualisiere(einpassen = true) {
 
   if (route) {
     const [s, z] = [von[route.start], nach[route.ziel]];
-    if (route.meter < 5) inhalt.push(absatz('gross', 'Du bist schon da'));
+    if (route.meter < 5) inhalt.push(absatz('gross', t('Du bist schon da')));
     else {
-      const p = absatz('gross', `${gehminuten(route.meter, GEHTEMPO_KMH)} Min.`);
+      const p = absatz('gross', t('{0} Min.', gehminuten(route.meter, GEHTEMPO_KMH)));
       const strecke = document.createElement('span');
       strecke.textContent = meterText(route.meter);
       p.append(' ', strecke);
       inhalt.push(p);
     }
-    const hinweise = [route.treppen ? 'Route führt über Treppen.' : '', ziel!.hinweis, z.geprueft || ziel!.hinweis.includes('nur ungefähr') ? '' : 'Der Sichtpunkt ist geschätzt und noch nicht vor Ort geprüft.'].filter(Boolean);
+    const hinweise = [
+      termineBei(ziel!), route.treppen ? t('Route führt über Treppen.') : '',
+      zustand.rollen && route.rau >= 5 ? t('Davon etwa {0} m auf unebenem Belag.', Math.round(route.rau)) : '',
+      zustand.rollen && route.unbekannt >= 10 ? t('Auf {0} m ist der Belag nicht bekannt.', Math.round(route.unbekannt)) : '',
+      zustand.rollen ? t('Steigungen sind nicht erfasst.') : '',
+      zustand.rollen && ziel!.art === 'wc' && ziel!.id !== NAECHSTE_WC && !ziel!.rollstuhl ? t('Im Zooplan nicht als rollstuhlgerecht gekennzeichnet.') : '',
+      ziel!.hinweis, z.geprueft || ziel!.ungefaehr ? '' : t('Der Sichtpunkt ist geschätzt und noch nicht vor Ort geprüft.'),
+    ].filter(Boolean);
     if (hinweise.length) inhalt.push(absatz('hinweis', hinweise.join(' ')));
     const zubringer = [s, z].filter((k) => haversine(k.ort, k.lage.punkt) > 2).map((k): [Punkt, Punkt] => [k.ort, k.lage.punkt]);
     karte?.zeige(route.geometrie, start === 'gps' ? null : s.ort, z.ort, zubringer);
     if (einpassen) karte?.passeEin([...route.geometrie, s.ort, z.ort]);
+    letzte = { route, ziel: ziel! };
+    if (route.meter >= 5) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.id = 'wegtext'; b.textContent = t('Weg als Text');
+      b.onclick = () => { if (letzte) zeigeWegtext(letzte.route, letzte.ziel); };
+      inhalt[0].append(b);
+    }
   } else {
     if (start && ziel && von.length + (start === 'gps' ? 0 : 1) > 0) {
-      inhalt.push(absatz('gross', 'Keine Route gefunden'));
-      inhalt.push(absatz('hinweis', zustand.ohneTreppen ? 'Ohne Treppen ist dieses Ziel nicht erreichbar.' : 'Zwischen diesen Punkten ist kein offener Weg bekannt.'));
+      inhalt.push(absatz('gross', t('Keine Route gefunden')));
+      inhalt.push(absatz('hinweis', t(zustand.rollen ? 'Für Rollstuhl und Kinderwagen ist kein Weg zu diesem Ziel bekannt.' : 'Zwischen diesen Punkten ist kein offener Weg bekannt.')));
     } else if (start === 'gps' && position && !von.length) {
-      inhalt.push(absatz('hinweis', 'In deiner Nähe ist kein Weg bekannt. Bitte wähle den Start von Hand.'));
+      inhalt.push(absatz('hinweis', t('In deiner Nähe ist kein Weg bekannt. Bitte wähle den Start von Hand.')));
     }
     const p = start !== 'gps' && start?.punkte.length === 1 ? start.punkte[0].punkt : null;
     karte?.zeige(null, p, ziel?.punkte.length === 1 ? ziel.punkte[0].punkt : null);
@@ -93,6 +115,20 @@ function aktualisiere(einpassen = true) {
   // Nur bei Änderung ersetzen, sonst liest der Screenreader jede GPS-Meldung vor.
   const text = inhalt.map((e) => e.textContent).join('|');
   if (aus.dataset.text !== text) { aus.dataset.text = text; aus.replaceChildren(...inhalt); }
+
+  const tour = tourLeiste(ziel);
+  $('tour').hidden = !tour;
+  if (tour) { $('tour').firstElementChild!.textContent = tour.text; $('tour-weiter').textContent = tour.knopf; $('tour-weiter').onclick = tour.weiter; }
+  karte?.zeigeSchilder('tour', tourSchilder());
+  frischeAuf();
+}
+
+/** Kommentierungen und Fütterungen bezogen auf die jetzige Uhrzeit, auf der Karte und in der Zeile darüber. */
+function zeigeTermine() {
+  const { oben, unten, schilder } = terminLage(), [b, s] = $('jetzt').children;
+  b.textContent = oben; s.textContent = unten;
+  karte?.zeigeSchilder('termine', schilder);
+  frischeAuf();
 }
 
 // ---------- Standort ----------
@@ -104,28 +140,28 @@ function stoppeGps() {
 function starteGps() {
   stoppeGps();
   if (!('geolocation' in navigator) || !isSecureContext) {
-    gpsMeldung = 'Dieser Browser gibt hier keinen Standort frei. Bitte wähle den Start von Hand.';
+    gpsMeldung = t('Dieser Browser gibt hier keinen Standort frei. Bitte wähle den Start von Hand.');
     return;
   }
-  gpsMeldung = 'Standort wird gesucht …';
+  gpsMeldung = t('Standort wird gesucht …');
   gpsUhr = navigator.geolocation.watchPosition((g) => {
     const neu: Position = { punkt: [g.coords.longitude, g.coords.latitude], genauigkeit: g.coords.accuracy };
     const urteil = beurteile(neu, daten.grenze, GPS_MAX_UNGENAU_M);
     karte?.zeigePosition(urteil === 'ausserhalb' ? null : neu);
     const erste = !position;
     if (urteil === 'gut') { position = neu; gpsMeldung = ''; }
-    else if (urteil === 'ausserhalb') { position = null; gpsMeldung = 'Du bist gerade nicht im Zoo. Bitte wähle den Start von Hand.'; }
+    else if (urteil === 'ausserhalb') { position = null; gpsMeldung = t('Du bist gerade nicht im Zoo. Bitte wähle den Start von Hand.'); }
     else {
-      gpsMeldung = `Dein Standort ist nur auf ${Math.round(neu.genauigkeit)} m genau. ` +
-        (position ? 'Die Route beginnt am letzten genauen Standort.' : 'Warte kurz im Freien oder wähle den Start von Hand.');
+      gpsMeldung = t('Dein Standort ist nur auf {0} m genau.', Math.round(neu.genauigkeit)) + ' ' +
+        (position ? t('Die Route beginnt am letzten genauen Standort.') : t('Warte kurz im Freien oder wähle den Start von Hand.'));
     }
     aktualisiere(erste);
   }, (f) => {
     if (f.code === f.PERMISSION_DENIED) {
       stoppeGps();
-      gpsMeldung = 'Der Zugriff auf den Standort ist nicht erlaubt. Du kannst ihn in den Browser-Einstellungen freigeben oder den Start von Hand wählen.';
+      gpsMeldung = t('Der Zugriff auf den Standort ist nicht erlaubt. Du kannst ihn in den Browser-Einstellungen freigeben oder den Start von Hand wählen.');
     } else {
-      gpsMeldung = position ? 'Kein neuer Standort. Die Route beginnt am letzten genauen Standort.' : 'Dein Standort lässt sich gerade nicht bestimmen. Bitte wähle den Start von Hand.';
+      gpsMeldung = position ? t('Kein neuer Standort. Die Route beginnt am letzten genauen Standort.') : t('Dein Standort lässt sich gerade nicht bestimmen. Bitte wähle den Start von Hand.');
     }
     aktualisiere(false);
   }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
@@ -160,7 +196,7 @@ function zeigeTreffer(nur?: Ort[]) {
     return li;
   };
   const zeilen = (os: Ort[], mitBereich: boolean) =>
-    os.map((o) => zeile(o.name, !o.punkte.length ? 'Standort fehlt noch' : mitBereich ? o.bereich : '', o, !o.punkte.length));
+    os.map((o) => zeile(o.name, !o.punkte.length ? t('Standort fehlt noch') : mitBereich ? t(o.bereich) : '', o, !o.punkte.length));
   const leer = !eingabe.value.trim() && !nur;
   const treffer = nur ?? suche(orte, eingabe.value).filter((o) => seite === 'ziel' || o.id !== NAECHSTE_WC);
   // Ohne Eingabe nach Themenwelten gegliedert, sonst nach Treffergüte.
@@ -168,22 +204,22 @@ function zeigeTreffer(nur?: Ort[]) {
     const kopf = document.createElement('li'), h = document.createElement('h3');
     kopf.className = 'welt';
     kopf.style.setProperty('--welt', satt);
-    h.textContent = welt;
+    h.textContent = t(welt);
     kopf.append(h);
     return [kopf, ...zeilen(treffer.filter((o) => o.bereich === welt), false)];
   });
   if (seite === 'start' && leer) {
-    const gps = zeile('Mein Standort', 'per GPS', 'gps');
+    const gps = zeile(t('Mein Standort'), t('per GPS'), 'gps');
     gps.className = 'gps';
     liste.unshift(gps);
   }
-  if (!liste.length) { const li = document.createElement('li'); li.className = 'nichts'; li.textContent = 'Nichts mit diesem Namen gefunden.'; liste.push(li); }
+  if (!liste.length) { const li = document.createElement('li'); li.className = 'nichts'; li.textContent = t('Nichts mit diesem Namen gefunden.'); liste.push(li); }
   $('treffer').replaceChildren(...liste);
   $('treffer').scrollTop = 0;
 }
 function oeffneSuche(s: Seite, nur?: Ort[]) {
   seite = s;
-  $('suche-titel').textContent = s === 'start' ? 'Wo startest du?' : 'Wohin möchtest du?';
+  $('suche-titel').textContent = s === 'start' ? t('Wo startest du?') : t('Wohin möchtest du?');
   eingabe.value = '';
   zeigeTreffer(nur);
   dialog.showModal();
@@ -212,13 +248,27 @@ $('tauschen').addEventListener('click', () => {
   [zustand.start, zustand.ziel] = [zustand.ziel, zustand.start];
   aktualisiere();
 });
-$('ohne-treppen').addEventListener('change', (e) => { zustand.ohneTreppen = (e.target as HTMLInputElement).checked; aktualisiere(); });
+const haken = (id: string, an: boolean, tu: (an: boolean) => void) => {
+  const e = $<HTMLInputElement>(id);
+  e.checked = an;
+  e.addEventListener('change', () => tu(e.checked));
+};
+haken('rollen', zustand.rollen, (an) => { zustand.rollen = an; merke({ rollen: an }); zeigeGruppen(); aktualisiere(); });
+let kontrast = lies().kontrast ?? matchMedia('(prefers-contrast: more)').matches;
+const setzeKontrast = () => { document.documentElement.classList.toggle('kontrast', kontrast); void karte?.setzeKontrast(kontrast); };
+haken('kontrast', kontrast, (an) => { kontrast = an; merke({ kontrast: an }); setzeKontrast(); });
+setzeKontrast();
+$('sprache').textContent = englisch ? 'Deutsch' : 'English';
+$('sprache').lang = englisch ? 'de' : 'en';
+$('sprache').addEventListener('click', () => { merke({ sprache: englisch ? 'de' : 'en' }); location.reload(); });
 const gruppen = new Set<string>();
+/** Mit Rollstuhl sind die Aufzüge immer zu sehen. */
+const zeigeGruppen = () => void karte?.zeigeGruppen(new Set([...gruppen, ...(zustand.rollen ? ['aufzug'] : [])]));
 for (const b of document.querySelectorAll<HTMLButtonElement>('#gruppen button')) b.addEventListener('click', () => {
   const g = b.dataset.gruppe!, an = !gruppen.delete(g);
   if (an) gruppen.add(g);
   b.setAttribute('aria-pressed', String(an));
-  void karte?.zeigeGruppen(gruppen);
+  zeigeGruppen();
 });
 $('uebersicht').addEventListener('click', () => karte?.passeEin([]));
 $('info-auf').addEventListener('click', () => $<HTMLDialogElement>('info').showModal());
@@ -230,12 +280,26 @@ function tippeAufTier(ids: string[]) {
   else if (wahl.length) oeffneSuche('ziel', wahl);
 }
 
+starteListen({
+  vomStart: (o) => wegZwischen(zustand.start, o), zwischen: wegZwischen,
+  startName: () => (zustand.start === 'gps' ? (position ? t('Mein Standort') : null) : zustand.start?.name ?? null),
+  brauchtStart: () => { if (!zustand.start) waehle('start', 'gps'); },
+  waehleZiel: (o) => waehle('ziel', o),
+  // Wer mit GPS geht, bleibt dabei.
+  startetBei: (o) => { if (zustand.start !== 'gps' || !position) waehle('start', o); },
+  aktualisiere: () => aktualisiere(false),
+});
 aktualisiere(false);
+zeigeTermine();
+setInterval(zeigeTermine, 10_000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) zeigeTermine(); });
 // Die Karte ist groß und braucht WebGL. Suche und Strecke funktionieren auch ohne sie.
 import('./karte.ts').then(({ Kartenansicht }) => { 
   karte = new Kartenansicht($('karte'), tippeAufTier);
   aktualisiere();
-  if (gruppen.size) void karte.zeigeGruppen(gruppen);
+  if (gruppen.size || zustand.rollen) zeigeGruppen();
+  if (kontrast) setzeKontrast();
+  zeigeTermine();
   // Nur im Entwicklungsserver: Orte per Ziehen korrigieren. Der Build lässt den Zweig weg.
   if (import.meta.env.DEV) { const { map } = karte; map.once('load', () => void import('./entwickeln.ts').then((m) => m.starteBearbeitung(map))); }
 })

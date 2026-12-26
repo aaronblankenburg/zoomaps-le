@@ -68,12 +68,18 @@ test('Bedienung im Handyformat', { timeout: 90_000 }, async (t) => {
     }
   });
 
-  await t.test('Ohne Treppen', async () => {
+  await t.test('Rollstuhl & Kinderwagen: keine Treppen, Hinweise, nur rollstuhlgerechte WCs', async () => {
     await b.waehle('ziel', 'elefant');
-    await b.klick('ohne-treppen');
-    assert.match(await b.text('ergebnis'), /Min\./);
+    await b.klick('rollen');
+    assert.match(await b.text('ergebnis'), /Min\.[^]*Steigungen sind nicht erfasst/);
     assert.doesNotMatch(await b.text('ergebnis'), /über Treppen/);
-    await b.klick('ohne-treppen');
+    // Am Eingang gibt es ein WC, das im Plan nicht als rollstuhlgerecht steht.
+    await b.waehle('start', 'toilette am ein');
+    await b.waehle('ziel', 'nächste toi');
+    const mit = Number((await b.text('ergebnis')).match(/(\d+) m\b/)?.[1]);
+    assert.ok(mit > 20, `${mit}`);
+    await b.klick('rollen');
+    assert.match(await b.text('ergebnis'), /schon da/);
   });
 
   const recht = (setting) => b.sende('Browser.setPermission', { permission: { name: 'geolocation' }, setting, origin: b.herkunft });
@@ -100,7 +106,7 @@ test('Bedienung im Handyformat', { timeout: 90_000 }, async (t) => {
     assert.equal(await b.js("document.querySelector('#quelle a').href"), 'https://www.openstreetmap.org/copyright');
     assert.ok(await b.js("document.getElementById('quelle').checkVisibility() && document.getElementById('inoffiziell').checkVisibility()"));
     assert.deepEqual(b.fremdeAnfragen(), []);
-    assert.equal(await b.js('document.cookie + localStorage.length + sessionStorage.length'), '00');
+    assert.equal(await b.js('document.cookie + sessionStorage.length'), '0');
     assert.ok(await b.js('document.documentElement.scrollWidth <= innerWidth'));
     assert.deepEqual(b.fehler(), []);
   });
