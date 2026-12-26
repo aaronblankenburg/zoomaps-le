@@ -2,8 +2,8 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './stil.css';
 import { GEHTEMPO_KMH, GPS_MAX_ABSTAND_M, GPS_MAX_UNGENAU_M, MAX_ABSTAND_M } from './konfig.ts';
-import { graph, karte as daten, NAECHSTE_WC, orte, stand, type Ort } from './daten.ts';
-import { haversine, type Punkt } from './lib/geo.ts';
+import { graph, halle, karte as daten, NAECHSTE_WC, orte, stand, type Ort } from './daten.ts';
+import { haversine, imRing, type Punkt } from './lib/geo.ts';
 import { aufKante, finde, gehminuten, type Lage } from './lib/route.ts';
 import { beurteile, type Position } from './lib/standort.ts';
 import { suche } from './lib/suche.ts';
@@ -28,7 +28,7 @@ const optionen = () => ({ ohneTreppen: zustand.ohneTreppen });
 function lagen(w: Wahl): Kandidat[] {
   if (w === 'gps') {
     if (!position) return [];
-    const lage = aufKante(graph, position.punkt, { ...optionen(), max: GPS_MAX_ABSTAND_M, innenAufschlag: 10 });
+    const lage = aufKante(graph, position.punkt, { ...optionen(), max: GPS_MAX_ABSTAND_M, innenAufschlag: imRing(position.punkt, halle) ? 0 : 10 });
     return lage ? [{ lage, ort: position.punkt, geprueft: true }] : [];
   }
   return (w?.punkte ?? []).flatMap((s) => {

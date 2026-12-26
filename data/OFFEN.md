@@ -18,7 +18,7 @@ Nicht aus dem Zooplan ausgemessen (er ist verzerrt), sondern aus der Nachbarscha
 - Weitere Hirschart (41): nördlichstes Waldgehege, way/35680859
 - Pudu (61): Südspitze Feuerland, way/1376676854
 
-Alle 18 Einträge in Gondwanaland (Plan 11 bis 28) haben einen ungefähren Platz am Rundweg der Halle, abgeleitet aus der Reihenfolge der Stationen im Plan. Routen enden weiterhin am Eingang der Halle.
+Alle 18 Einträge in Gondwanaland (Plan 11 bis 28) haben einen ungefähren Platz am Rundweg der Halle, abgeleitet aus der Reihenfolge der Stationen im Plan. Routen führen auf den Hallenwegen bis dorthin. Vor Ort prüfen: Plätze, Einbahnrichtung und ob der kurze Weg über die Dorfplätze zu Gavial, Komodowaran und Tapir erlaubt ist.
 
 Korrigieren: `npm run dev`, dann „Orte bearbeiten“.
 

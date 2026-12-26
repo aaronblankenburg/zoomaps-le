@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { haversine, imRing } from '../src/lib/geo.ts';
+import { aufKante, finde } from '../src/lib/route.ts';
 import { GONDWANALAND, begehbar, naechsteKante } from '../scripts/lib/graph.mjs';
 import { ladeOsm, punkt } from '../scripts/lib/osm.mjs';
 import { slug } from '../scripts/lib/slug.mjs';
@@ -33,8 +34,7 @@ test('Tiere: Felder, eindeutige IDs, gültige Ziele', () => {
   for (const t of tiere) {
     assert.ok(['aktiv', 'winter', 'umbau', 'ohne_standort'].includes(t.status), t.id);
     assert.ok(t.name && t.bereich && typeof t.hinweis === 'string', t.id);
-    if (t.ziel) assert.ok(ids.has(t.ziel) && t.sichtpunkte.length === 0, t.id);
-    else assert.equal(t.sichtpunkte.length === 0, t.status === 'ohne_standort', t.id);
+    assert.equal(t.sichtpunkte.length === 0, t.status === 'ohne_standort', t.id);
     for (const s of [...t.sichtpunkte, ...t.orte ?? []]) assert.equal(typeof s.geprueft, 'boolean', t.id);
   }
 });
@@ -53,7 +53,7 @@ test('Einrichtungen: alle aus dem Zooplan da, mit bekannter Art, Ort im Zoo und 
   for (const e of einrichtungen) {
     assert.ok(e.name && ARTEN[e.art] && typeof e.hinweis === 'string', e.id);
     assert.ok(e.orte.length && e.orte.every((o) => imZoo([o.lon, o.lat], grenze) && typeof o.geprueft === 'boolean'), e.id);
-    assert.equal(e.sichtpunkte.length === 0, e.ziel === 'gondwanaland', e.id);
+    assert.ok(e.sichtpunkte.length, e.id);
   }
 });
 
@@ -68,8 +68,23 @@ test('Jeder Sichtpunkt: höchstens 30 m vom Weg, hin und zurück erreichbar', ()
   }
 });
 
-test('Außer Gondwanaland liegt kein Ziel in der Halle', async () => {
+const inHalle = (t) => t.hinweis.includes('In der Halle Gondwanaland.');
+
+test('Orte in Gondwanaland haben ihr Ziel in der Halle, alle anderen draußen', async () => {
   const osm = await ladeOsm();
   const halle = osm.way.get(GONDWANALAND).nodes.map((n) => punkt(osm, n));
-  for (const t of alle) for (const s of t.sichtpunkte) assert.ok(!imRing([s.lon, s.lat], halle), t.id);
+  // Von Hand gesetzte Punkte dürfen abweichen.
+  for (const t of alle) for (const s of t.sichtpunkte) if (!s.hand) assert.equal(imRing([s.lon, s.lat], halle), inHalle(t), t.id);
+});
+
+test('In Gondwanaland navigieren: vom Haupteingang hin, untereinander und zum Ausgang', () => {
+  const lage = (p) => aufKante(graph, p, { max: 30 });
+  const innen = alle.filter(inHalle).map((t) => [t.id, t.sichtpunkte.map((s) => lage([s.lon, s.lat]))]);
+  assert.ok(innen.length > 25);
+  const [ein, aus] = [eingang, ausgang].map((k) => [lage(graph.knoten[k])]);
+  for (const [id, l] of innen) {
+    assert.ok(finde(graph, ein, l), `Eingang → ${id}`);
+    assert.ok(finde(graph, l, aus), `${id} → Ausgang`);
+    for (const [id2, l2] of innen) assert.ok(finde(graph, l, l2), `${id} → ${id2}`);
+  }
 });

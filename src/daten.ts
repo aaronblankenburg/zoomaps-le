@@ -2,7 +2,7 @@ import einrichtungenJson from '../data/einrichtungen.json';
 import graphJson from '../data/graph.json';
 import karteJson from '../data/karte.json';
 import tiereJson from '../data/tiere.json';
-import type { FeatureCollection } from 'geojson';
+import type { FeatureCollection, Polygon } from 'geojson';
 import type { Punkt } from './lib/geo.ts';
 import type { Graph } from './lib/route.ts';
 import { ARTEN } from './welten.ts';
@@ -17,7 +17,7 @@ export interface Ort {
   punkte: { punkt: Punkt; geprueft: boolean }[];
 }
 interface Stelle { lat: number; lon: number; geprueft: boolean }
-interface Eintrag { id: string; name: string; hinweis: string; ziel?: string; sichtpunkte: Stelle[] }
+interface Eintrag { id: string; name: string; hinweis: string; sichtpunkte: Stelle[] }
 interface Tier extends Eintrag { bereich: string; status: string }
 interface Einrichtung extends Eintrag { art: string; orte: Stelle[] }
 
@@ -28,8 +28,10 @@ export const karte = karteJson as unknown as {
   grenze: Punkt[]; flaechen: FeatureCollection; punkte: FeatureCollection; wege: FeatureCollection;
 };
 
+/** Umriss von Gondwanaland. */
+export const halle = (karte.flaechen.features.find((f) => f.properties?.tiere?.includes('gondwanaland'))!.geometry as Polygon).coordinates[0] as Punkt[];
+
 const tiere = tiereJson.tiere as Tier[];
-const nachId = new Map(tiere.map((t) => [t.id, t]));
 const tor = (id: string, name: string, knoten: string): Ort =>
   ({ id, name, bereich: 'Eingang und Ausgang', hinweis: '', punkte: [{ punkt: graph.knoten[knoten], geprueft: true }] });
 
@@ -41,8 +43,8 @@ export const einrichtungsKarte: FeatureCollection = {
     properties: { tiere: [e.id], name: e.name, art: e.art, gruppe: ARTEN[e.art].bereich },
   }))),
 };
-const punkteVon = (t: Eintrag) => (t.ziel ? nachId.get(t.ziel)! : t).sichtpunkte.map((s) => ({ punkt: [s.lon, s.lat] as Punkt, geprueft: s.geprueft }));
-/** Als Ziel alle Toiletten zugleich: die Route endet an der nächsten. Die Halle bleibt außen vor, dort zählt nur der Eingang. */
+const punkteVon = (t: Eintrag) => t.sichtpunkte.map((s) => ({ punkt: [s.lon, s.lat] as Punkt, geprueft: s.geprueft }));
+/** Als Ziel alle Toiletten zugleich: die Route endet an der nächsten. */
 export const NAECHSTE_WC = 'naechste-toilette';
 
 export const orte: Ort[] = [
@@ -52,6 +54,6 @@ export const orte: Ort[] = [
     id: t.id, name: t.name, bereich: t.bereich, hinweis: t.hinweis,
     punkte: punkteVon(t),
   })),
-  { id: NAECHSTE_WC, name: 'Nächste Toilette', bereich: ARTEN.wc.bereich, hinweis: '', zeichen: ARTEN.wc.zeichen, punkte: einrichtungen.filter((e) => e.art === 'wc' && !e.ziel).flatMap(punkteVon) },
+  { id: NAECHSTE_WC, name: 'Nächste Toilette', bereich: ARTEN.wc.bereich, hinweis: '', zeichen: ARTEN.wc.zeichen, punkte: einrichtungen.filter((e) => e.art === 'wc').flatMap(punkteVon) },
   ...einrichtungen.map((e) => ({ id: e.id, name: e.name, bereich: ARTEN[e.art].bereich, hinweis: e.hinweis, zeichen: ARTEN[e.art].zeichen, punkte: punkteVon(e) })),
 ];

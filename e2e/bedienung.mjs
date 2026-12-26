@@ -40,9 +40,19 @@ test('Bedienung im Handyformat', { timeout: 90_000 }, async (t) => {
     assert.match(await b.text('ziel'), /Löwe/);
   });
 
-  await t.test('Gondwanaland-Tiere führen zur Halle, Tiere ohne Standort sind gesperrt', async () => {
-    await b.waehle('ziel', 'ozelot');
-    assert.match(await b.text('ergebnis'), /Min\.[^]*Halle Gondwanaland/);
+  await t.test('Navigation bis zum Tier in Gondwanaland und innerhalb der Halle', async () => {
+    const meter = async (von, nach) => {
+      await b.waehle('start', von);
+      await b.waehle('ziel', nach);
+      const t = await b.text('ergebnis');
+      assert.match(t, /Min\./);
+      return Number(t.match(/(\d+) m\b/)[1]);
+    };
+    const eingang = await meter('koala', 'gondwanaland');
+    assert.ok(await meter('koala', 'ozelot') > eingang + 50);
+    assert.match(await b.text('ergebnis'), /Halle Gondwanaland/);
+    // Der Rundweg ist eine Einbahn.
+    assert.ok(await meter('faultier', 'riesenotter') < await meter('riesenotter', 'faultier'));
     await b.klick('ziel');
     assert.ok(await b.js("[...document.querySelectorAll('#treffer button')].every((x) => x.disabled === x.innerText.includes('Standort fehlt'))"));
     await b.klick('suche-zu');

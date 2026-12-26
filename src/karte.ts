@@ -65,8 +65,8 @@ const stil: StyleSpecification = {
       },
       paint: { 'text-color': '#16344a', 'text-halo-color': '#fff', 'text-halo-width': 1.8 },
     })),
-    ...([['tiere-halle', 'punkte', ['has', 'halle'], 16.5], ['tiere-punkte', 'punkte', ['all', ['has', 'tiere'], ['!', ['has', 'halle']]], 0], ['tiere-flaechen', 'flaechen', ['has', 'tiere'], 0]] as const).map(([id, source, filter, minzoom]) => ({
-      id, type: 'symbol' as const, source, minzoom, filter: filter as never,
+    ...([['tiere-punkte', 'punkte'], ['tiere-flaechen', 'flaechen']] as const).map(([id, source]) => ({
+      id, type: 'symbol' as const, source, filter: ['has', 'tiere'] as never,
       layout: {
         'icon-image': ['get', 'bild'] as never, 'icon-size': ['interpolate', ['linear'], ['zoom'], 15, 0.62, 18, 1] as never, 'icon-padding': 0,
         'text-field': ['get', 'name'] as never, 'text-font': ['sans-serif'], 'text-size': ['interpolate', ['linear'], ['zoom'], 15, 11, 18, 15] as never,
@@ -130,7 +130,7 @@ export class Kartenansicht {
     this.map.keyboard.disableRotation();
     this.bereit = new Promise((ok) => this.map.once('load', ok));
     this.map.once('style.load', () => { for (const [id, bild] of bilder) this.map.addImage(id, bild, { pixelRatio: 2 }); });
-    const ebenen = ['tiere-halle', 'tiere-punkte', 'tiere-flaechen', 'orte-an', 'orte-nah'];
+    const ebenen = ['tiere-punkte', 'tiere-flaechen', 'orte-an', 'orte-nah'];
     this.map.on('click', ebenen, (e) => {
       // Je nach MapLibre-Version kommen Listen als Array oder als JSON-Text zurück.
       const t = e.features?.[0]?.properties.tiere as string[] | string | undefined;
@@ -145,7 +145,7 @@ export class Kartenansicht {
     await this.bereit;
     for (const e of ['orte-nah', 'orte-an'] as const) this.map.setFilter(e, gruppenfilter(e, an));
     // Eingeschaltete Einrichtungen gehen vor, sonst würden Tiere sie verdecken.
-    this.map.moveLayer('orte-an', an.size ? 'genauigkeit' : 'tiere-halle');
+    this.map.moveLayer('orte-an', an.size ? 'genauigkeit' : 'tiere-punkte');
   }
 
   private async setze(id: string, d: FeatureCollection | Feature) {

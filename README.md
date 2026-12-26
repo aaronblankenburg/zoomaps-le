@@ -52,7 +52,7 @@ Vorschau: `vorschau/index.html` direkt im Browser öffnen. Offene Fragen: `data/
 - Wird ein Tier um mehr als 25 m verschoben, ersetzt ein neuer Vorschlag die ungeprüften Sichtpunkte dieses Geheges.
 - Haken „vor Ort geprüft“ setzt `geprueft`. „Rückgängig“ gilt bis zum Neuladen, danach hilft Git.
 
-Verschobene Punkte tragen `hand: true`. `npm run sichtpunkte -- --neu` rechnet nur Tiere neu, bei denen nichts geprüft oder von Hand verschoben ist. Tiere mit `ziel` führen zum genannten Eintrag, etwa alle aus Gondwanaland. `status` ist `aktiv`, `winter` (eventuell eingeschränkt), `umbau` (soll umgestaltet werden) oder `ohne_standort`.
+Verschobene Punkte tragen `hand: true`. `npm run sichtpunkte -- --neu` rechnet nur Tiere neu, bei denen nichts geprüft oder von Hand verschoben ist. `status` ist `aktiv`, `winter` (eventuell eingeschränkt), `umbau` (soll umgestaltet werden) oder `ohne_standort`.
 
 **Orte wie Gastronomie, Toiletten, Spielplätze, Erlebnisse und Service** stehen in `data/einrichtungen.json`, mit denselben Feldern wie Tiere und `art` (siehe `ARTEN` in `src/welten.ts`). Grundlage ist `einrichtungen` in `data/zooplan-abgleich.json`; `npm run sichtpunkte` ergänzt fehlende. Im Bearbeitungsmodus blendet die Symbolleiste links die Gruppen ein, verschoben wird wie bei Tieren.
 
