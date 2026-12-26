@@ -4,7 +4,7 @@ Fußgänger-Navigation für den Zoo Leipzig. Inoffizielles Projekt, nicht mit de
 
 ```sh
 npm install
-npm run dev      # Entwicklung
+npm run dev      # Entwicklung, mit „Orte bearbeiten“ auf der Karte
 npm run build    # fertige Seite in dist/
 npm run preview  # dist/ lokal ansehen, auch offline
 npm test         # Routing, Graph und Daten
@@ -45,7 +45,14 @@ Vorschau: `vorschau/index.html` direkt im Browser öffnen. Offene Fragen: `data/
 
 **Reihenfolge nach einem OSM-Import:** `npm run osm:holen`, `npm run daten`, `npm test`. `npm run build` baut Graph und Karte immer frisch.
 
-**Sichtpunkte** stehen in `data/tiere.json`. Nach der Prüfung vor Ort Koordinaten anpassen und `geprueft` auf `true` setzen. `npm run sichtpunkte -- --neu` rechnet nur Tiere neu, bei denen noch kein Punkt geprüft ist. Beginnt der `hinweis` mit „Standort nur ungefähr“, diesen Satz nach der Prüfung löschen. Tiere mit `ziel` führen zum genannten Eintrag, etwa alle aus Gondwanaland. `status` ist `aktiv`, `winter` (eventuell eingeschränkt), `umbau` (soll umgestaltet werden) oder `ohne_standort`.
+**Orte per Ziehen korrigieren:** `npm run dev` starten und auf der Karte „Orte bearbeiten“ antippen. Jede Änderung landet sofort in `data/tiere.json` und `data/karte.json`. Das geht nur im Entwicklungsserver, die fertige App enthält davon nichts.
+
+- Rundes Abzeichen: Platz des Tiers auf der Karte (`orte`). Fehlt `orte`, gilt das Gehege aus OSM.
+- Nummern: Sichtpunkte (`sichtpunkte`), an denen Routen enden. Sie rasten auf dem nächsten offenen Weg ein.
+- Wird ein Tier um mehr als 25 m verschoben, ersetzt ein neuer Vorschlag die ungeprüften Sichtpunkte dieses Geheges.
+- Haken „vor Ort geprüft“ setzt `geprueft`. „Rückgängig“ gilt bis zum Neuladen, danach hilft Git.
+
+Verschobene Punkte tragen `hand: true`. `npm run sichtpunkte -- --neu` rechnet nur Tiere neu, bei denen nichts geprüft oder von Hand verschoben ist. Tiere mit `ziel` führen zum genannten Eintrag, etwa alle aus Gondwanaland. `status` ist `aktiv`, `winter` (eventuell eingeschränkt), `umbau` (soll umgestaltet werden) oder `ohne_standort`.
 
 **Wege** nie in den OSM-Dateien ändern, sondern in `data/korrekturen.geojson`. Jede Korrektur ist ein LineString mit:
 

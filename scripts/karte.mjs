@@ -11,11 +11,14 @@ const rund = (c) => (typeof c[0] === 'number' ? c.map((x) => +x.toFixed(6)) : c.
 const f = (geometry, properties) => ({ type: 'Feature', geometry: { ...geometry, coordinates: rund(geometry.coordinates) }, properties });
 // Zu jedem OSM-Objekt: Beschriftung, Themenwelt und die Tiere, die man dort auswählen kann.
 const zuordnung = new Map([['way/760560327', { name: 'Gondwanaland', bereich: 'Gondwanaland', tiere: ['gondwanaland'] }]]);
+const eintrag = new Map(ziele.map((z) => [z.id, z]));
 for (const t of tiere) for (const ref of t.osm) {
   if (t.bereich === 'Gondwanaland') continue;
-  const e = zuordnung.get(ref) ?? { bereich: t.bereich, tiere: [] };
+  // Tiere mit eigenen Orten stehen dort. Das Gehege behält nur seine Farbe.
+  if (eintrag.get(slug(t.name))?.orte) { zuordnung.set(ref, { bereich: t.bereich, ...zuordnung.get(ref) }); continue; }
+  const e = zuordnung.get(ref) ?? { bereich: t.bereich };
   const kurz = t.name.replace(/ \(.*\)$/, '');
-  zuordnung.set(ref, { ...e, name: e.name ? `${e.name}, ${kurz}` : kurz, tiere: [...e.tiere, slug(t.name)] });
+  zuordnung.set(ref, { ...e, name: e.name ? `${e.name}, ${kurz}` : kurz, tiere: [...e.tiere ?? [], slug(t.name)] });
 }
 
 const flaechen = [], punkte = [], wege = [];
@@ -35,8 +38,12 @@ for (const { geometry: g, properties: p } of zoo.features) {
 }
 // Tiere ohne eigenes OSM-Objekt erscheinen an ihrem ungefähren Sichtpunkt.
 for (const t of tiere) {
-  const s = t.lage && !t.osm.length && ziele.find((z) => z.id === slug(t.name))?.sichtpunkte[0];
+  const s = t.lage && !t.osm.length && !eintrag.get(slug(t.name))?.orte && eintrag.get(slug(t.name))?.sichtpunkte[0];
   if (s) punkte.push(f({ type: 'Point', coordinates: [s.lon, s.lat] }, { art: 'gehege', name: t.name.replace(/^Tiere im /, ''), bereich: t.bereich, tiere: [slug(t.name)] }));
+}
+// Von Hand gesetzte Orte und die Plätze in der Halle.
+for (const z of ziele) for (const o of z.orte ?? []) {
+  punkte.push(f({ type: 'Point', coordinates: [o.lon, o.lat] }, { art: 'gehege', name: z.name.replace(/ \(.*\)$/, '').replace(/^Tiere im /, ''), bereich: z.bereich, tiere: [z.id], ...(z.ziel && { halle: true }) }));
 }
 // Gehege ohne eigenen Eintrag gehören zur Themenwelt der Tiere, die als Punkt darin liegen (Savanne).
 for (const g of flaechen) {

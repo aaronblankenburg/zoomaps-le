@@ -223,6 +223,11 @@ function tippeAufTier(ids: string[]) {
 
 aktualisiere(false);
 // Die Karte ist groß und braucht WebGL. Suche und Strecke funktionieren auch ohne sie.
-import('./karte.ts').then(({ Kartenansicht }) => { karte = new Kartenansicht($('karte'), tippeAufTier); aktualisiere(); })
+import('./karte.ts').then(({ Kartenansicht }) => { 
+  karte = new Kartenansicht($('karte'), tippeAufTier);
+  aktualisiere();
+  // Nur im Entwicklungsserver: Orte per Ziehen korrigieren. Der Build lässt den Zweig weg.
+  if (import.meta.env.DEV) { const { map } = karte; map.once('load', () => void import('./entwickeln.ts').then((m) => m.starteBearbeitung(map))); }
+})
   .catch((f: unknown) => { console.error(f); $('kartenfehler').hidden = false; });
 starteOffline($('neu'), $<HTMLButtonElement>('neu-laden'));

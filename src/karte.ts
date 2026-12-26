@@ -49,8 +49,9 @@ const stil: StyleSpecification = {
     { id: 'treppe', type: 'line', source: 'wege', filter: ['get', 'treppe'], paint: { 'line-color': '#6b5538', 'line-width': breite(2, 23), 'line-dasharray': [0.15, 0.15] } },
     { id: 'wc', type: 'symbol', source: 'punkte', minzoom: 16, filter: ['==', ['get', 'art'], 'wc'],
       layout: { 'text-field': 'WC', 'text-font': ['sans-serif'], 'text-size': 12 }, paint: { 'text-color': '#0b4a6f', 'text-halo-color': '#fff', 'text-halo-width': 2 } },
-    ...(['punkte', 'flaechen'] as const).map((source) => ({
-      id: `tiere-${source}`, type: 'symbol' as const, source, filter: ['has', 'tiere'] as never,
+    // Die Plätze in Gondwanaland erst beim Heranzoomen, in der Übersicht steht dort die Halle.
+    ...([['tiere-halle', 'punkte', ['has', 'halle'], 16.5], ['tiere-punkte', 'punkte', ['all', ['has', 'tiere'], ['!', ['has', 'halle']]], 0], ['tiere-flaechen', 'flaechen', ['has', 'tiere'], 0]] as const).map(([id, source, filter, minzoom]) => ({
+      id, type: 'symbol' as const, source, minzoom, filter: filter as never,
       layout: {
         'icon-image': ['get', 'bild'] as never, 'icon-size': ['interpolate', ['linear'], ['zoom'], 15, 0.62, 18, 1] as never, 'icon-padding': 0,
         'text-field': ['get', 'name'] as never, 'text-font': ['sans-serif'], 'text-size': ['interpolate', ['linear'], ['zoom'], 15, 11, 18, 15] as never,
@@ -96,7 +97,7 @@ function marke(klasse: string): HTMLElement {
 }
 
 export class Kartenansicht {
-  private map: Karte;
+  readonly map: Karte;
   private bereit: Promise<unknown>;
   private marken = { start: new Marker({ element: marke('start') }), ziel: new Marker({ element: marke('ziel'), anchor: 'bottom' }), ich: new Marker({ element: marke('ich') }) };
   private grenzen: LngLatBounds;
@@ -114,7 +115,7 @@ export class Kartenansicht {
     this.map.keyboard.disableRotation();
     this.bereit = new Promise((ok) => this.map.once('load', ok));
     this.map.once('style.load', () => { for (const [id, bild] of bilder) this.map.addImage(id, bild, { pixelRatio: 2 }); });
-    const ebenen = ['tiere-punkte', 'tiere-flaechen'];
+    const ebenen = ['tiere-halle', 'tiere-punkte', 'tiere-flaechen'];
     this.map.on('click', ebenen, (e) => {
       // Je nach MapLibre-Version kommen Listen als Array oder als JSON-Text zurück.
       const t = e.features?.[0]?.properties.tiere as string[] | string | undefined;

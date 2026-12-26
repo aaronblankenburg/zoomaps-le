@@ -1,5 +1,5 @@
 {
- "_hinweis": "Von Hand gepflegt. Fakten (Namen, Bereiche, Einschränkungen) aus dem Zooplan, Stand Oktober 2026. quelle: text = im Plan benannt, bild = nur abgebildet, Bestimmung unsicher. treffer: tier = Tier in OSM benannt, anlage = nur Gebäude/Anlage, fehlt = nichts gefunden. status: winter = im Winter evtl. eingeschränkt, umbau = Anlage soll umgestaltet werden (kann trotzdem offen sein). blick: Aussichtspunkte und Eingänge aus OSM, an denen man das Tier vermutlich sieht. lage: nachbar = Standort nicht gemessen, sondern aus der Nachbarschaft im Plan abgeleitet und an einem OSM-Objekt verankert.",
+ "_hinweis": "Von Hand gepflegt. Fakten (Namen, Bereiche, Einschränkungen) aus dem Zooplan, Stand Oktober 2026. quelle: text = im Plan benannt, bild = nur abgebildet, Bestimmung unsicher. treffer: tier = Tier in OSM benannt, anlage = nur Gebäude/Anlage, fehlt = nichts gefunden. status: winter = im Winter evtl. eingeschränkt, umbau = Anlage soll umgestaltet werden (kann trotzdem offen sein). blick: Aussichtspunkte und Eingänge aus OSM, an denen man das Tier vermutlich sieht. lage: nachbar = Standort nicht gemessen, sondern aus der Nachbarschaft im Plan abgeleitet und an einem OSM-Objekt verankert. halle: Wegpunkt in Gondwanaland, abgeleitet aus der Reihenfolge der Stationen am Rundweg im Plan, nicht gemessen.",
  "zooplan_stand": "2026-10",
  "tiere": [
   {
@@ -710,12 +710,23 @@
    "hinweis": "Lagune erfasst, Art nicht"
   },
   {
+   "name": "Nachtaktive Tiere (Vulkanstollen)",
+   "bereich": "Gondwanaland",
+   "plan_nr": 11,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": [],
+   "hinweis": "Laut Plan lebende Fossilien und nachtaktive Tiere, Arten nicht genannt",
+   "halle": "node/7105055251"
+  },
+  {
    "name": "Faultier",
    "bereich": "Gondwanaland",
    "plan_nr": 16,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/7105055224"
   },
   {
    "name": "Riesenotter",
@@ -723,7 +734,8 @@
    "plan_nr": 17,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/7105055229"
   },
   {
    "name": "Ozelot",
@@ -731,7 +743,8 @@
    "plan_nr": 18,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/12901837965"
   },
   {
    "name": "Kronenmaki",
@@ -739,7 +752,8 @@
    "plan_nr": 19,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/7105055204"
   },
   {
    "name": "Strahlenschildkröte",
@@ -747,7 +761,8 @@
    "plan_nr": 19,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/7105055243"
   },
   {
    "name": "Kirk-Dikdik",
@@ -755,7 +770,8 @@
    "plan_nr": 21,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/7105055245"
   },
   {
    "name": "Eulenkopfmeerkatze",
@@ -763,7 +779,8 @@
    "plan_nr": 21,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/3654719667"
   },
   {
    "name": "Zwergflusspferd",
@@ -771,7 +788,8 @@
    "plan_nr": 22,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/7105055249"
   },
   {
    "name": "Dianameerkatze",
@@ -779,7 +797,8 @@
    "plan_nr": 22,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/7105055188"
   },
   {
    "name": "Fischkatze",
@@ -787,7 +806,8 @@
    "plan_nr": 23,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/7105055185"
   },
   {
    "name": "Hornvogel",
@@ -796,7 +816,8 @@
    "quelle": "bild",
    "treffer": "fehlt",
    "osm": [],
-   "hinweis": "Nur abgebildet, Art unklar"
+   "hinweis": "Nur abgebildet, Art unklar",
+   "halle": "node/3654719672"
   },
   {
    "name": "Zwergotter",
@@ -804,7 +825,8 @@
    "plan_nr": 24,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/7105055176"
   },
   {
    "name": "Braune Landschildkröte",
@@ -812,7 +834,8 @@
    "plan_nr": 24,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/7105055177"
   },
   {
    "name": "Sunda-Gavial",
@@ -820,7 +843,8 @@
    "plan_nr": 26,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/7105055172"
   },
   {
    "name": "Komodowaran",
@@ -828,7 +852,8 @@
    "plan_nr": 27,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/3654719680"
   },
   {
    "name": "Schabrackentapir",
@@ -836,7 +861,8 @@
    "plan_nr": 28,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "halle": "node/7105055147"
   },
   {
    "name": "Affen der Tropischen Affeninsel",
@@ -847,7 +873,8 @@
    "osm": [
     "way/760560323"
    ],
-   "hinweis": "OSM: \"Totenkopfaffeninsel\". Abgebildete Art unklar"
+   "hinweis": "OSM: \"Totenkopfaffeninsel\". Abgebildete Art unklar",
+   "halle": "node/7105055208"
   }
  ]
 }

@@ -18,7 +18,9 @@ Nicht aus dem Zooplan ausgemessen (er ist verzerrt), sondern aus der Nachbarscha
 - Weitere Hirschart (41): nördlichstes Waldgehege, way/35680859
 - Pudu (61): Südspitze Feuerland, way/1376676854
 
-Ganz ohne Standort: die einzelnen Tiere in Gondwanaland (10 bis 29). Sie führen zum Eingang der Halle.
+Alle 18 Einträge in Gondwanaland (Plan 11 bis 28) haben einen ungefähren Platz am Rundweg der Halle, abgeleitet aus der Reihenfolge der Stationen im Plan. Routen enden weiterhin am Eingang der Halle.
+
+Korrigieren: `npm run dev`, dann „Orte bearbeiten“.
 
 ## Art unklar
 
@@ -28,7 +30,6 @@ Ganz ohne Standort: die einzelnen Tiere in Gondwanaland (10 bis 29). Sie führen
 - Plan 31: Pfau nach Abbildung bestimmt, genaue Art unklar
 - Plan 24: Hornvogel nach Abbildung bestimmt, genaue Art unklar
 - Plan 41: kleiner Hirsch neben Leierhirsch und Kranich. OSM führt einen Schopfhirsch, aber beim Roten Panda
-- Gondwanaland: weitere Tiere sind nur abgebildet und noch nicht aufgenommen
 
 ## Vermutliche Fehler in OSM
 

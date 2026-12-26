@@ -1,32 +1,24 @@
 #!/usr/bin/env node
 // Ergänzt data/tiere.json um fehlende Tiere und Vorschläge für Sichtpunkte.
 // Von Hand gepflegte Einträge bleiben unangetastet. Mit --neu werden ausschließlich
-// Tiere neu berechnet, bei denen noch kein einziger Sichtpunkt geprüft ist.
-import { readFile, writeFile } from 'node:fs/promises';
-import { GONDWANALAND, EINGANG, begehbar, naechsteKante } from './lib/graph.mjs';
+// Tiere neu berechnet, bei denen noch nichts geprüft oder von Hand verschoben ist.
+import { readFile } from 'node:fs/promises';
+import { naechsteKante } from './lib/graph.mjs';
 import { haversine, imRing, projiziere, schnitt } from '../src/lib/geo.ts';
 import { ladeOsm, punkt, ringe } from './lib/osm.mjs';
 import { slug } from './lib/slug.mjs';
+import { HALLENPLATZ, NACHBAR, TIERE, schreibeTiere, wegfinder } from './lib/tiere.mjs';
 
 const NEU = process.argv.includes('--neu');
 const NAH_M = 8, ABSTAND_M = 30, HOECHSTENS = 4, SCHRITT_M = 2;
-const datei = new URL('../data/tiere.json', import.meta.url);
 const lies = async (u) => JSON.parse(await readFile(u, 'utf8'));
 const osm = await ladeOsm();
 const graph = await lies(new URL('../data/graph.json', import.meta.url));
 const { tiere: plan } = await lies(new URL('../data/zooplan-abgleich.json', import.meta.url));
-const alt = await lies(datei).catch((e) => { if (e.code === 'ENOENT') return { tiere: [] }; throw e; });
+const alt = await lies(TIERE).catch((e) => { if (e.code === 'ENOENT') return { tiere: [] }; throw e; });
 
-const halle = osm.way.get(GONDWANALAND).nodes.map((n) => punkt(osm, n));
-const da = begehbar(graph, EINGANG);
-// Kandidaten: alle 2 m auf offenen, vom Eingang erreichbaren Wegen außerhalb von Gondwanaland
-const nutzbar = (k) => !k.gesperrt && da.has(k.von) && da.has(k.nach) && !k.geometrie.some((p) => imRing(p, halle));
-// Ohne Treppen erreichbare Wege gehen vor: ein Weg oben auf einem Bauwerk liegt sonst scheinbar am nächsten.
-const eben = begehbar({ kanten: graph.kanten.filter((k) => !k.treppe) }, EINGANG);
-const naechster = (p) => {
-  const b = naechsteKante(graph, p, (k) => nutzbar(k) && !k.treppe && eben.has(k.von) && eben.has(k.nach));
-  return b.abstand <= 30 ? b : naechsteKante(graph, p, nutzbar);
-};
+const { nutzbar, naechster } = wegfinder(osm, graph);
+// Kandidaten: alle 2 m auf nutzbaren Wegen
 const kandidaten = [];
 for (const k of graph.kanten.filter(nutzbar)) for (let i = 1; i < k.geometrie.length; i++) {
   const [a, b] = [k.geometrie[i - 1], k.geometrie[i]];
@@ -95,8 +87,8 @@ for (const t of plan) {
   soll.push({
     id: slug(t.name), name: t.name, bereich: t.bereich,
     status: ohne ? 'ohne_standort' : t.status ?? 'aktiv',
-    hinweis: [inHalle && 'In der Halle Gondwanaland.', ohne && 'Standort noch nicht aufgenommen.', t.lage === 'nachbar' && 'Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.', t.status === 'winter' && WINTER, t.status === 'umbau' && UMBAU].filter(Boolean).join(' '),
-    ...(inHalle && { ziel: 'gondwanaland' }), blick: t.blick, osm: inHalle ? [] : t.osm,
+    hinweis: [inHalle && 'In der Halle Gondwanaland.', t.halle && HALLENPLATZ, ohne && 'Standort noch nicht aufgenommen.', t.lage === 'nachbar' && NACHBAR, t.status === 'winter' && WINTER, t.status === 'umbau' && UMBAU].filter(Boolean).join(' '),
+    ...(inHalle && { ziel: 'gondwanaland' }), ...(t.halle && { orte: [sp(punkt(osm, +t.halle.split('/')[1]))] }), blick: t.blick, osm: inHalle ? [] : t.osm,
   });
 }
 const ergebnis = [...alt.tiere];
@@ -105,18 +97,20 @@ for (const { blick, osm: refs, ...t } of soll) {
   const i = ergebnis.findIndex((x) => x.id === t.id);
   // Einträge ohne Standort werden nachgetragen, sobald der Abgleich einen hergibt.
   const nachtrag = i >= 0 && ergebnis[i].status === 'ohne_standort' && !ergebnis[i].sichtpunkte.length && t.status !== 'ohne_standort';
-  if (i >= 0 && !nachtrag && !(NEU && !ergebnis[i].sichtpunkte.some((s) => s.geprueft))) continue;
+  // Plätze in der Halle ebenso: nur ergänzen, nie überschreiben.
+  if (i >= 0 && t.orte && !ergebnis[i].orte) {
+    const { sichtpunkte, ...rest } = ergebnis[i];
+    ergebnis[i] = { ...rest, hinweis: t.hinweis, orte: t.orte, sichtpunkte };
+    neu++;
+    continue;
+  }
+  const fest = i >= 0 && [...ergebnis[i].sichtpunkte, ...ergebnis[i].orte ?? []].some((s) => s.geprueft || s.hand);
+  if (i >= 0 && !nachtrag && !(NEU && !fest)) continue;
   const punkte = t.ziel ? [] : vorschlaege({ blick, osm: refs }).map(sp);
   if (i >= 0) ergebnis[i] = { ...ergebnis[i], ...(nachtrag && { status: t.status, hinweis: t.hinweis }), sichtpunkte: punkte };
   else ergebnis.push({ ...t, sichtpunkte: punkte });
   neu++;
 }
-const zeile = (t) => {
-  const { sichtpunkte, ...rest } = t;
-  const kopf = Object.entries(rest).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)},\n`).join('');
-  const liste = sichtpunkte.length ? `[\n${sichtpunkte.map((s) => `   ${JSON.stringify(s)}`).join(',\n')}\n  ]` : '[]';
-  return ` {\n${kopf}  "sichtpunkte": ${liste}\n }`;
-};
-await writeFile(datei, `{\n"tiere": [\n${ergebnis.map(zeile).join(',\n')}\n]\n}\n`);
+await schreibeTiere(ergebnis);
 console.log(`${ergebnis.length} Tiere, ${neu} neu berechnet, ${ergebnis.reduce((x, t) => x + t.sichtpunkte.length, 0)} Sichtpunkte`);
 for (const t of ergebnis) console.log(`  ${t.id}: ${t.ziel ? '→ ' + t.ziel : t.sichtpunkte.length} ${t.status}`);

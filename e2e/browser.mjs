@@ -11,10 +11,11 @@ const PFAD = '/tierpfad/';
 const TYP = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
 const warte = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
-export async function starte() {
+/** fremd: Adresse eines schon laufenden Servers statt dist/. */
+export async function starte(fremd) {
   const ordner = await mkdtemp(join(tmpdir(), 'tierpfad-'));
   const site = join(ordner, 'site');
-  await cp(new URL('../dist', import.meta.url), site, { recursive: true });
+  if (!fremd) await cp(new URL('../dist', import.meta.url), site, { recursive: true });
   const server = createServer(async (q, r) => {
     const p = decodeURIComponent(new URL(q.url, 'http://x').pathname);
     try {
@@ -31,7 +32,7 @@ export async function starte() {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const { port } = server.address();
-  const herkunft = `http://localhost:${port}`, url = herkunft + PFAD;
+  const herkunft = fremd ? new URL(fremd).origin : `http://localhost:${port}`, url = fremd ?? herkunft + PFAD;
 
   const profil = join(ordner, 'profil');
   const chrome = spawn(process.env.CHROME ?? 'google-chrome', ['--headless=new', '--enable-unsafe-swiftshader', '--no-first-run',
@@ -92,8 +93,14 @@ export async function starte() {
     const tippe = async (x, y) => {
       for (const type of ['mousePressed', 'mouseReleased']) await sende('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
     };
+    const ziehe = async ([x, y], [dx, dy]) => {
+      const maus = (type, a, b) => sende('Input.dispatchMouseEvent', { type, x: a, y: b, button: 'left', buttons: 1, clickCount: 1 });
+      await maus('mousePressed', x, y);
+      for (let i = 1; i <= 5; i++) await maus('mouseMoved', x + (dx * i) / 5, y + (dy * i) / 5);
+      await maus('mouseReleased', x + dx, y + dy);
+    };
     return {
-      tippe, url, herkunft, sende, js, bis, text, klick, beende,
+      ziehe, tippe, url, herkunft, sende, js, bis, text, klick, beende,
       oeffne: async (zusatz = '') => {
         await sende('Page.navigate', { url: url + zusatz });
         await bis("location.pathname !== 'blank' && !!document.querySelector('#karte canvas')");

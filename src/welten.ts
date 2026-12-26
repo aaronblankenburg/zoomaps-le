@@ -22,6 +22,6 @@ export const ZEICHEN: Record<string, string> = {
   'ziegen-streichelkral-kiwara-dorf': '🐐', spitzmaulnashorn: '🦏', gepard: '🐆', husarenaffe: '🐒', lama: '🦙', 'aras-amazonien': '🦜',
   meerschweinchen: '🐹', 'chaco-pekari': '🐗', maehnenwolf: '🐺', humboldtpinguin: '🐧', pudu: '🦌', 'tiere-im-streichelkral-pongoland': '🐐',
   'kalifornischer-seeloewe': '🦭', 'ziegen-el-ranchito': '🐐', 'flamingo-suedamerika': '🦩',
-  faultier: '🦥', riesenotter: '🦦', zwergotter: '🦦', ozelot: '🐆', strahlenschildkroete: '🐢', 'braune-landschildkroete': '🐢',
+  'nachtaktive-tiere-vulkanstollen': '🌙', faultier: '🦥', riesenotter: '🦦', zwergotter: '🦦', ozelot: '🐆', strahlenschildkroete: '🐢', 'braune-landschildkroete': '🐢',
   eulenkopfmeerkatze: '🐒', dianameerkatze: '🐒', zwergflusspferd: '🦛', 'sunda-gavial': '🐊', komodowaran: '🦎', 'affen-der-tropischen-affeninsel': '🐒',
 };

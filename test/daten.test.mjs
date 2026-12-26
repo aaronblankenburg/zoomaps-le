@@ -30,8 +30,15 @@ test('Tiere: Felder, eindeutige IDs, gültige Ziele', () => {
     assert.ok(t.name && t.bereich && typeof t.hinweis === 'string', t.id);
     if (t.ziel) assert.ok(ids.has(t.ziel) && t.sichtpunkte.length === 0, t.id);
     else assert.equal(t.sichtpunkte.length === 0, t.status === 'ohne_standort', t.id);
-    for (const s of t.sichtpunkte) assert.equal(typeof s.geprueft, 'boolean', t.id);
+    for (const s of [...t.sichtpunkte, ...t.orte ?? []]) assert.equal(typeof s.geprueft, 'boolean', t.id);
   }
+});
+
+test('Jedes Tier hat einen Platz auf der Karte, eigene Orte liegen im Zoo', async () => {
+  const { flaechen, punkte, grenze } = await lies('karte.json');
+  const da = new Set([...flaechen.features, ...punkte.features].flatMap((f) => f.properties.tiere ?? []));
+  assert.deepEqual(tiere.filter((t) => !da.has(t.id)).map((t) => t.id), []);
+  for (const t of tiere) for (const o of t.orte ?? []) assert.ok(imRing([o.lon, o.lat], grenze), t.id);
 });
 
 test('Jeder Sichtpunkt: höchstens 30 m vom Weg, hin und zurück erreichbar', () => {

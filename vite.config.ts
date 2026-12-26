@@ -1,6 +1,8 @@
+import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFile, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
+import { text } from 'node:stream/consumers';
 import { defineConfig, type Plugin } from 'vite';
 
 /** Schreibt sw.js mit der vollständigen Dateiliste; die Version ist der Hash aller Inhalte. */
@@ -25,10 +27,41 @@ function offline(): Plugin {
   };
 }
 
+/** Nimmt im Entwicklungsserver verschobene Orte an und schreibt sie nach data/tiere.json. */
+function bearbeiten(): Plugin {
+  let ruheBis = 0;
+  let kette: Promise<unknown> = Promise.resolve();
+  return {
+    name: 'tierpfad-bearbeiten',
+    apply: 'serve',
+    configureServer(server) {
+      const setze = async (eingabe: string) => {
+        ruheBis = Infinity;
+        try {
+          const p = spawn(process.execPath, ['scripts/ort-setzen.mjs'], { cwd: server.config.root });
+          p.stdin.end(eingabe);
+          const [aus, fehler, code] = await Promise.all([text(p.stdout), text(p.stderr), new Promise((ok) => p.on('close', ok))]);
+          if (code !== 0) throw new Error(fehler.trim());
+          return aus.trim().split('\n').at(-1)!;
+        } finally { ruheBis = Date.now() + 1500; }
+      };
+      server.middlewares.use('/__ort', (q, r) => {
+        // JSON als Typ zu verlangen, sperrt einfache Formulare fremder Seiten aus.
+        if (q.method !== 'POST' || q.headers['content-type'] !== 'application/json') { r.writeHead(405).end(); return; }
+        // Nacheinander, damit sich zwei Änderungen nicht gegenseitig überschreiben.
+        kette = kette.then(() => text(q)).then(setze)
+          .then((a) => r.writeHead(200, { 'content-type': 'application/json' }).end(a), (f: Error) => r.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' }).end(f.message));
+      });
+    },
+    // Eigene Änderungen sollen die Seite nicht mitten im Bearbeiten neu laden.
+    hotUpdate({ file }) { if (Date.now() < ruheBis && /\/data\/(tiere|karte)\.json$/.test(file)) return []; },
+  };
+}
+
 export default defineConfig({
   // Relativ, damit die App unter jedem Unterpfad (https://name.github.io/repo/) läuft.
   base: './',
-  plugins: [offline()],
+  plugins: [offline(), bearbeiten()],
   worker: { format: 'es' },
   build: { target: 'es2022', chunkSizeWarningLimit: 1500 },
 });
