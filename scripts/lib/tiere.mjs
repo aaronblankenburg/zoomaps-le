@@ -1,22 +1,24 @@
-// Gemeinsames für alles, was data/tiere.json schreibt.
+// Gemeinsames für alles, was data/tiere.json und data/einrichtungen.json schreibt.
 import { rename, writeFile } from 'node:fs/promises';
-import { haversine, imRing } from '../../src/lib/geo.ts';
+import { haversine, imRing, projiziere } from '../../src/lib/geo.ts';
 import { GONDWANALAND, EINGANG, begehbar, naechsteKante } from './graph.mjs';
 import { punkt } from './osm.mjs';
 
 export const TIERE = new URL('../../data/tiere.json', import.meta.url);
+export const EINRICHTUNGEN = new URL('../../data/einrichtungen.json', import.meta.url);
 /** Sätze, die nur gelten, solange niemand den Ort von Hand gesetzt hat. */
 export const NACHBAR = 'Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.';
 export const HALLENPLATZ = 'Platz in der Halle nur ungefähr.';
 
 /** Ein Punkt je Zeile, damit Änderungen im Diff lesbar bleiben. */
-export async function schreibeTiere(tiere) {
+export async function schreibe(datei, eintraege) {
   const liste = (l) => (l.length ? `[\n${l.map((s) => `   ${JSON.stringify(s)}`).join(',\n')}\n  ]` : '[]');
   const zeile = (t) => ` {\n${Object.entries(t).map(([k, v]) => `  ${JSON.stringify(k)}: ${Array.isArray(v) ? liste(v) : JSON.stringify(v)}`).join(',\n')}\n }`;
   // Erst daneben schreiben: ein Abbruch darf die von Hand gepflegte Datei nicht halb hinterlassen.
-  const neben = new URL('./tiere.json.neu', TIERE);
-  await writeFile(neben, `{\n"tiere": [\n${tiere.map(zeile).join(',\n')}\n]\n}\n`);
-  await rename(neben, TIERE);
+  const neben = new URL(`${datei.href}.neu`);
+  const art = datei === TIERE ? 'tiere' : 'einrichtungen';
+  await writeFile(neben, `{\n"${art}": [\n${eintraege.map(zeile).join(',\n')}\n]\n}\n`);
+  await rename(neben, datei);
 }
 
 /** Wege, an denen Sichtpunkte liegen dürfen: offen, vom Eingang erreichbar, außerhalb von Gondwanaland. */
@@ -33,6 +35,9 @@ export function wegfinder(osm, graph) {
   return { nutzbar, naechster };
 }
 
+/** Mit 60 m Spielraum: Kongresshalle, Palmensaal und Zooshop liegen am Rand oder knapp außerhalb der OSM-Fläche. */
+export const imZoo = (p, grenze) => imRing(p, grenze) || grenze.some((q, i) => i && projiziere(p, grenze[i - 1], q).abstand <= 60);
+
 const alsPunkt = (p, rest) => ({ lat: +p[1].toFixed(6), lon: +p[0].toFixed(6), ...rest });
 
 /**
@@ -44,7 +49,7 @@ export function aendere(t, a, { grenze, graph, wege }) {
     if (!Array.isArray(l) || l.length > 20) throw new Error('Ungültige Punktliste');
     for (const s of l) {
       if (!Number.isFinite(s?.lat) || !Number.isFinite(s?.lon)) throw new Error('Ungültige Koordinate');
-      if (!imRing([s.lon, s.lat], grenze)) throw new Error('Der Punkt liegt außerhalb des Zoos');
+      if (!imZoo([s.lon, s.lat], grenze)) throw new Error('Der Punkt liegt außerhalb des Zoos');
     }
     return l;
   };
@@ -59,7 +64,7 @@ export function aendere(t, a, { grenze, graph, wege }) {
   let o = a.orte ? pruefe(a.orte).map((s) => fertig(s)) : orte;
   let s = sichtpunkte;
   if (a.sichtpunkte) {
-    if (t.ziel) throw new Error('Dieses Tier führt zum Eingang der Halle und hat keine eigenen Sichtpunkte');
+    if (t.ziel) throw new Error('Dieser Eintrag führt zum Eingang der Halle und hat keine eigenen Sichtpunkte');
     if (!a.sichtpunkte.length) throw new Error('Mindestens ein Sichtpunkt muss bleiben');
     // Verschobene Punkte rasten auf dem nächsten offenen Weg ein, sonst gäbe es keine Route dorthin.
     s = pruefe(a.sichtpunkte).map((x) => {

@@ -2,10 +2,10 @@ import { LngLatBounds, Map as Karte, Marker, setWorkerUrl, type GeoJSONSource, t
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Feature, FeatureCollection } from 'geojson';
-import { karte as daten } from './daten.ts';
+import { einrichtungsKarte, karte as daten } from './daten.ts';
 import type { Punkt } from './lib/geo.ts';
 import { kreis, type Position } from './lib/standort.ts';
-import { WELTEN, ZEICHEN } from './welten.ts';
+import { ARTEN, WELTEN, ZEICHEN } from './welten.ts';
 
 // Der Quellenhinweis steht fest im HTML, damit er auch ohne Karte sichtbar bleibt.
 setWorkerUrl(new URL(workerUrl, document.baseURI).href);
@@ -26,12 +26,20 @@ for (const { features } of [daten.flaechen, daten.punkte]) for (const { properti
   if (!bilder.has(p.bild)) bilder.set(p.bild, abzeichen(id && ZEICHEN[id], WELTEN[p.bereich].satt));
 }
 
+for (const [art, { bereich, zeichen }] of Object.entries(ARTEN)) bilder.set(`art-${art}`, abzeichen(zeichen, WELTEN[bereich].satt, true));
+
+/** Eine Gruppe steht immer in genau einer der beiden Ebenen. */
+function gruppenfilter(ebene: 'orte-nah' | 'orte-an', an: Set<string>) {
+  const drin = ['in', ['get', 'gruppe'], ['literal', [...an]]];
+  return (ebene === 'orte-an' ? drin : ['!', drin]) as never;
+}
+
 // Ohne "glyphs" zeichnet MapLibre Beschriftungen mit den Schriften des Geräts.
 const stil: StyleSpecification = {
   version: 8,
   sources: {
     grenze: quelle({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [daten.grenze] } }),
-    flaechen: quelle(daten.flaechen), wege: quelle(daten.wege), punkte: quelle(daten.punkte),
+    flaechen: quelle(daten.flaechen), wege: quelle(daten.wege), punkte: quelle(daten.punkte), einrichtungen: quelle(einrichtungsKarte),
     zubringer: quelle(leer), route: quelle(leer), genauigkeit: quelle(leer),
   },
   layers: [
@@ -47,9 +55,17 @@ const stil: StyleSpecification = {
     { id: 'weg-rand', type: 'line', source: 'wege', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#a58d6c', 'line-width': breite(3.2, 28) } },
     { id: 'weg', type: 'line', source: 'wege', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fffdf7', 'line-width': breite(2, 23) } },
     { id: 'treppe', type: 'line', source: 'wege', filter: ['get', 'treppe'], paint: { 'line-color': '#6b5538', 'line-width': breite(2, 23), 'line-dasharray': [0.15, 0.15] } },
-    { id: 'wc', type: 'symbol', source: 'punkte', minzoom: 16, filter: ['==', ['get', 'art'], 'wc'],
-      layout: { 'text-field': 'WC', 'text-font': ['sans-serif'], 'text-size': 12 }, paint: { 'text-color': '#0b4a6f', 'text-halo-color': '#fff', 'text-halo-width': 2 } },
-    // Die Plätze in Gondwanaland erst beim Heranzoomen, in der Übersicht steht dort die Halle.
+    // Einrichtungen: nah heran immer, soweit Platz ist. Eingeschaltete Gruppen in jeder Zoomstufe und vollständig.
+    ...(['orte-nah', 'orte-an'] as const).map((id) => ({
+      id, type: 'symbol' as const, source: 'einrichtungen', minzoom: id === 'orte-nah' ? 17.2 : 0, filter: gruppenfilter(id, new Set()),
+      layout: {
+        'icon-image': ['concat', 'art-', ['get', 'art']] as never, 'icon-size': ['interpolate', ['linear'], ['zoom'], 15, 0.62, 18, 0.9] as never, 'icon-padding': 0,
+        'icon-allow-overlap': id === 'orte-an', 'icon-ignore-placement': false,
+        'text-field': ['step', ['zoom'], '', 17.2, ['get', 'name']] as never, 'text-font': ['sans-serif'], 'text-size': 12,
+        'text-anchor': 'top' as const, 'text-offset': [0, 1.25] as [number, number], 'text-max-width': 8, 'text-padding': 1, 'text-optional': true,
+      },
+      paint: { 'text-color': '#16344a', 'text-halo-color': '#fff', 'text-halo-width': 1.8 },
+    })),
     ...([['tiere-halle', 'punkte', ['has', 'halle'], 16.5], ['tiere-punkte', 'punkte', ['all', ['has', 'tiere'], ['!', ['has', 'halle']]], 0], ['tiere-flaechen', 'flaechen', ['has', 'tiere'], 0]] as const).map(([id, source, filter, minzoom]) => ({
       id, type: 'symbol' as const, source, minzoom, filter: filter as never,
       layout: {
@@ -68,13 +84,13 @@ const stil: StyleSpecification = {
   ],
 };
 
-/** Rundes Abzeichen in der Farbe der Themenwelt mit dem Emoji des Geräts, sonst ein kleiner Farbpunkt. */
-function abzeichen(zeichen: string | undefined, farbe: string): ImageData {
+/** Abzeichen mit dem Emoji des Geräts, rund für Tiere, eckig für Einrichtungen. Ohne Emoji ein kleiner Farbpunkt. */
+function abzeichen(zeichen: string | undefined, farbe: string, eckig = false): ImageData {
   const g = zeichen ? 84 : 36, c = document.createElement('canvas');
   c.width = c.height = g;
   const x = c.getContext('2d')!;
   x.beginPath();
-  x.arc(g / 2, g / 2, g / 2 - 4, 0, 2 * Math.PI);
+  if (eckig) x.roundRect(6, 6, g - 12, g - 12, 16); else x.arc(g / 2, g / 2, g / 2 - 4, 0, 2 * Math.PI);
   x.fillStyle = zeichen ? '#fffaf0' : farbe;
   x.fill();
   x.lineWidth = 6;
@@ -115,7 +131,7 @@ export class Kartenansicht {
     this.map.keyboard.disableRotation();
     this.bereit = new Promise((ok) => this.map.once('load', ok));
     this.map.once('style.load', () => { for (const [id, bild] of bilder) this.map.addImage(id, bild, { pixelRatio: 2 }); });
-    const ebenen = ['tiere-halle', 'tiere-punkte', 'tiere-flaechen'];
+    const ebenen = ['tiere-halle', 'tiere-punkte', 'tiere-flaechen', 'orte-an', 'orte-nah'];
     this.map.on('click', ebenen, (e) => {
       // Je nach MapLibre-Version kommen Listen als Array oder als JSON-Text zurück.
       const t = e.features?.[0]?.properties.tiere as string[] | string | undefined;
@@ -123,6 +139,14 @@ export class Kartenansicht {
     });
     this.map.on('mouseenter', ebenen, () => { this.map.getCanvas().style.cursor = 'pointer'; });
     this.map.on('mouseleave', ebenen, () => { this.map.getCanvas().style.cursor = ''; });
+  }
+
+  /** Blendet Gruppen von Einrichtungen in allen Zoomstufen ein. */
+  async zeigeGruppen(an: Set<string>) {
+    await this.bereit;
+    for (const e of ['orte-nah', 'orte-an'] as const) this.map.setFilter(e, gruppenfilter(e, an));
+    // Eingeschaltete Einrichtungen gehen vor, sonst würden Tiere sie verdecken.
+    this.map.moveLayer('orte-an', an.size ? 'genauigkeit' : 'tiere-halle');
   }
 
   private async setze(id: string, d: FeatureCollection | Feature) {

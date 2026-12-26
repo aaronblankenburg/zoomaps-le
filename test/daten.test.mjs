@@ -4,10 +4,15 @@ import { readFile } from 'node:fs/promises';
 import { haversine, imRing } from '../src/lib/geo.ts';
 import { GONDWANALAND, begehbar, naechsteKante } from '../scripts/lib/graph.mjs';
 import { ladeOsm, punkt } from '../scripts/lib/osm.mjs';
+import { slug } from '../scripts/lib/slug.mjs';
+import { imZoo } from '../scripts/lib/tiere.mjs';
+import { ARTEN } from '../src/welten.ts';
 
 const lies = async (p) => JSON.parse(await readFile(new URL(`../data/${p}`, import.meta.url), 'utf8'));
 const graph = await lies('graph.json');
 const { tiere } = await lies('tiere.json');
+const { einrichtungen } = await lies('einrichtungen.json');
+const alle = [...tiere, ...einrichtungen];
 const { eingang, ausgang } = graph.meta;
 
 test('Kanten: Länge > 0, passt zur Geometrie, Knoten vorhanden, IDs eindeutig', () => {
@@ -38,13 +43,24 @@ test('Jedes Tier hat einen Platz auf der Karte, eigene Orte liegen im Zoo', asyn
   const { flaechen, punkte, grenze } = await lies('karte.json');
   const da = new Set([...flaechen.features, ...punkte.features].flatMap((f) => f.properties.tiere ?? []));
   assert.deepEqual(tiere.filter((t) => !da.has(t.id)).map((t) => t.id), []);
-  for (const t of tiere) for (const o of t.orte ?? []) assert.ok(imRing([o.lon, o.lat], grenze), t.id);
+  for (const t of tiere) for (const o of t.orte ?? []) assert.ok(imZoo([o.lon, o.lat], grenze), t.id);
+});
+
+test('Einrichtungen: alle aus dem Zooplan da, mit bekannter Art, Ort im Zoo und Ziel', async () => {
+  const [{ einrichtungen: plan }, { grenze }] = await Promise.all(['zooplan-abgleich.json', 'karte.json'].map(lies));
+  assert.deepEqual(plan.map((e) => slug(e.name)).filter((id) => !einrichtungen.some((e) => e.id === id)), []);
+  assert.equal(new Set(alle.map((t) => t.id)).size, alle.length);
+  for (const e of einrichtungen) {
+    assert.ok(e.name && ARTEN[e.art] && typeof e.hinweis === 'string', e.id);
+    assert.ok(e.orte.length && e.orte.every((o) => imZoo([o.lon, o.lat], grenze) && typeof o.geprueft === 'boolean'), e.id);
+    assert.equal(e.sichtpunkte.length === 0, e.ziel === 'gondwanaland', e.id);
+  }
 });
 
 test('Jeder Sichtpunkt: höchstens 30 m vom Weg, hin und zurück erreichbar', () => {
   const hin = begehbar(graph, eingang), zumAusgang = begehbar(graph, ausgang, { rueckwaerts: true });
   assert.ok(hin.has(ausgang));
-  for (const t of tiere) for (const s of t.sichtpunkte) {
+  for (const t of alle) for (const s of t.sichtpunkte) {
     const { abstand, kante } = naechsteKante(graph, [s.lon, s.lat]);
     assert.ok(abstand <= 30, `${t.id}: ${abstand.toFixed(0)} m`);
     assert.ok(hin.has(kante.von) && hin.has(kante.nach), `${t.id}: nicht erreichbar`);
@@ -55,5 +71,5 @@ test('Jeder Sichtpunkt: höchstens 30 m vom Weg, hin und zurück erreichbar', ()
 test('Außer Gondwanaland liegt kein Ziel in der Halle', async () => {
   const osm = await ladeOsm();
   const halle = osm.way.get(GONDWANALAND).nodes.map((n) => punkt(osm, n));
-  for (const t of tiere) for (const s of t.sichtpunkte) assert.ok(!imRing([s.lon, s.lat], halle), t.id);
+  for (const t of alle) for (const s of t.sichtpunkte) assert.ok(!imRing([s.lon, s.lat], halle), t.id);
 });

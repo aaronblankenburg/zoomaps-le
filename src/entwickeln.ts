@@ -1,22 +1,33 @@
 // Orte per Ziehen korrigieren. Wird nur vom Entwicklungsserver geladen und fehlt in der fertigen App.
 import { LngLat, Marker, type Map as Karte } from 'maplibre-gl';
 import type { Position } from 'geojson';
+import einrichtungenJson from '../data/einrichtungen.json';
 import karteJson from '../data/karte.json';
 import tiereJson from '../data/tiere.json';
 import { haversine, type Punkt } from './lib/geo.ts';
-import { WELTEN, ZEICHEN } from './welten.ts';
+import { ARTEN, WELTEN, ZEICHEN } from './welten.ts';
 import './entwickeln.css';
 
 interface Stelle { lat: number; lon: number; geprueft: boolean; hand?: boolean; neu?: boolean; vorschlag?: boolean }
-interface Tier { id: string; name: string; bereich: string; hinweis: string; ziel?: string; orte?: Stelle[]; sichtpunkte: Stelle[] }
+interface Tier { id: string; name: string; bereich: string; hinweis: string; ziel?: string; art?: string; orte?: Stelle[]; sichtpunkte: Stelle[] }
 type Aenderung = { orte?: Stelle[]; sichtpunkte?: Stelle[]; geprueft?: boolean; zurueck?: Pick<Tier, 'hinweis' | 'orte' | 'sichtpunkte'> };
 
 /** Ab dieser Verschiebung passen geschätzte Sichtpunkte nicht mehr zum Tier und werden neu vorgeschlagen. */
 const NEU_AB_M = 25;
+/** Einrichtungen haben kein Gehege, an dem man auch anderswo stehen könnte. */
+const NEU_AB_EINRICHTUNG_M = 3;
+
+// Offene Luftbilder des Landes Sachsen, 20 cm je Bildpunkt. Nutzung und Ableiten erlaubt mit Quellenangabe.
+const LUFTBILD = 'https://geodienste.sachsen.de/wms_geosn_dop-rgb/guest?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=sn_dop_020&STYLES=&SRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg';
+/** Flächen, die über dem Luftbild lägen. */
+const FLAECHEN = ['wasser', 'baustelle', 'gebaeude', 'platz'];
 const punkt = (s: Stelle): Punkt => [s.lon, s.lat];
 const stelle = (m: Marker): Stelle => { const { lng, lat } = m.getLngLat(); return { lat, lon: lng, geprueft: false, neu: true }; };
 
-const tiere = new Map((tiereJson.tiere as Tier[]).map((t) => [t.id, t]));
+const tiere = new Map([
+  ...tiereJson.tiere as Tier[],
+  ...(einrichtungenJson.einrichtungen as Omit<Tier, 'bereich'>[]).map((e) => ({ ...e, bereich: ARTEN[e.art!].bereich })),
+].map((t) => [t.id, t]));
 
 /** Orte aus OSM für Tiere ohne eigene Orte, ein Eintrag je Gehege. */
 function ausKarte(id: string): Stelle[] {
@@ -40,15 +51,40 @@ export function starteBearbeitung(map: Karte) {
   };
   const auf = el('button', 'orte-auf', 'Orte bearbeiten');
   auf.type = 'button';
-  document.getElementById('kartenrahmen')!.append(auf);
+  const bild = el('button', 'luftbild', 'Luftbild');
+  bild.type = 'button';
+  bild.setAttribute('aria-pressed', 'false');
+  const quelle = el('span', 'luftbild-quelle', 'Luftbild: GeoSN, dl-de/by-2-0 · ');
+  quelle.hidden = true;
+  document.getElementById('quelle')!.prepend(quelle);
+  bild.onclick = () => {
+    const an = quelle.hidden;
+    quelle.hidden = !an;
+    bild.setAttribute('aria-pressed', String(an));
+    if (!map.getSource('luftbild')) {
+      map.addSource('luftbild', { type: 'raster', tiles: [LUFTBILD], tileSize: 512, maxzoom: 19 });
+      map.addLayer({ id: 'luftbild', type: 'raster', source: 'luftbild' }, 'gehege-rand');
+    }
+    map.setLayoutProperty('luftbild', 'visibility', an ? 'visible' : 'none');
+    for (const f of FLAECHEN) map.setLayoutProperty(f, 'visibility', an ? 'none' : 'visible');
+    for (const w of ['weg', 'weg-rand']) map.setPaintProperty(w, 'line-opacity', an ? 0.35 : 1);
+  };
+  const dev = el('div', 'dev');
+  dev.append(bild, auf);
+  document.getElementById('leiste')!.append(dev);
 
   const feld = el('section', 'orte-feld');
   feld.hidden = true;
   const wahl = el('select', 'orte-wahl'), lage = el('p', 'orte-lage'), melde = el('p', 'orte-meldung');
   wahl.setAttribute('aria-label', 'Tier');
   melde.setAttribute('role', 'status');
-  wahl.append(new Option('Tier wählen oder auf der Karte ziehen', ''),
-    ...[...tiere.values()].sort((a, b) => a.name.localeCompare(b.name, 'de')).map((t) => new Option(t.name, t.id)));
+  wahl.append(new Option('Tier oder Ort wählen', ''));
+  for (const [name, passt] of [['Tiere', (t: Tier) => !t.art], ['Orte', (t: Tier) => !!t.art]] as const) {
+    const g = el('optgroup');
+    g.label = name;
+    g.append(...[...tiere.values()].filter(passt).sort((a, b) => a.name.localeCompare(b.name, 'de')).map((t) => new Option(t.name, t.id)));
+    wahl.append(g);
+  }
   const haken = el('label', '', ' vor Ort geprüft'), geprueft = el('input', 'orte-geprueft');
   geprueft.type = 'checkbox';
   haken.prepend(geprueft);
@@ -94,11 +130,11 @@ export function starteBearbeitung(map: Karte) {
     if (t.id === 'gondwanaland') return;
     const orte = t.orte ?? ausKarte(t.id);
     marken.set(t.id, orte.map((s, i) => {
-      const m = marke('ort-marke', ZEICHEN[t.id] ?? '●', t.name, s, () => waehle(t.id), (x, von) => {
+      const m = marke(t.art ? 'ort-marke eckig' : 'ort-marke', t.art ? ARTEN[t.art].zeichen : ZEICHEN[t.id] ?? '●', t.name, s, () => waehle(t.id), (x, von) => {
         waehle(t.id);
         const neu = orte.map((o, j) => (j === i ? stelle(x) : o));
         const a: Aenderung = { orte: neu };
-        if (!t.ziel && haversine(von, punkt(neu[i])) > NEU_AB_M) {
+        if (!t.ziel && haversine(von, punkt(neu[i])) > (t.art ? NEU_AB_EINRICHTUNG_M : NEU_AB_M)) {
           // Nur geschätzte Sichtpunkte dieses Geheges ersetzen, geprüfte und die anderer Gehege bleiben.
           const naechster = (p: Punkt) => orte.reduce((b, o, j) => (haversine(p, punkt(o)) < haversine(p, punkt(orte[b])) ? j : b), 0);
           a.sichtpunkte = [...t.sichtpunkte.filter((q) => q.geprueft || naechster(punkt(q)) !== i), { ...neu[i], vorschlag: true }];
@@ -123,6 +159,7 @@ export function starteBearbeitung(map: Karte) {
       return m;
     });
     for (const [id, ms] of marken) for (const m of ms) m.getElement().classList.toggle('gewaehlt', id === tier?.id);
+    filtere();
     wahl.value = tier?.id ?? '';
     const alle = [...tier?.orte ?? [], ...tier?.sichtpunkte ?? []];
     geprueft.disabled = !alle.length;
@@ -130,10 +167,16 @@ export function starteBearbeitung(map: Karte) {
     dazu.disabled = !tier || !!tier.ziel;
     weg.disabled = nr < 0 || (tier?.sichtpunkte.length ?? 0) < 2;
     zurueck.disabled = !verlauf.length;
-    lage.textContent = !tier ? 'Abzeichen = Tiere. Nach der Auswahl erscheinen die Sichtpunkte, an denen Routen enden.'
-      : tier.ziel ? 'Routen führen zum Eingang der Halle. Hier lässt sich nur der Platz in der Halle verschieben.'
+    lage.textContent = !tier ? 'Runde Abzeichen = Tiere. Orte blendest du links über die Symbole ein, sie sind eckig.'
+      : tier.ziel ? 'Routen führen zum Eingang der Halle. Verschieben lässt sich nur der Platz in der Halle.'
         : tier.id === 'gondwanaland' ? 'Sichtpunkt 1 ist der Eingang der Halle, an dem alle Routen dorthin enden.'
           : 'Nummern = Sichtpunkte, sie rasten auf dem nächsten Weg ein.';
+  }
+
+  /** Orte erscheinen je nach Knopfleiste der Karte, der gewählte immer. */
+  function filtere() {
+    const an = new Set([...document.querySelectorAll<HTMLElement>('#gruppen [aria-pressed=true]')].map((b) => b.dataset.gruppe));
+    for (const [id, ms] of marken) { const t = tiere.get(id)!; for (const m of ms) m.getElement().hidden = !!t.art && !an.has(t.bereich) && id !== tier?.id; }
   }
 
   function waehle(id: string) {
@@ -155,7 +198,7 @@ export function starteBearbeitung(map: Karte) {
         const r = await fetch('/__ort', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, ...a }) });
         const antwort = await r.text();
         if (!r.ok) throw new Error(antwort);
-        const t = JSON.parse(antwort) as Tier;
+        const t = { ...JSON.parse(antwort) as Tier, bereich: vorher.bereich };
         tiere.set(id, t);
         if (merken) verlauf.push(vorher);
         melde.textContent = `${t.name} gespeichert.`;
@@ -184,8 +227,9 @@ export function starteBearbeitung(map: Karte) {
     auf.hidden = true;
     feld.hidden = false;
     document.body.classList.add('bearbeiten');
-    for (const l of map.getStyle().layers) if (/^(tiere-|route|zubringer)/.test(l.id)) map.setLayoutProperty(l.id, 'visibility', 'none');
+    for (const l of map.getStyle().layers) if (/^(tiere-|orte-|route|zubringer)/.test(l.id)) map.setLayoutProperty(l.id, 'visibility', 'none');
     for (const t of tiere.values()) zeichneTier(t);
+    document.getElementById('gruppen')!.addEventListener('click', filtere);
     map.on('zoom', beiZoom);
     beiZoom();
     zeichneAuswahl();

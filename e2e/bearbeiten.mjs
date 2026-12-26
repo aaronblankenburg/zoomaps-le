@@ -22,7 +22,7 @@ test('Orte bearbeiten', async (t) => {
   b = await starte(server.resolvedUrls.local[0]);
   await b.oeffne();
 
-  const lies = async (id) => JSON.parse(await readFile(join(kopie, 'data/tiere.json'), 'utf8')).tiere.find((x) => x.id === id);
+  const lies = async (id, art = 'tiere') => JSON.parse(await readFile(join(kopie, `data/${art}.json`), 'utf8'))[art].find((x) => x.id === id);
   const fertig = (text = 'gespeichert.') => b.bis(`!document.body.classList.contains('speichert') && document.getElementById('orte-meldung').innerText.includes('${text}')`);
   const waehle = async (id) => {
     await b.js(`(() => { const w = document.getElementById('orte-wahl'); w.value = '${id}'; w.onchange(); })()`);
@@ -42,15 +42,16 @@ test('Orte bearbeiten', async (t) => {
 
   await t.test('Tier ziehen speichert Ort und neuen Sichtpunkt, Rückgängig stellt alles wieder her', async () => {
     const vorher = await lies('wellensittich');
+    const alt = vorher.orte?.[0] ?? vorher.sichtpunkte[0];
     await waehle('wellensittich');
     // Der Sichtpunkt liegt hier genau auf dem Tier, deshalb am Rand des Abzeichens greifen.
     await b.js("document.querySelectorAll('.sicht-marke').forEach((x) => { x.style.pointerEvents = 'none'; })");
-    await b.ziehe(await mitte('[data-id="wellensittich"]'), [0, 160]);
+    await b.ziehe(await mitte('[data-id="wellensittich"]'), [0, 175]);
     await fertig();
     const neu = await lies('wellensittich');
     const [o] = neu.orte, [s] = neu.sichtpunkte;
-    const weg = haversine([o.lon, o.lat], [vorher.sichtpunkte[0].lon, vorher.sichtpunkte[0].lat]);
-    assert.ok(weg > 25 && weg < 200 && o.lat < vorher.sichtpunkte[0].lat, `${weg} m`);
+    const weg = haversine([o.lon, o.lat], [alt.lon, alt.lat]);
+    assert.ok(weg > 25 && weg < 200 && o.lat < alt.lat, `${weg} m`);
     assert.ok(o.hand && s.hand && !o.geprueft);
     assert.notDeepEqual(s, vorher.sichtpunkte[0]);
     assert.ok(!neu.hinweis.includes('nur ungefähr'));
@@ -80,7 +81,7 @@ test('Orte bearbeiten', async (t) => {
     const neu = await lies('koala');
     assert.equal(neu.sichtpunkte.length, vorher.sichtpunkte.length);
     assert.ok(neu.sichtpunkte[0].hand);
-    assert.equal(neu.orte, undefined);
+    assert.deepEqual(neu.orte, vorher.orte);
     await b.js("document.getElementById('orte-meldung').textContent = ''");
     await b.klick('orte-dazu');
     await fertig();
@@ -89,6 +90,37 @@ test('Orte bearbeiten', async (t) => {
     await b.klick('orte-weg');
     await fertig();
     assert.deepEqual((await lies('koala')).sichtpunkte, neu.sichtpunkte);
+  });
+
+  await t.test('Orte einblenden und ziehen', async () => {
+    const sichtbar = () => b.js("[...document.querySelectorAll('.ort-marke.eckig')].filter((x) => !x.hidden).length");
+    await waehle('koala');
+    assert.equal(await sichtbar(), 0);
+    await b.js("document.querySelector('[data-gruppe=\"Toiletten (WC)\"]').click()");
+    assert.equal(await sichtbar(), 10);
+    const vorher = await lies('toilette-am-eingang', 'einrichtungen');
+    await waehle('toilette-am-eingang');
+    await b.js("document.getElementById('orte-meldung').textContent = ''; document.querySelectorAll('.sicht-marke').forEach((x) => { x.style.pointerEvents = 'none'; })");
+    await b.ziehe(await mitte('[data-id="toilette-am-eingang"]'), [-60, 40]);
+    await fertig();
+    const neu = await lies('toilette-am-eingang', 'einrichtungen');
+    assert.ok(neu.orte[0].hand && neu.orte[0].lon < vorher.orte[0].lon);
+    assert.equal(neu.sichtpunkte.length, 1);
+    assert.equal(neu.art, 'wc');
+    assert.equal(neu.bereich, undefined);
+  });
+
+  await t.test('Luftbild ein- und ausblenden, nur auf Wunsch', async () => {
+    // Ohne echte Anfrage an den Landesdienst; geprüft wird nur, dass die Karte sie stellt.
+    await b.sende('Network.setBlockedURLs', { urls: ['*geodienste.sachsen.de*'] });
+    assert.deepEqual(b.fremdeAnfragen(), []);
+    await b.klick('luftbild');
+    assert.match(await b.text('quelle'), /GeoSN, dl-de\/by-2-0/);
+    for (let i = 0; i < 60 && !b.fremdeAnfragen().length; i++) await new Promise((ok) => setTimeout(ok, 50));
+    const anfragen = b.fremdeAnfragen();
+    assert.ok(anfragen.length && anfragen.every((u) => u.startsWith('https://geodienste.sachsen.de/') && /BBOX=[\d.]+,/.test(u)), anfragen[0]);
+    await b.klick('luftbild');
+    assert.doesNotMatch(await b.text('quelle'), /GeoSN/);
   });
 
   await t.test('Außerhalb des Zoos wird abgelehnt, fremde Formulare auch', async () => {
@@ -111,6 +143,6 @@ test('Orte bearbeiten', async (t) => {
     const karte = JSON.parse(await readFile(join(kopie, 'data/karte.json'), 'utf8'));
     assert.deepEqual(karte.punkte.features.find((f) => f.properties.tiere?.includes('faultier')).geometry.coordinates, [o.lon, o.lat]);
     // Die Ablehnungen aus dem vorigen Test meldet Chrome selbst als Netzfehler.
-    assert.deepEqual(b.fehler().filter((f) => !f.includes('__ort')), []);
+    assert.deepEqual(b.fehler().filter((f) => !/__ort|geodienste|ERR_BLOCKED|Failed to fetch/.test(f)), []);
   });
 });

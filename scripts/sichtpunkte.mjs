@@ -7,14 +7,14 @@ import { naechsteKante } from './lib/graph.mjs';
 import { haversine, imRing, projiziere, schnitt } from '../src/lib/geo.ts';
 import { ladeOsm, punkt, ringe } from './lib/osm.mjs';
 import { slug } from './lib/slug.mjs';
-import { HALLENPLATZ, NACHBAR, TIERE, schreibeTiere, wegfinder } from './lib/tiere.mjs';
+import { EINRICHTUNGEN, HALLENPLATZ, NACHBAR, TIERE, schreibe, wegfinder } from './lib/tiere.mjs';
 
 const NEU = process.argv.includes('--neu');
 const NAH_M = 8, ABSTAND_M = 30, HOECHSTENS = 4, SCHRITT_M = 2;
 const lies = async (u) => JSON.parse(await readFile(u, 'utf8'));
 const osm = await ladeOsm();
 const graph = await lies(new URL('../data/graph.json', import.meta.url));
-const { tiere: plan } = await lies(new URL('../data/zooplan-abgleich.json', import.meta.url));
+const { tiere: plan, einrichtungen: planEinrichtungen } = await lies(new URL('../data/zooplan-abgleich.json', import.meta.url));
 const alt = await lies(TIERE).catch((e) => { if (e.code === 'ENOENT') return { tiere: [] }; throw e; });
 
 const { nutzbar, naechster } = wegfinder(osm, graph);
@@ -111,6 +111,28 @@ for (const { blick, osm: refs, ...t } of soll) {
   else ergebnis.push({ ...t, sichtpunkte: punkte });
   neu++;
 }
-await schreibeTiere(ergebnis);
+await schreibe(TIERE, ergebnis);
+
+// Gastronomie, Toiletten, Service und Attraktionen: fehlende ergänzen, vorhandene nie ändern.
+const { einrichtungen } = await lies(EINRICHTUNGEN).catch((e) => { if (e.code === 'ENOENT') return { einrichtungen: [] }; throw e; });
+const vorher = einrichtungen.length;
+for (const e of planEinrichtungen) {
+  const id = slug(e.name);
+  if (einrichtungen.some((x) => x.id === id)) continue;
+  const [typ, nr] = e.osm.split('/');
+  const o = osm[typ].get(+nr);
+  const ring = typ === 'node' ? [[o.lon, o.lat]] : o.nodes.map((n) => punkt(osm, n));
+  const [ost, nord] = e.versatz ?? [0, 0];
+  const [lon, lat] = [0, 1].map((k) => { const w = ring.map((p) => p[k]); return (Math.min(...w) + Math.max(...w)) / 2; });
+  const p = [lon + ost / 69500, lat + nord / 111250];
+  einrichtungen.push({
+    id, name: e.name, art: e.art,
+    hinweis: [e.halle && 'In der Halle Gondwanaland.', e.lage === 'nachbar' && (e.halle ? HALLENPLATZ : NACHBAR), e.text].filter(Boolean).join(' '),
+    ...(e.halle && { ziel: 'gondwanaland' }), orte: [sp(p)], sichtpunkte: e.halle ? [] : [sp(naechster(p).punkt)],
+  });
+}
+await schreibe(EINRICHTUNGEN, einrichtungen);
+console.log(`${einrichtungen.length} Einrichtungen, ${einrichtungen.length - vorher} neu`);
+
 console.log(`${ergebnis.length} Tiere, ${neu} neu berechnet, ${ergebnis.reduce((x, t) => x + t.sichtpunkte.length, 0)} Sichtpunkte`);
 for (const t of ergebnis) console.log(`  ${t.id}: ${t.ziel ? '→ ' + t.ziel : t.sichtpunkte.length} ${t.status}`);

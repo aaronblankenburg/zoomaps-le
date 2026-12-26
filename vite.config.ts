@@ -27,7 +27,7 @@ function offline(): Plugin {
   };
 }
 
-/** Nimmt im Entwicklungsserver verschobene Orte an und schreibt sie nach data/tiere.json. */
+/** Nimmt im Entwicklungsserver verschobene Orte an und schreibt sie nach data/tiere.json oder data/einrichtungen.json. */
 function bearbeiten(): Plugin {
   let ruheBis = 0;
   let kette: Promise<unknown> = Promise.resolve();
@@ -54,7 +54,7 @@ function bearbeiten(): Plugin {
       });
     },
     // Eigene Änderungen sollen die Seite nicht mitten im Bearbeiten neu laden.
-    hotUpdate({ file }) { if (Date.now() < ruheBis && /\/data\/(tiere|karte)\.json$/.test(file)) return []; },
+    hotUpdate({ file }) { if (Date.now() < ruheBis && /\/data\/(tiere|einrichtungen|karte)\.json$/.test(file)) return []; },
   };
 }
 

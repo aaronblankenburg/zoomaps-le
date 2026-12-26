@@ -1,6 +1,6 @@
 import './stil.css';
 import { GEHTEMPO_KMH, GPS_MAX_ABSTAND_M, GPS_MAX_UNGENAU_M, MAX_ABSTAND_M } from './konfig.ts';
-import { graph, karte as daten, orte, stand, type Ort } from './daten.ts';
+import { graph, karte as daten, NAECHSTE_WC, orte, stand, type Ort } from './daten.ts';
 import { haversine, type Punkt } from './lib/geo.ts';
 import { aufKante, finde, gehminuten, type Lage } from './lib/route.ts';
 import { beurteile, type Position } from './lib/standort.ts';
@@ -47,7 +47,7 @@ const meterText = (m: number) => `${m < 100 ? Math.round(m) : Math.round(m / 10)
 
 function aktualisiere(einpassen = true) {
   const { start, ziel } = zustand;
-  for (const [seite, w, leer] of [['start', start, 'Tier oder Standort wählen'], ['ziel', ziel, 'Tier wählen']] as const) {
+  for (const [seite, w, leer] of [['start', start, 'Tier oder Standort wählen'], ['ziel', ziel, 'Tier oder Ort wählen']] as const) {
     const s = $(seite).querySelector('span')!;
     s.textContent = w === 'gps' ? 'Mein Standort' : w?.name ?? leer;
     $(seite).classList.toggle('leer', !w);
@@ -151,7 +151,7 @@ function zeigeTreffer(nur?: Ort[]) {
     s.textContent = name; k.textContent = zusatz;
     const z = document.createElement('i');
     z.setAttribute('aria-hidden', 'true');
-    if (w && w !== 'gps') { z.dataset.zeichen = ZEICHEN[w.id] ?? ''; z.style.setProperty('--welt', WELTEN[w.bereich].satt); }
+    if (w && w !== 'gps') { z.dataset.zeichen = w.zeichen ?? ZEICHEN[w.id] ?? ''; z.style.setProperty('--welt', WELTEN[w.bereich].satt); }
     b.append(z, s, k);
     b.onclick = () => { dialog.close(); waehle(seite, w); };
     li.append(b);
@@ -160,7 +160,7 @@ function zeigeTreffer(nur?: Ort[]) {
   const zeilen = (os: Ort[], mitBereich: boolean) =>
     os.map((o) => zeile(o.name, !o.punkte.length ? 'Standort fehlt noch' : mitBereich ? o.bereich : '', o, !o.punkte.length));
   const leer = !eingabe.value.trim() && !nur;
-  const treffer = nur ?? suche(orte, eingabe.value);
+  const treffer = nur ?? suche(orte, eingabe.value).filter((o) => seite === 'ziel' || o.id !== NAECHSTE_WC);
   // Ohne Eingabe nach Themenwelten gegliedert, sonst nach Treffergüte.
   const liste = !leer ? zeilen(treffer, true) : Object.entries(WELTEN).flatMap(([welt, { satt }]) => {
     const kopf = document.createElement('li'), h = document.createElement('h3');
@@ -175,7 +175,7 @@ function zeigeTreffer(nur?: Ort[]) {
     gps.className = 'gps';
     liste.unshift(gps);
   }
-  if (!liste.length) { const li = document.createElement('li'); li.className = 'nichts'; li.textContent = 'Kein Tier mit diesem Namen gefunden.'; liste.push(li); }
+  if (!liste.length) { const li = document.createElement('li'); li.className = 'nichts'; li.textContent = 'Nichts mit diesem Namen gefunden.'; liste.push(li); }
   $('treffer').replaceChildren(...liste);
   $('treffer').scrollTop = 0;
 }
@@ -211,6 +211,13 @@ $('tauschen').addEventListener('click', () => {
   aktualisiere();
 });
 $('ohne-treppen').addEventListener('change', (e) => { zustand.ohneTreppen = (e.target as HTMLInputElement).checked; aktualisiere(); });
+const gruppen = new Set<string>();
+for (const b of document.querySelectorAll<HTMLButtonElement>('#gruppen button')) b.addEventListener('click', () => {
+  const g = b.dataset.gruppe!, an = !gruppen.delete(g);
+  if (an) gruppen.add(g);
+  b.setAttribute('aria-pressed', String(an));
+  void karte?.zeigeGruppen(gruppen);
+});
 $('uebersicht').addEventListener('click', () => karte?.passeEin([]));
 $('info-auf').addEventListener('click', () => $<HTMLDialogElement>('info').showModal());
 $('stand').textContent = stand;
@@ -226,6 +233,7 @@ aktualisiere(false);
 import('./karte.ts').then(({ Kartenansicht }) => { 
   karte = new Kartenansicht($('karte'), tippeAufTier);
   aktualisiere();
+  if (gruppen.size) void karte.zeigeGruppen(gruppen);
   // Nur im Entwicklungsserver: Orte per Ziehen korrigieren. Der Build lässt den Zweig weg.
   if (import.meta.env.DEV) { const { map } = karte; map.once('load', () => void import('./entwickeln.ts').then((m) => m.starteBearbeitung(map))); }
 })

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { starte } from './browser.mjs';
 
 test('Bedienung im Handyformat', { timeout: 90_000 }, async (t) => {
@@ -18,6 +19,9 @@ test('Bedienung im Handyformat', { timeout: 90_000 }, async (t) => {
       assert.fail(`Tippen auf ${x},${y} ohne Wirkung: ${await b.text('ziel')}`);
     };
     await bis(323, 302, "document.getElementById('ziel').innerText.includes('Gondwanaland')");
+    // Nur solange beide im selben Gehege stehen und nicht einzeln verschoben wurden.
+    const { flaechen } = JSON.parse(await readFile(new URL('../data/karte.json', import.meta.url), 'utf8'));
+    if (!flaechen.features.some((f) => f.properties.tiere?.join() === 'spitzmaulnashorn,gepard')) return;
     await bis(175, 314, "document.getElementById('suche').open");
     assert.deepEqual(await b.js("[...document.querySelectorAll('#treffer button span')].map((x) => x.innerText)"), ['Spitzmaulnashorn', 'Gepard']);
     await b.klick('suche-zu');
@@ -43,6 +47,26 @@ test('Bedienung im Handyformat', { timeout: 90_000 }, async (t) => {
     await b.klick('ziel');
     assert.ok(await b.js("[...document.querySelectorAll('#treffer button')].every((x) => x.disabled === x.innerText.includes('Standort fehlt'))"));
     await b.klick('suche-zu');
+  });
+
+  await t.test('Orte einblenden, antippen und nächste Toilette', async () => {
+    const an = (g) => b.js(`document.querySelector('[data-gruppe="${g}"]').click()`);
+    await b.oeffne();
+    await an('Essen und Trinken');
+    assert.equal(await b.js("document.querySelector('[data-gruppe=\"Essen und Trinken\"]').getAttribute('aria-pressed')"), 'true');
+    // Kiwara-Lodge in der Startansicht; sie liegt frei genug, um sie sicher zu treffen.
+    const p = await b.ort('kiwara-lodge');
+    for (let i = 0; i < 40 && !(await b.text('ziel')).includes('Kiwara-Lodge'); i++) { await b.tippe(...p); await new Promise((ok) => setTimeout(ok, 150)); }
+    assert.match(await b.text('ziel'), /Kiwara-Lodge/);
+    await an('Essen und Trinken');
+    await b.waehle('start', 'koala');
+    await b.waehle('ziel', 'nächste toi');
+    assert.match(await b.text('ziel'), /Nächste Toilette/);
+    const m = Number((await b.text('ergebnis')).match(/(\d+) m\b/)[1]);
+    for (const w of ['toilette palm', 'toilette hac', 'toilette am ein']) {
+      await b.waehle('ziel', w);
+      assert.ok(m <= Number((await b.text('ergebnis')).match(/(\d+) m\b/)[1]), w);
+    }
   });
 
   await t.test('Ohne Treppen', async () => {

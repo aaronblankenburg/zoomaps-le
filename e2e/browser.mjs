@@ -99,8 +99,20 @@ export async function starte(fremd) {
       for (let i = 1; i <= 5; i++) await maus('mouseMoved', x + (dx * i) / 5, y + (dy * i) / 5);
       await maus('mouseReleased', x + dx, y + dy);
     };
+    // Lage eines Eintrags in der Startansicht: aus der Zoogrenze gerechnet wie fitBounds, mit 12 Pixeln Rand.
+    const ort = async (id) => {
+      const lies = async (d) => JSON.parse(await readFile(new URL(`../data/${d}.json`, import.meta.url), 'utf8'));
+      const [{ grenze }, { einrichtungen }] = await Promise.all(['karte', 'einrichtungen'].map(lies));
+      const y = (lat) => -Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)), x = (lon) => (lon * Math.PI) / 180;
+      const [xs, ys] = [grenze.map((p) => x(p[0])), grenze.map((p) => y(p[1]))];
+      const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+      const r = await js("(() => { const r = document.getElementById('karte').getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()");
+      const k = Math.min((r[2] - 24) / (x1 - x0), (r[3] - 24) / (y1 - y0));
+      const { lon, lat } = einrichtungen.find((e) => e.id === id).orte[0];
+      return [r[0] + r[2] / 2 + (x(lon) - (x0 + x1) / 2) * k, r[1] + r[3] / 2 + (y(lat) - (y0 + y1) / 2) * k];
+    };
     return {
-      ziehe, tippe, url, herkunft, sende, js, bis, text, klick, beende,
+      ort, ziehe, tippe, url, herkunft, sende, js, bis, text, klick, beende,
       oeffne: async (zusatz = '') => {
         await sende('Page.navigate', { url: url + zusatz });
         await bis("location.pathname !== 'blank' && !!document.querySelector('#karte canvas')");

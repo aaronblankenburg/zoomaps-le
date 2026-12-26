@@ -30,9 +30,9 @@ for (const { geometry: g, properties: p } of zoo.features) {
   if (p.tags.tourism === 'attraction' && g.type !== 'Point') continue;
   // Nur Namen aus dem Abgleich, damit alles Beschriftete auch zu finden ist.
   const mehr = zuordnung.get(p.osm) ?? {};
-  if (g.type === 'Point') punkte.push(f(g, { art: p.art, ...mehr }));
+  // Toiletten stehen in einrichtungen.json.
+  if (g.type === 'Point') { if (p.art !== 'wc') punkte.push(f(g, { art: p.art, ...mehr })); }
   else if (g.type === 'Polygon') {
-    if (p.art === 'wc') { const r = g.coordinates[0].slice(1); punkte.push(f({ type: 'Point', coordinates: [0, 1].map((i) => r.reduce((x, q) => x + q[i], 0) / r.length) }, { art: 'wc' })); }
     flaechen.push(f(g, { art: p.art === 'wc' ? 'gebaeude' : p.art, ...mehr }));
   }
 }

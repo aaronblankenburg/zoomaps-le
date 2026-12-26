@@ -22,6 +22,13 @@ Alle 18 Einträge in Gondwanaland (Plan 11 bis 28) haben einen ungefähren Platz
 
 Korrigieren: `npm run dev`, dann „Orte bearbeiten“.
 
+## Einrichtungen
+
+- Nur ungefähr: alle Einträge in `einrichtungen.json`, deren Hinweis „nur ungefähr“ enthält
+- Notausgänge aus dem Plan sind bewusst nicht in der App: vor Ort gilt die Beschilderung
+- Im Plan, aber nicht aufgenommen: Eventfläche Kiwara-Kopje
+- In OSM, aber nicht im Plan, deshalb nicht aufgenommen: Toilette node/422729885 beim Himalaya, Teichcafé, Eiscafé im Kiwara-Dorf, Ranchito Bar, Imbisse im Urwalddorf, Café Hacienda am Rosental, Restaurant Gründergarten, Zoo-Shop Pongoland
+
 ## Art unklar
 
 - Plan 1: Krallenaffen, nur abgebildet

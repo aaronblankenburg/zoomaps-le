@@ -23,7 +23,7 @@ Voraussetzung ist Node ab Version 22.18, für `test:app` zusätzlich Chrome (and
 | `src/` | Oberfläche, Karte (MapLibre GL) und Service Worker |
 | `scripts/` | Erzeugt die Daten, läuft ohne Netz. Ausnahme: `fetch-osm.mjs` |
 | `data/osm/` | OSM-Rohdaten und Zuschnitt auf das Zoogelände, nie von Hand ändern |
-| `data/tiere.json`, `data/korrekturen.geojson`, `data/zooplan-abgleich.json` | Von Hand gepflegt |
+| `data/tiere.json`, `data/einrichtungen.json`, `data/korrekturen.geojson`, `data/zooplan-abgleich.json` | Von Hand gepflegt |
 | `data/graph.json`, `data/karte.json`, `data/REPORT.md` | Erzeugt, aber eingecheckt |
 | `test/`, `e2e/` | Tests ohne und mit Browser |
 
@@ -53,6 +53,10 @@ Vorschau: `vorschau/index.html` direkt im Browser öffnen. Offene Fragen: `data/
 - Haken „vor Ort geprüft“ setzt `geprueft`. „Rückgängig“ gilt bis zum Neuladen, danach hilft Git.
 
 Verschobene Punkte tragen `hand: true`. `npm run sichtpunkte -- --neu` rechnet nur Tiere neu, bei denen nichts geprüft oder von Hand verschoben ist. Tiere mit `ziel` führen zum genannten Eintrag, etwa alle aus Gondwanaland. `status` ist `aktiv`, `winter` (eventuell eingeschränkt), `umbau` (soll umgestaltet werden) oder `ohne_standort`.
+
+**Orte wie Gastronomie, Toiletten, Spielplätze, Erlebnisse und Service** stehen in `data/einrichtungen.json`, mit denselben Feldern wie Tiere und `art` (siehe `ARTEN` in `src/welten.ts`). Grundlage ist `einrichtungen` in `data/zooplan-abgleich.json`; `npm run sichtpunkte` ergänzt fehlende. Im Bearbeitungsmodus blendet die Symbolleiste links die Gruppen ein, verschoben wird wie bei Tieren.
+
+**Luftbild:** Den Knopf gibt es nur im Entwicklungsserver. Er lädt Bilder vom Landesamt für Geobasisinformation Sachsen, Quelle: GeoSN, dl-de/by-2-0. Die Nennung steht auch in der Info-Box der App, weil Orte danach gesetzt sein können.
 
 **Wege** nie in den OSM-Dateien ändern, sondern in `data/korrekturen.geojson`. Jede Korrektur ist ein LineString mit:
 

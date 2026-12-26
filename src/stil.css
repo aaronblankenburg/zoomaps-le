@@ -20,7 +20,13 @@ main { height: 100dvh; display: flex; flex-direction: column; }
 #kartenfehler { position: absolute; inset: 30% 1.5rem auto; text-align: center; }
 #quelle { position: absolute; right: 0; bottom: 0; padding: .1rem .45rem; background: #fffffff0; font-size: .75rem; }
 #quelle a { color: var(--tinte); }
-.rund { position: absolute; left: .7rem; top: calc(.7rem + env(safe-area-inset-top)); min-height: 2.75rem; padding: 0 .9rem; border: 1.5px solid var(--tinte); border-radius: 1.4rem; background: var(--flaeche); font-size: .9rem; font-weight: 600; }
+#leiste { position: absolute; inset: calc(.7rem + env(safe-area-inset-top)) .6rem auto .7rem; display: flex; flex-wrap: wrap; gap: .4rem; pointer-events: none; }
+#leiste button { pointer-events: auto; }
+/* Unten links ist die Übersicht leer, und der Daumen kommt hin. */
+#gruppen { position: absolute; left: .7rem; bottom: 2rem; display: flex; flex-direction: column; gap: .25rem; }
+#gruppen button { width: 2.75rem; height: 2.75rem; padding: 0; border: 1.5px solid var(--tinte); border-radius: .6rem; background: var(--flaeche); font-size: 1.25rem; line-height: 1; }
+#gruppen button[aria-pressed=true] { background: var(--dunkel); box-shadow: inset 0 0 0 2px var(--flaeche); }
+.rund { min-height: 2.75rem; padding: 0 .9rem; border: 1.5px solid var(--tinte); border-radius: 1.4rem; background: var(--flaeche); font-size: .9rem; font-weight: 600; }
 
 #feld { background: var(--papier); border-top: 3px solid var(--tinte); padding: .7rem max(.8rem, env(safe-area-inset-left)) calc(.4rem + env(safe-area-inset-bottom)); display: grid; gap: .6rem; max-height: 65dvh; overflow: auto; }
 .gross { font: 400 2rem/1.1 var(--schrift); color: var(--akzent); }

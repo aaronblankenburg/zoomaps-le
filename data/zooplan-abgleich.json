@@ -1,5 +1,5 @@
 {
- "_hinweis": "Von Hand gepflegt. Fakten (Namen, Bereiche, Einschränkungen) aus dem Zooplan, Stand Oktober 2026. quelle: text = im Plan benannt, bild = nur abgebildet, Bestimmung unsicher. treffer: tier = Tier in OSM benannt, anlage = nur Gebäude/Anlage, fehlt = nichts gefunden. status: winter = im Winter evtl. eingeschränkt, umbau = Anlage soll umgestaltet werden (kann trotzdem offen sein). blick: Aussichtspunkte und Eingänge aus OSM, an denen man das Tier vermutlich sieht. lage: nachbar = Standort nicht gemessen, sondern aus der Nachbarschaft im Plan abgeleitet und an einem OSM-Objekt verankert. halle: Wegpunkt in Gondwanaland, abgeleitet aus der Reihenfolge der Stationen am Rundweg im Plan, nicht gemessen.",
+ "_hinweis": "Von Hand gepflegt. Fakten (Namen, Bereiche, Einschränkungen) aus dem Zooplan, Stand Oktober 2026. quelle: text = im Plan benannt, bild = nur abgebildet, Bestimmung unsicher. treffer: tier = Tier in OSM benannt, anlage = nur Gebäude/Anlage, fehlt = nichts gefunden. status: winter = im Winter evtl. eingeschränkt, umbau = Anlage soll umgestaltet werden (kann trotzdem offen sein). blick: Aussichtspunkte und Eingänge aus OSM, an denen man das Tier vermutlich sieht. lage: nachbar = Standort nicht gemessen, sondern aus der Nachbarschaft im Plan abgeleitet und an einem OSM-Objekt verankert. halle: Wegpunkt in Gondwanaland, abgeleitet aus der Reihenfolge der Stationen am Rundweg im Plan, nicht gemessen. einrichtungen: Orte aus Legende und Symbolen des Plans, osm = Objekt an dieser Stelle. Mit lage: nachbar ist es nur der Anker, versatz verschiebt um Meter nach Ost/Nord.",
  "zooplan_stand": "2026-10",
  "tiere": [
   {
@@ -875,6 +875,482 @@
    ],
    "hinweis": "OSM: \"Totenkopfaffeninsel\". Abgebildete Art unklar",
    "halle": "node/7105055208"
+  }
+ ],
+ "einrichtungen": [
+  {
+   "name": "Restaurant Palmensaal",
+   "art": "essen",
+   "osm": "node/3682895800",
+   "plan": "I"
+  },
+  {
+   "name": "Grillpavillon im Konzertgarten",
+   "art": "essen",
+   "osm": "node/4249290234",
+   "plan": "II"
+  },
+  {
+   "name": "Restaurant Patakan",
+   "art": "essen",
+   "osm": "way/760720677",
+   "plan": "III",
+   "halle": true
+  },
+  {
+   "name": "Bambusbar",
+   "art": "essen",
+   "osm": "node/1826305580",
+   "plan": "IV",
+   "halle": true
+  },
+  {
+   "name": "Happiness Station",
+   "art": "essen",
+   "osm": "node/9920484371",
+   "plan": "V"
+  },
+  {
+   "name": "Bärenburg-Café",
+   "art": "essen",
+   "osm": "node/3682895795",
+   "plan": "VII"
+  },
+  {
+   "name": "Kiwara-Lodge",
+   "art": "essen",
+   "osm": "way/35164020",
+   "plan": "IX"
+  },
+  {
+   "name": "Hacienda Las Casas",
+   "art": "essen",
+   "osm": "way/35376407",
+   "plan": "XI"
+  },
+  {
+   "name": "Toilette Urwalddorf",
+   "art": "wc",
+   "osm": "way/35372922",
+   "text": "Rollstuhlgerecht. Mit Wickelraum."
+  },
+  {
+   "name": "Toilette Kiwara-Lodge",
+   "art": "wc",
+   "osm": "node/416049911",
+   "text": "Rollstuhlgerecht. Mit Wickelraum."
+  },
+  {
+   "name": "Toilette Bärenburg",
+   "art": "wc",
+   "osm": "node/416049909",
+   "text": "Rollstuhlgerecht. Mit Wickelraum."
+  },
+  {
+   "name": "Toilette Happiness Station",
+   "art": "wc",
+   "osm": "node/12318612564",
+   "text": "Mit Wickelraum."
+  },
+  {
+   "name": "Toilette Restaurant Patakan",
+   "art": "wc",
+   "osm": "node/10821841781",
+   "text": "Rollstuhlgerecht. Mit Wickelraum.",
+   "halle": true
+  },
+  {
+   "name": "Toilette Hacienda",
+   "art": "wc",
+   "osm": "node/417778399",
+   "text": "Rollstuhlgerecht. Mit Wickelraum."
+  },
+  {
+   "name": "Toilette Palmensaal",
+   "art": "wc",
+   "osm": "node/3682895800",
+   "text": "Rollstuhlgerecht. Mit Wickelraum.",
+   "versatz": [
+    -9,
+    3
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Toilette am Eingang",
+   "art": "wc",
+   "osm": "way/35372908",
+   "versatz": [
+    8,
+    14
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Toilette am Ausgang",
+   "art": "wc",
+   "osm": "node/3097879319",
+   "text": "Rollstuhlgerecht. Mit Wickelraum."
+  },
+  {
+   "name": "Toilette Feuerland",
+   "art": "wc",
+   "osm": "node/14139949417",
+   "text": "Rollstuhlgerecht."
+  },
+  {
+   "name": "Spielplatz Urwalddorf",
+   "art": "spielplatz",
+   "osm": "way/35372922",
+   "versatz": [
+    -14,
+    10
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Spielplatz am Waldgehege",
+   "art": "spielplatz",
+   "osm": "node/938294871"
+  },
+  {
+   "name": "Bärenburg-Spielplatz",
+   "art": "spielplatz",
+   "osm": "way/364231151",
+   "plan": 35,
+   "text": "Im Winter eventuell nur eingeschränkt nutzbar."
+  },
+  {
+   "name": "Spielplatz El Dorado",
+   "art": "spielplatz",
+   "osm": "way/35376414",
+   "plan": 54,
+   "text": "Goldwaschanlage kostenpflichtig und nur vom 21. März bis 31. Oktober."
+  },
+  {
+   "name": "Entdeckerhaus Arche",
+   "art": "erlebnis",
+   "osm": "way/22471834",
+   "plan": 6
+  },
+  {
+   "name": "Tammis Garten",
+   "art": "erlebnis",
+   "osm": "way/364385862",
+   "plan": 8,
+   "text": "Anlage wird laut Zooplan noch umgestaltet.",
+   "lage": "nachbar"
+  },
+  {
+   "name": "Gorilla Trek",
+   "art": "erlebnis",
+   "osm": "way/35769433",
+   "plan": 38,
+   "text": "Virtual Reality. Kostenpflichtig. Im Winter eventuell nur eingeschränkt nutzbar.",
+   "lage": "nachbar"
+  },
+  {
+   "name": "Safari-Train",
+   "art": "erlebnis",
+   "osm": "node/417785989",
+   "plan": 49,
+   "text": "Kostenpflichtig. Im Winter eventuell nur eingeschränkt nutzbar.",
+   "versatz": [
+    32,
+    4
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Unterwassertunnel",
+   "art": "erlebnis",
+   "osm": "way/1554219189",
+   "plan": 60
+  },
+  {
+   "name": "Felsentribüne",
+   "art": "erlebnis",
+   "osm": "way/1559165703",
+   "plan": 63
+  },
+  {
+   "name": "Expeditionswrack",
+   "art": "erlebnis",
+   "osm": "node/5655827392",
+   "plan": 64,
+   "versatz": [
+    -22,
+    -12
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Asiatisches Dorf Mubaan",
+   "art": "erlebnis",
+   "osm": "node/3654719652",
+   "plan": 12,
+   "halle": true,
+   "lage": "nachbar"
+  },
+  {
+   "name": "Bootsfahrt durch die Erdgeschichte",
+   "art": "erlebnis",
+   "osm": "node/7105055089",
+   "plan": 13,
+   "text": "Kostenpflichtig.",
+   "halle": true,
+   "lage": "nachbar"
+  },
+  {
+   "name": "Amazonasgrotte",
+   "art": "erlebnis",
+   "osm": "node/7105055219",
+   "plan": 15,
+   "halle": true,
+   "lage": "nachbar"
+  },
+  {
+   "name": "Baumwipfelpfad",
+   "art": "erlebnis",
+   "osm": "way/760560289",
+   "plan": 20,
+   "halle": true
+  },
+  {
+   "name": "Nutzpflanzengarten",
+   "art": "erlebnis",
+   "osm": "node/3654719676",
+   "plan": 25,
+   "halle": true,
+   "lage": "nachbar"
+  },
+  {
+   "name": "Artenschutzhütte Tabin",
+   "art": "erlebnis",
+   "osm": "node/12458638196",
+   "plan": 29,
+   "halle": true,
+   "lage": "nachbar"
+  },
+  {
+   "name": "Kasse",
+   "art": "kasse",
+   "osm": "way/35372908"
+  },
+  {
+   "name": "Safari-Büro",
+   "art": "info",
+   "osm": "node/9710873224",
+   "text": "Mit Wickelraum.",
+   "versatz": [
+    4,
+    6
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Infopunkt an den Affeninseln",
+   "art": "info",
+   "osm": "way/335082482",
+   "versatz": [
+    14,
+    -2
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Infopunkt Gondwanaland",
+   "art": "info",
+   "osm": "node/3654728508",
+   "versatz": [
+    4,
+    3
+   ],
+   "halle": true,
+   "lage": "nachbar"
+  },
+  {
+   "name": "Zooshop am Ausgang",
+   "art": "shop",
+   "osm": "node/3659745007"
+  },
+  {
+   "name": "Zooshop Gondwanaland",
+   "art": "shop",
+   "osm": "way/760720677",
+   "versatz": [
+    9,
+    -3
+   ],
+   "halle": true,
+   "lage": "nachbar"
+  },
+  {
+   "name": "Zooshop Feuerland",
+   "art": "shop",
+   "osm": "way/1559165721",
+   "lage": "nachbar"
+  },
+  {
+   "name": "Erste Hilfe Kiwara-Lodge",
+   "art": "hilfe",
+   "osm": "way/35164020",
+   "versatz": [
+    9,
+    -4
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Erste Hilfe Bärenburg",
+   "art": "hilfe",
+   "osm": "node/416049909",
+   "versatz": [
+    5,
+    -5
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Erste Hilfe Hacienda",
+   "art": "hilfe",
+   "osm": "node/417778399",
+   "versatz": [
+    -6,
+    3
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Erste Hilfe am Ausgang",
+   "art": "hilfe",
+   "osm": "node/9710873224",
+   "versatz": [
+    9,
+    0
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Erste Hilfe Dorf Mubaan",
+   "art": "hilfe",
+   "osm": "node/7105055086",
+   "halle": true,
+   "lage": "nachbar"
+  },
+  {
+   "name": "Erste Hilfe Gondwanaland Süd",
+   "art": "hilfe",
+   "osm": "node/7105055089",
+   "versatz": [
+    4,
+    -14
+   ],
+   "halle": true,
+   "lage": "nachbar"
+  },
+  {
+   "name": "Aufzug Felsentribüne",
+   "art": "aufzug",
+   "osm": "node/14183611803"
+  },
+  {
+   "name": "Aufzug Unterwassertunnel",
+   "art": "aufzug",
+   "osm": "node/14183611804"
+  },
+  {
+   "name": "Aufzug Elefantentempel",
+   "art": "aufzug",
+   "osm": "way/22471872",
+   "lage": "nachbar"
+  },
+  {
+   "name": "Aufzug Palmensaal",
+   "art": "aufzug",
+   "osm": "node/3682895800",
+   "versatz": [
+    -9,
+    -4
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Aufzug Restaurant Patakan",
+   "art": "aufzug",
+   "osm": "node/10821841781",
+   "versatz": [
+    -7,
+    2
+   ],
+   "halle": true,
+   "lage": "nachbar"
+  },
+  {
+   "name": "Schließfächer am Ausgang",
+   "art": "schliessfach",
+   "osm": "node/9721195274"
+  },
+  {
+   "name": "Schließfächer Gondwanaland",
+   "art": "schliessfach",
+   "osm": "way/760720677",
+   "versatz": [
+    -9,
+    -3
+   ],
+   "halle": true,
+   "lage": "nachbar"
+  },
+  {
+   "name": "Bollerwagen- und Rollstuhlverleih",
+   "art": "wagen",
+   "osm": "node/9721195274",
+   "versatz": [
+    -3,
+    8
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Wagenparkplatz Aquarium",
+   "art": "wagenpark",
+   "osm": "node/11607464577"
+  },
+  {
+   "name": "Wagenparkplatz Gondwanaland",
+   "art": "wagenpark",
+   "osm": "node/4975526650",
+   "versatz": [
+    6,
+    -10
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Wagenparkplatz Feuerland",
+   "art": "wagenpark",
+   "osm": "way/1559165705",
+   "versatz": [
+    4,
+    -8
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "Fotoservice",
+   "art": "foto",
+   "osm": "node/9721195274",
+   "versatz": [
+    -8,
+    1
+   ],
+   "lage": "nachbar"
+  },
+  {
+   "name": "E-Bike-Ladestation",
+   "art": "ebike",
+   "osm": "node/9710873224"
   }
  ]
 }
