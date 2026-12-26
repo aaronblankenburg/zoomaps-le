@@ -19,6 +19,7 @@ test('Offline und neue Version', { timeout: 90_000 }, async (t) => {
     await b.waehle('start', 'eingang');
     await b.waehle('ziel', 'okapi');
     assert.match(await b.text('ergebnis'), /Min\./);
+    await b.klick('feld-auf');
     for (const d of ['datenschutz', 'impressum']) {
       assert.equal(await b.js(`fetch('./${d}.html').then((r) => r.ok)`), true);
       assert.ok(await b.js(`document.querySelector('#recht a[href="./${d}.html"]').offsetHeight > 0`));

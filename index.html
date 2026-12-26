@@ -16,17 +16,31 @@
     <div id="kartenrahmen">
       <div id="karte"></div>
       <p id="kartenfehler" hidden>Die Karte lässt sich auf diesem Gerät nicht anzeigen. Strecke und Gehzeit funktionieren trotzdem.</p>
-      <p id="quelle"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a></p>
-      <div id="leiste">
-        <button id="jetzt" type="button" aria-haspopup="dialog"><b></b><span></span></button>
-        <button id="uebersicht" type="button" class="rund">Ganzer Zoo</button>
+      <p id="quelle"><span>Inoffizielle App</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a></p>
+      <div id="oben">
+        <div id="leiste"><button id="jetzt" type="button" aria-haspopup="dialog"><b></b><span></span></button></div>
+        <div id="neu" role="status" hidden><span>Neue Version verfügbar.</span><button id="neu-laden" type="button">Jetzt laden</button></div>
+        <div id="meldung" role="status" hidden><p></p><button id="von-hand" type="button">Start von Hand wählen</button><button id="meldung-zu" type="button">Schließen</button></div>
       </div>
-      <div id="gruppen" role="group" aria-label="Orte einblenden"><button type="button" data-gruppe="Essen und Trinken" aria-pressed="false" aria-label="Essen und Trinken" title="Essen und Trinken">🍴</button><button type="button" data-gruppe="Toiletten (WC)" aria-pressed="false" aria-label="Toiletten (WC)" title="Toiletten (WC)">🚻</button><button type="button" data-gruppe="Spielplätze" aria-pressed="false" aria-label="Spielplätze" title="Spielplätze">🛝</button><button type="button" data-gruppe="Erlebnisse" aria-pressed="false" aria-label="Erlebnisse" title="Erlebnisse">⭐</button><button type="button" data-gruppe="Service" aria-pressed="false" aria-label="Service" title="Service">ℹ️</button></div>
+      <div id="gruppen" role="group" aria-label="Orte einblenden"><button type="button" data-gruppe="Essen und Trinken" aria-pressed="false" title="Essen und Trinken"><i aria-hidden="true">🍴</i><span>Essen und Trinken</span></button><button type="button" data-gruppe="Toiletten (WC)" aria-pressed="false" title="Toiletten (WC)"><i aria-hidden="true">🚻</i><span>Toiletten (WC)</span></button><button type="button" data-gruppe="Spielplätze" aria-pressed="false" title="Spielplätze"><i aria-hidden="true">🛝</i><span>Spielplätze</span></button><button type="button" data-gruppe="Erlebnisse" aria-pressed="false" title="Erlebnisse"><i aria-hidden="true">⭐</i><span>Erlebnisse</span></button><button type="button" data-gruppe="Service" aria-pressed="false" title="Service"><i aria-hidden="true">ℹ️</i><span>Service</span></button></div>
+      <div id="knoepfe">
+        <button id="uebersicht" type="button" aria-label="Ganzer Zoo" title="Ganzer Zoo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+        <button id="gruppen-auf" type="button" aria-label="Orte einblenden" title="Orte einblenden" aria-expanded="false" aria-controls="gruppen"><span aria-hidden="true"><i>🍴</i><i>🚻</i><i>🛝</i><i>⭐</i></span></button>
+        <button id="ich" type="button" aria-label="Mein Standort auf der Karte" title="Mein Standort auf der Karte" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.500"/><circle class="voll" cx="12" cy="12" r="2.500"/><path d="M12 2v3.500M12 18.500V22M2 12h3.500M18.500 12H22"/></svg></button>
+      </div>
     </div>
     <section id="feld" aria-label="Route planen">
-      <div id="neu" role="status" hidden><span>Neue Version verfügbar.</span><button id="neu-laden" type="button">Jetzt laden</button></div>
+      <div id="kompakt">
+        <button id="wohin" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><span>Suchen</span></button>
+        <div id="lage" aria-live="polite" hidden><button id="lage-auf" type="button" aria-expanded="false" aria-controls="voll"></button></div>
+        <button id="los" type="button" class="satt" hidden></button>
+        <button id="weg" type="button" aria-label="Ziel entfernen" title="Ziel entfernen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <button id="tour-kurz" type="button">Meine Tour</button>
+        <button id="feld-auf" type="button" aria-label="Menü" title="Menü" aria-expanded="false" aria-controls="voll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+      <div id="voll">
+      <button id="feld-zu" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg><span>Zur Karte</span></button>
       <div id="ergebnis" aria-live="polite"></div>
-      <div id="meldung" role="status" hidden><p></p><button id="von-hand" type="button">Start von Hand wählen</button></div>
       <div id="auswahl">
         <div id="felder">
           <button id="start" type="button" class="ort"><small>Start</small><span></span></button>
@@ -45,6 +59,7 @@
       </div>
       <p id="inoffiziell">Inoffizielles Projekt, nicht mit der Zoo Leipzig GmbH verbunden</p>
       <nav id="recht" aria-label="Rechtliches"><a href="./impressum.html">Impressum</a><a href="./datenschutz.html">Datenschutz</a><button id="sprache" type="button" lang="en">English</button></nav>
+      </div>
     </section>
   </main>
 

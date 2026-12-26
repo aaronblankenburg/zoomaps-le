@@ -142,7 +142,7 @@ export class Kartenansicht {
   private marken = { start: new Marker({ element: marke('start') }), ziel: new Marker({ element: marke('ziel'), anchor: 'bottom' }), ich: new Marker({ element: marke('ich') }) };
   private grenzen: LngLatBounds;
 
-  constructor(behaelter: HTMLElement, beiTier: (ids: string[]) => void) {
+  constructor(behaelter: HTMLElement, beiTier: (ids: string[]) => void, beiBewegung: (vonHand: boolean, ganzerZoo: boolean) => void) {
     this.grenzen = daten.grenze.reduce((b, p) => b.extend(p), new LngLatBounds());
     const [w, s, o, n] = this.grenzen.toArray().flat();
     this.map = new Karte({
@@ -158,6 +158,10 @@ export class Kartenansicht {
     // In der Übersicht zeigen Schilder nur Zeit und Bild, sonst verdecken sie einander.
     const nah = () => behaelter.classList.toggle('nah', this.map.getZoom() >= 17);
     this.map.on('zoom', nah);
+    // Ganz zu sehen ist der Zoo, solange die Ansicht nicht näher ist als beim Einpassen.
+    const ganz = () => this.map.getZoom() <= (this.map.cameraForBounds(this.grenzen, { padding: 12 })?.zoom ?? 0) + 0.3;
+    this.map.on('dragstart', () => beiBewegung(true, ganz()));
+    this.map.on('moveend', () => beiBewegung(false, ganz()));
     const ebenen = ['tiere-punkte', 'tiere-flaechen', 'orte-an', 'orte-nah'];
     this.map.on('click', ebenen, (e) => {
       // Je nach MapLibre-Version kommen Listen als Array oder als JSON-Text zurück.
@@ -225,10 +229,15 @@ export class Kartenansicht {
     void this.setze('genauigkeit', p ? { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [kreis(p.punkt, p.genauigkeit)] } } : leer);
     this.setzeMarke(this.marken.ich, p?.punkt ?? null);
   }
+  /** Holt einen Punkt in die Mitte. Näher heran nur, wenn die Ansicht noch weit weg ist. */
+  zentriere(p: Punkt, heran: boolean) {
+    const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.map.easeTo({ center: p, zoom: heran ? Math.max(this.map.getZoom(), 17.5) : this.map.getZoom(), animate: !ruhig, duration: 600 });
+  }
   passeEin(punkte: Punkt[]) {
     const b = punkte.length ? punkte.reduce((x, p) => x.extend(p), new LngLatBounds()) : this.grenzen;
     const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Erst nach dem Layout: das Bedienfeld kann gerade seine Höhe geändert haben.
-    requestAnimationFrame(() => { this.map.resize(); this.map.fitBounds(b, { padding: punkte.length ? { top: 105, bottom: this.map.getContainer().clientHeight < 360 ? 90 : 40, left: 80, right: 40 } : 12, maxZoom: 18.5, animate: !ruhig, duration: 600 }); });
+    requestAnimationFrame(() => { this.map.resize(); this.map.fitBounds(b, { padding: punkte.length ? { top: 110, bottom: 40, left: 40, right: 75 } : 12, maxZoom: 18.5, animate: !ruhig, duration: 600 }); });
   }
 }

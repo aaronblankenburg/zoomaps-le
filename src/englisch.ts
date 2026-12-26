@@ -5,6 +5,8 @@ export const TEXTE: Record<string, string> = {
   'Die Karte lässt sich auf diesem Gerät nicht anzeigen. Strecke und Gehzeit funktionieren trotzdem.': 'The map cannot be shown on this device. Distance and walking time still work.',
   '© OpenStreetMap-Mitwirkende': '© OpenStreetMap contributors', 'Ganzer Zoo': 'Whole zoo', 'Orte einblenden': 'Show places',
   'Route planen': 'Plan a route', 'Neue Version verfügbar.': 'New version available.', 'Jetzt laden': 'Load now', 'Start von Hand wählen': 'Choose start manually',
+  Suchen: 'Search', 'Inoffizielle App': 'Unofficial app', Menü: 'Menu', 'Zur Karte': 'Back to map', 'Ziel entfernen': 'Clear destination', 'Mein Standort auf der Karte': 'My location on the map',
+  'Route ab hier': 'Route from here', 'Start fehlt noch': 'Start still missing', Treppen: 'Stairs', 'Belag beachten': 'Mind the surface', 'nicht rollstuhlgerecht': 'not wheelchair accessible',
   Start: 'From', Ziel: 'To', 'Start und Ziel tauschen': 'Swap start and destination', 'In der Nähe': 'Nearby', 'Meine Tour': 'My tour',
   'Rollstuhl & Kinderwagen': 'Wheelchair & pushchair', Mehr: 'More', 'Inoffizielles Projekt, nicht mit der Zoo Leipzig GmbH verbunden': 'Unofficial project, not affiliated with Zoo Leipzig GmbH',
   Rechtliches: 'Legal', Impressum: 'Legal notice (German)', Datenschutz: 'Privacy (German)', English: 'English',
@@ -45,9 +47,10 @@ export const TEXTE: Record<string, string> = {
   'Wo startest du?': 'Where do you start?', 'Wohin möchtest du?': 'Where would you like to go?',
   // Termine
   '{0} Min. Weg': '{0} min walk', '{0} Min. Weg, das wird zu knapp': '{0} min walk, you will be late', 'in {0} Min.': 'in {0} min', 'in {0} Std. {1} Min.': 'in {0} h {1} min',
-  Fütterung: 'Feeding', Kommentierung: 'Keeper talk', 'Heute im Zoo': 'Today at the zoo', 'Für heute sind alle Termine vorbei.': 'All events are over for today.',
+  Fütterung: 'Feeding', Kommentierung: 'Keeper talk', '{0} jetzt: {1}': '{0} now: {1}', Termine: 'Events', 'Fütterungen & Kommentierungen': 'Feedings & keeper talks', 'Für heute vorbei, alle Zeiten ansehen': 'Over for today, see all times',
+  'Für heute sind alle Termine vorbei.': 'All events are over for today.',
   'Gerade begonnen': 'Just started', 'Als Nächstes': 'Up next', Später: 'Later', Vorbei: 'Over', Jetzt: 'Now', 'Danach heute nichts mehr': 'Nothing more after that today',
-  'Heute nichts mehr': 'Nothing more today', 'Alle Zeiten ansehen': 'See all times', 'Heute hier: {0}.': 'Here today: {0}.', 'Zeiten auf der Seite des Zoos': 'Times on the zoo’s website (German)',
+  'Heute hier: {0}.': 'Here today: {0}.', 'Zeiten auf der Seite des Zoos': 'Times on the zoo’s website (German)',
   'Zeiten vom {0}. Der Zoo kann sie ändern, tagesaktuell stehen sie an den Info-Punkten. Wie lange ein Termin dauert, gibt der Zoo nicht an.':
     'Times as of {0}. The zoo may change them; the info points show the times for the day. The zoo does not say how long an event lasts.',
   'Diese Zeiten sind älter als drei Monate und können überholt sein.': 'These times are more than three months old and may be out of date.',

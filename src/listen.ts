@@ -21,6 +21,8 @@ export interface Umfeld {
   brauchtStart(): void;
   waehleZiel(o: Ort): void;
   startetBei(o: Ort): void;
+  /** Nächster Abschnitt der Tour: ab dem Standort, ohne GPS genau ab dem letzten Endpunkt. */
+  startetHier(): void;
   aktualisiere(): void;
 }
 let u: Umfeld;
@@ -38,7 +40,7 @@ const absatz = (text: string) => el('p', 'hinweis', text);
 const minutenText = (r: Route | null) => (r ? t('{0} Min. Weg', gehminuten(r.meter, GEHTEMPO_KMH)) : '');
 
 /** Rundes Abzeichen mit Bild oder Emoji, sonst ein Punkt in der Farbe des Bereichs. */
-function abzeichen(o: Ort) {
+export function abzeichen(o: Ort) {
   const z = el('i', 'abzeichen');
   z.setAttribute('aria-hidden', 'true');
   z.dataset.zeichen = o.zeichen ?? ZEICHEN[o.id] ?? '';
@@ -82,6 +84,8 @@ const geheZu = (o: Ort) => { dialog.close(); u.waehleZiel(o); };
 const termine = termineJson.termine as Termin[];
 const jetzt = () => new Date(Date.now());
 const artText = (x: Termin) => x.art.map((a) => t(a === 'F' ? 'Fütterung' : 'Kommentierung')).join(' + ');
+/** Ein Wort für die Zeile über der Karte, damit klar ist, worum es geht. */
+const artKurz = (l: Termin[]) => (l.every((x) => x.art.includes('F')) ? t('Fütterung') : l.some((x) => x.art.includes('F')) ? t('Termine') : t('Kommentierung'));
 const namen = (l: Termin[]) => l.map((x) => t(x.name)).join(', ');
 const inMin = (x: Termin) => minuten(x.zeit) - zooMinuten(jetzt());
 const dauer = (m: number) => (m < 60 ? t('in {0} Min.', m) : t('in {0} Std. {1} Min.', Math.floor(m / 60), m % 60));
@@ -106,15 +110,14 @@ function heute(): (Node | string)[] {
     el('p', 'hinweis', link),
   ];
 }
-export const zeigeHeute = () => zeige(t('Heute im Zoo'), heute);
+export const zeigeHeute = () => zeige(t('Fütterungen & Kommentierungen'), heute);
 
 /** Kurzfassung für die Karte: zwei Zeilen, dazu Schilder an den Orten. */
 export function terminLage(): { oben: string; unten: string; schilder: Schild[] } {
   const p = tagesplan(termine, zooMinuten(jetzt()));
   const n = p.naechste[0];
-  const bald = n ? `${n.zeit} · ${dauer(inMin(n))}` : '';
-  const texte = p.laufend.length ? [`${t('Jetzt')}: ${namen(p.laufend)}`, n ? `${n.zeit} ${namen(p.naechste)}` : t('Danach heute nichts mehr')]
-    : n ? [bald, namen(p.naechste)] : [t('Heute nichts mehr'), t('Alle Zeiten ansehen')];
+  const texte = p.laufend.length ? [t('{0} jetzt: {1}', artKurz(p.laufend), namen(p.laufend)), n ? `${n.zeit} ${namen(p.naechste)}` : t('Danach heute nichts mehr')]
+    : n ? [`${artKurz(p.naechste)} ${dauer(inMin(n))}`, `${n.zeit} ${namen(p.naechste)}`] : [t('Fütterungen & Kommentierungen'), t('Für heute vorbei, alle Zeiten ansehen')];
   const schilder = new Map<string, Schild>();
   const dazu = (x: Termin, klasse: string) => {
     if (schilder.has(x.ziel)) return;
@@ -187,17 +190,18 @@ function tourInhalt(): Node[] {
     const l = tour.halte.map((h, i) => { const li = zeile(h[0], `${i + 1}. ${haltName(h)}`, i < tour!.nr ? t('gesehen') : i === tour!.nr ? t('nächstes Ziel') : '', () => { tour!.nr = i; sichere(); geheZu(h[0]); }); if (i < tour!.nr) li.className = 'vorbei'; return li; });
     aus.push(...abschnitt(t('Deine Reihenfolge'), l));
   }
-  const zahl = halte().length, los = el('button', 'haupt', t(tour ? 'Tour neu planen' : 'Tour planen')) as HTMLButtonElement;
+  const zahl = halte().length, los = el('button', 'haupt', t(tour ? 'Tour neu planen' : 'Tour planen'), zahl ? ` (${zahl})` : '') as HTMLButtonElement;
   los.type = 'button';
   los.disabled = !zahl || zahl > TOUR_MAX_ZIELE;
   los.onclick = plane;
-  aus.push(absatz(t('Kreuze an, was du sehen möchtest. Die App sucht eine Reihenfolge mit wenig Laufweg, ab deinem Start oder ab dem Haupteingang.')),
-    ...(zahl > TOUR_MAX_ZIELE ? [el('p', 'achtung', t('Höchstens {0} Ziele auf einmal.', TOUR_MAX_ZIELE))] : []), los);
+  aus.push(absatz(t('Kreuze an, was du sehen möchtest. Die App sucht eine Reihenfolge mit wenig Laufweg, ab deinem Start oder ab dem Haupteingang.')));
+  // Klebt am unteren Rand der Liste und ist so an jeder Stelle erreichbar.
+  const leiste = el('div', 'fussleiste', ...(zahl > TOUR_MAX_ZIELE ? [el('p', 'achtung', t('Höchstens {0} Ziele auf einmal.', TOUR_MAX_ZIELE))] : []), los);
   if (gemerkt.size) {
     const leeren = el('button', 'neben', t('Auswahl löschen')) as HTMLButtonElement;
     leeren.type = 'button';
     leeren.onclick = () => { gemerkt.clear(); tour = null; sichere(); merke({ merkliste: [] }); frischeAuf(); u.aktualisiere(); };
-    aus.push(leeren);
+    leiste.append(leeren);
   }
   for (const bereich of Object.keys(WELTEN)) {
     const l = orte.filter((o) => o.bereich === bereich && o.punkte.length && (!o.art || o.art === 'erlebnis') && bereich !== 'Eingang und Ausgang').map((o) => {
@@ -210,16 +214,18 @@ function tourInhalt(): Node[] {
     });
     aus.push(...abschnitt(t(bereich), l));
   }
+  aus.push(leiste);
   return aus;
 }
 export const zeigeTour = () => zeige(t('Meine Tour'), tourInhalt);
 
 /** Leiste im Bedienfeld während einer Tour. */
-export function tourLeiste(ziel: Ort | null): { bild: Node; text: string; knopf: string; weiter: () => void } | null {
+export function tourLeiste(ziel: Ort | null): { bild: Node; text: string; kurz: string; da: boolean; knopf: string; weiter: () => void } | null {
   if (!tour) return null;
   const { halte: h, nr } = tour, da = h[nr].some((o) => o.id === ziel?.id), letzter = nr === h.length - 1;
   return {
     bild: abzeichen(h[nr][0]),
+    da, kurz: `${nr + 1}/${h.length} ${haltName(h[nr])}`,
     text: t('Ziel {0} von {1}: {2}', nr + 1, h.length, haltName(h[nr])),
     knopf: t(!da ? 'Zurück zur Tour' : letzter ? 'Tour beenden' : 'Gesehen, weiter'),
     weiter: () => {
@@ -227,7 +233,7 @@ export function tourLeiste(ziel: Ort | null): { bild: Node; text: string; knopf:
       if (letzter) { tour = null; sichere(); u.aktualisiere(); return; }
       tour!.nr++;
       sichere();
-      u.startetBei(h[nr][0]);
+      u.startetHier();
       u.waehleZiel(h[nr + 1][0]);
     },
   };
@@ -260,4 +266,5 @@ export function starteListen(umfeld: Umfeld) {
   $('jetzt').addEventListener('click', zeigeHeute);
   $('naehe-auf').addEventListener('click', zeigeNaehe);
   $('tour-auf').addEventListener('click', zeigeTour);
+  $('tour-kurz').addEventListener('click', zeigeTour);
 }

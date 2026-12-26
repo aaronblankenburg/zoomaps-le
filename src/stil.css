@@ -20,23 +20,46 @@ main { height: 100dvh; display: flex; flex-direction: column; }
 #kartenfehler { position: absolute; inset: 30% 1.5rem auto; text-align: center; }
 #quelle { position: absolute; right: 0; bottom: 0; padding: .1rem .45rem; background: #fffffff0; font-size: .75rem; }
 #quelle a { color: var(--tinte); }
-#leiste { position: absolute; inset: calc(.7rem + env(safe-area-inset-top)) .6rem auto .7rem; display: flex; flex-wrap: wrap; gap: .4rem; pointer-events: none; }
-#leiste button { pointer-events: auto; }
-/* Unten links ist die Übersicht leer, und der Daumen kommt hin. */
-#gruppen { position: absolute; left: .7rem; bottom: 2rem; display: flex; flex-direction: column; gap: .25rem; }
-#gruppen button { width: 2.75rem; height: 2.75rem; padding: 0; border: 1.5px solid var(--tinte); border-radius: .6rem; background: var(--flaeche); font-size: 1.25rem; line-height: 1; }
-#gruppen button[aria-pressed=true] { background: var(--dunkel); box-shadow: inset 0 0 0 2px var(--flaeche); }
-/* Wenig Platz über dem Bedienfeld: nebeneinander statt übereinander. */
-@container (max-height: 21rem) { #gruppen { flex-direction: row; } }
-.rund { min-height: 2.75rem; padding: 0 .9rem; border: 1.5px solid var(--tinte); border-radius: 1.4rem; background: var(--flaeche); font-size: .9rem; font-weight: 600; }
+/* Über der Karte liegt nur, was gerade gebraucht wird. */
+#oben { position: absolute; inset: calc(.6rem + env(safe-area-inset-top)) .6rem auto; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: .4rem; pointer-events: none; }
+#oben > div { pointer-events: auto; } #oben > #leiste { display: flex; flex-wrap: wrap; gap: .4rem; width: 100%; pointer-events: none; } #leiste button { pointer-events: auto; }
+#knoepfe { position: absolute; right: calc(.6rem + env(safe-area-inset-right)); bottom: 1.9rem; display: grid; gap: .5rem; }
+#knoepfe button { width: 2.9rem; height: 2.9rem; padding: 0; border: 1.5px solid var(--tinte); border-radius: .8rem; background: var(--flaeche); box-shadow: 0 1px 4px #2c1b0d55; }
+#knoepfe [aria-pressed=true], #knoepfe .an { background: var(--dunkel); color: #fff; }
+#gruppen-auf span { display: grid; grid-template-columns: 1.15rem 1.15rem; place-content: center; place-items: center; font-size: .85rem; line-height: 1.3; }
+#gruppen-auf i { font-style: normal; }
+svg { width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+svg .voll { fill: currentColor; stroke: none; }
+#gruppen { position: absolute; right: calc(4rem + env(safe-area-inset-right)); bottom: 1.9rem; display: none; gap: .3rem; padding: .4rem; border: 1.5px solid var(--tinte); border-radius: .8rem; background: var(--papier); }
+#gruppen.auf { display: grid; }
+#gruppen button { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: 0 .8rem 0 .6rem; border: 1.5px solid var(--tinte); border-radius: .6rem; background: var(--flaeche); font-weight: 600; text-align: left; }
+#gruppen i { font-style: normal; font-size: 1.25rem; line-height: 1; }
+#gruppen button[aria-pressed=true] { background: var(--dunkel); color: #fff; box-shadow: inset 0 0 0 2px var(--flaeche); }
+@container (max-height: 19rem) { #gruppen.auf { grid-template-columns: auto auto; } }
 
-#feld { background: var(--papier); border-top: 3px solid var(--tinte); padding: .7rem max(.8rem, env(safe-area-inset-left)) calc(.4rem + env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; max-height: 56dvh; overflow: auto; }
+#feld { position: relative; z-index: 1; background: var(--papier); border-top: 2px solid var(--tinte); }
+#kompakt { display: flex; align-items: center; gap: .45rem; min-height: 3.9rem; padding: .45rem max(.6rem, env(safe-area-inset-right)) calc(.45rem + env(safe-area-inset-bottom)) max(.6rem, env(safe-area-inset-left)); }
+#kompakt button { min-height: 2.9rem; padding: 0 .75rem; border: 1.5px solid var(--tinte); border-radius: .7rem; background: var(--flaeche); font-weight: 600; }
+#kompakt #wohin { flex: 1; min-width: 0; display: flex; align-items: center; gap: .5rem; text-align: left; }
+#wohin span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tour-kurz { flex: none; }
+#kompakt #feld-auf, #kompakt #weg { flex: none; width: 2.9rem; padding: 0; }
+#kompakt #weg { border-color: transparent; background: none; }
+#lage { flex: 1; min-width: 0; }
+#kompakt #lage-auf { display: flex; align-items: center; gap: .6rem; width: 100%; padding: 0; border: 0; background: none; text-align: left; line-height: 1.2; }
+#lage-auf span { min-width: 0; } #lage-auf b, #lage-auf small { overflow: hidden; text-overflow: ellipsis; }
+#lage-auf b { display: block; font-size: 1.15rem; color: var(--akzent); }
+#lage-auf small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: .88rem; font-weight: 500; }
+#kompakt .satt { flex: none; max-width: 7.2rem; font-size: .95rem; background: var(--dunkel); color: #fff; line-height: 1.15; }
+#voll { position: absolute; inset: auto 0 0; display: none; grid-template-columns: minmax(0, 1fr); gap: .6rem; max-height: 78dvh; overflow: auto; overscroll-behavior: contain; padding: 0 max(.8rem, env(safe-area-inset-left)) calc(.4rem + env(safe-area-inset-bottom)); border-top: 2px solid var(--tinte); border-radius: 1rem 1rem 0 0; background: var(--papier); box-shadow: 0 -4px 16px #2c1b0d55; }
+.offen #voll { display: grid; }
+#feld-zu { display: flex; align-items: center; justify-content: center; gap: .3rem; min-height: 2.75rem; border: 0; background: none; font-weight: 600; }
 .gross { font: 400 2rem/1.1 var(--schrift); color: var(--akzent); }
 .gross span { font: 600 1.2rem system-ui, sans-serif; color: var(--tinte); margin-left: .35rem; }
 .hinweis { color: var(--leise); font-size: .9rem; margin-top: .2rem; }
 #ergebnis:empty { display: none; }
 #meldung, #neu { background: var(--warn); border-radius: .5rem; padding: .6rem .7rem; font-size: .95rem; }
-#meldung button, #neu button { margin-top: .45rem; min-height: 2.75rem; padding: 0 .9rem; border: 1.5px solid var(--tinte); border-radius: .5rem; background: var(--flaeche); font-weight: 600; }
+#meldung button, #neu button { margin: .45rem .4rem 0 0; min-height: 2.75rem; padding: 0 .9rem; border: 1.5px solid var(--tinte); border-radius: .5rem; background: var(--flaeche); font-weight: 600; }
 #neu { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
 #neu button { margin: 0; }
 #auswahl { display: flex; gap: .5rem; }
@@ -48,7 +71,6 @@ main { height: 100dvh; display: flex; flex-direction: column; }
 .ort.leer span { color: var(--leise); font-weight: 500; }
 .ort:focus-visible { outline-offset: -4px; }
 #tauschen { flex: none; width: 3.1rem; border: 1.5px solid var(--tinte); border-radius: .6rem; background: none; }
-#tauschen svg { width: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
 #tauschen:disabled { color: var(--linie); border-color: var(--linie); cursor: default; }
 #fuss { display: flex; justify-content: space-between; align-items: center; }
 #fuss label { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding-right: 1rem; }
@@ -90,10 +112,9 @@ h3 { font: 400 1.15rem/1.2 var(--schrift); }
 #info a { color: var(--tinte); }
 #info button { margin-top: 1rem; min-height: 2.9rem; padding: 0 1.2rem; border: 0; border-radius: .6rem; background: var(--dunkel); color: #fff; font-weight: 600; }
 
-#jetzt { flex: 1 1 11rem; min-width: 0; max-width: 24rem; min-height: 2.75rem; padding: .3rem .8rem; border: 1.5px solid var(--tinte); border-radius: .8rem; background: var(--dunkel); color: #fff; text-align: left; line-height: 1.25; }
+#jetzt { min-width: 0; max-width: 100%; min-height: 2.75rem; padding: .3rem .8rem; border: 1.5px solid var(--tinte); border-radius: .8rem; background: var(--dunkel); color: #fff; text-align: left; line-height: 1.25; }
 #jetzt b, #jetzt span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #jetzt b { font-size: .98rem; } #jetzt span { font-size: .85rem; }
-#uebersicht { flex: none; }
 #mehr { display: flex; gap: .5rem; }
 #mehr button, #wegtext, #tour button { min-height: 2.75rem; padding: 0 .9rem; border: 1.5px solid var(--tinte); border-radius: .6rem; background: var(--flaeche); font-weight: 600; }
 #mehr button { flex: 1; }
@@ -125,6 +146,9 @@ h3 { font: 400 1.15rem/1.2 var(--schrift); }
 .vorbei .zeile, .vorbei .zeile > b { color: var(--leise); font-weight: 500; }
 .achtung { padding: .5rem .7rem; border-radius: .5rem; background: var(--warn); color: #2c1b0d; }
 .haupt, .neben { min-height: 2.9rem; margin: .8rem .5rem 0 0; padding: 0 1.2rem; border: 1.5px solid var(--tinte); border-radius: .6rem; background: none; font-weight: 600; }
+#liste-inhalt:has(.fussleiste) { padding-bottom: 0; scroll-padding-bottom: 5rem; }
+.fussleiste { position: sticky; bottom: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem -1rem 0; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom)); border-top: 2px solid var(--tinte); background: var(--papier); }
+.fussleiste button { margin: 0; padding: 0 .8rem; } .fussleiste .haupt { flex: 1; } #liste-inhalt .fussleiste p { width: 100%; margin: 0; }
 .haupt { background: var(--dunkel); color: #fff; }
 .haupt:disabled { background: var(--linie); color: var(--tinte); cursor: default; }
 .schritte { padding-left: 1.6rem; } .schritte li { padding: .55rem 0; }
@@ -153,7 +177,11 @@ h3 { font: 400 1.15rem/1.2 var(--schrift); }
 .marke.ich { width: 20px; height: 20px; border-radius: 50%; background: #1259c3; border: 3px solid #fff; box-shadow: 0 0 0 1.5px #1259c3; }
 .marke.ziel { width: 32px; height: 42px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 42'%3E%3Cpath d='M16 1C7.500 1 1 7.500 1 16c0 11 15 25 15 25s15-14 15-25C31 7.500 24.500 1 16 1z' fill='%23c4161c' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E"); }
 
-@media (min-width: 800px) {
+/* Genug Platz: alles bleibt neben der Karte sichtbar. */
+@media (min-width: 800px) and (min-height: 500px) {
   main { flex-direction: row-reverse; }
-  #feld { width: 24rem; max-height: none; border-top: 0; border-right: 3px solid var(--tinte); align-content: start; padding: 1.2rem; }
+  #feld { width: 24rem; border-top: 0; border-right: 3px solid var(--tinte); overflow: auto; }
+  #kompakt, #feld-zu, #gruppen-auf { display: none; }
+  #voll { position: static; display: grid; max-height: none; padding: 1.2rem; border: 0; border-radius: 0; box-shadow: none; }
+  #gruppen, #gruppen.auf { display: grid; inset: auto auto 1.9rem .6rem; }
 }
