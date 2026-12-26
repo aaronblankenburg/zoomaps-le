@@ -1,0 +1,750 @@
+{
+ "_hinweis": "Von Hand gepflegt. Fakten (Namen, Bereiche, Einschränkungen) aus dem Zooplan, Stand Oktober 2026. quelle: text = im Plan benannt, bild = nur abgebildet, Bestimmung unsicher. treffer: tier = Tier in OSM benannt, anlage = nur Gebäude/Anlage, fehlt = nichts gefunden. status: winter = im Winter evtl. eingeschränkt, umbau = Anlage soll umgestaltet werden (kann trotzdem offen sein).",
+ "zooplan_stand": "2026-10",
+ "tiere": [
+  {
+   "name": "Krallenaffen",
+   "bereich": "Gründer-Garten",
+   "plan_nr": 1,
+   "quelle": "bild",
+   "treffer": "tier",
+   "osm": [
+    "relation/13814312",
+    "way/35680289"
+   ],
+   "status": "winter",
+   "hinweis": "Art im Plan nicht benannt, nur Abbildung"
+  },
+  {
+   "name": "Quallen",
+   "bereich": "Gründer-Garten",
+   "plan_nr": 2,
+   "quelle": "text",
+   "treffer": "anlage",
+   "osm": [
+    "way/22376948"
+   ],
+   "hinweis": "Nur das Aquariumsgebäude ist erfasst"
+  },
+  {
+   "name": "Fische (Aquarium)",
+   "bereich": "Gründer-Garten",
+   "plan_nr": 2,
+   "quelle": "bild",
+   "treffer": "anlage",
+   "osm": [
+    "way/22376948",
+    "way/49423490",
+    "way/1072927395"
+   ],
+   "hinweis": "Gebäude, Ringbecken und Panoramabecken erfasst, keine Arten"
+  },
+  {
+   "name": "Krokodile/Reptilien (Terrarium)",
+   "bereich": "Gründer-Garten",
+   "plan_nr": 3,
+   "quelle": "bild",
+   "treffer": "anlage",
+   "osm": [
+    "way/22376948"
+   ],
+   "hinweis": "Art vor Ort bestimmen"
+  },
+  {
+   "name": "Koala",
+   "bereich": "Gründer-Garten",
+   "plan_nr": 4,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/22471868"
+   ]
+  },
+  {
+   "name": "Wellensittich",
+   "bereich": "Gründer-Garten",
+   "plan_nr": 5,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Lippenbär",
+   "bereich": "Asien",
+   "plan_nr": 7,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/35376437",
+    "way/35376438"
+   ],
+   "status": "winter"
+  },
+  {
+   "name": "Rhesusaffe",
+   "bereich": "Asien",
+   "plan_nr": 7,
+   "quelle": "bild",
+   "treffer": "tier",
+   "osm": [
+    "way/35376438"
+   ],
+   "status": "winter"
+  },
+  {
+   "name": "Loris",
+   "bereich": "Asien",
+   "plan_nr": 9,
+   "quelle": "text",
+   "treffer": "anlage",
+   "osm": [
+    "way/1498577952"
+   ],
+   "status": "winter",
+   "hinweis": "OSM nennt die Anlage, keine Arten"
+  },
+  {
+   "name": "Schneeleopard",
+   "bereich": "Asien",
+   "plan_nr": 30,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/361511168"
+   ]
+  },
+  {
+   "name": "Roter Panda",
+   "bereich": "Asien",
+   "plan_nr": 30,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/558800980"
+   ]
+  },
+  {
+   "name": "Gänsegeier",
+   "bereich": "Asien",
+   "plan_nr": 31,
+   "quelle": "bild",
+   "treffer": "tier",
+   "osm": [
+    "way/35769983"
+   ],
+   "hinweis": "Geier im Plan nur abgebildet, Artname aus OSM"
+  },
+  {
+   "name": "Weitere Vögel der Freiflugvolieren",
+   "bereich": "Asien",
+   "plan_nr": 31,
+   "quelle": "bild",
+   "treffer": "anlage",
+   "osm": [
+    "way/35769982"
+   ],
+   "hinweis": "Zweite Voliere ohne Arten in OSM"
+  },
+  {
+   "name": "Asiatischer Elefant",
+   "bereich": "Asien",
+   "plan_nr": 32,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/22471874"
+   ]
+  },
+  {
+   "name": "Schuppentier",
+   "bereich": "Asien",
+   "plan_nr": 32,
+   "quelle": "text",
+   "treffer": "anlage",
+   "osm": [
+    "way/22471872"
+   ],
+   "hinweis": "Lebt im Elefantentempel, nur das Gebäude ist erfasst"
+  },
+  {
+   "name": "Anoa",
+   "bereich": "Asien",
+   "plan_nr": 33,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/35398299"
+   ],
+   "status": "umbau"
+  },
+  {
+   "name": "Pustelschwein",
+   "bereich": "Asien",
+   "plan_nr": 33,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/35398290"
+   ],
+   "status": "umbau"
+  },
+  {
+   "name": "Wildpferd",
+   "bereich": "Asien",
+   "plan_nr": 34,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/35398311"
+   ],
+   "status": "umbau"
+  },
+  {
+   "name": "Amurtiger",
+   "bereich": "Asien",
+   "plan_nr": 36,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/35372916",
+    "way/1512377221"
+   ]
+  },
+  {
+   "name": "Amurleopard",
+   "bereich": "Asien",
+   "plan_nr": 37,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/295570551",
+    "way/295570552"
+   ]
+  },
+  {
+   "name": "Gorilla",
+   "bereich": "Pongoland",
+   "plan_nr": 39,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/22471859"
+   ]
+  },
+  {
+   "name": "Schimpanse",
+   "bereich": "Pongoland",
+   "plan_nr": 39,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/22471852",
+    "way/22471862"
+   ]
+  },
+  {
+   "name": "Bonobo",
+   "bereich": "Pongoland",
+   "plan_nr": 39,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/22471857"
+   ]
+  },
+  {
+   "name": "Orang-Utan",
+   "bereich": "Pongoland",
+   "plan_nr": 39,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/22471855"
+   ]
+  },
+  {
+   "name": "Tiere im Streichelkral Pongoland",
+   "bereich": "Pongoland",
+   "plan_nr": 40,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": [],
+   "hinweis": "Kein Objekt am Urwalddorf gefunden"
+  },
+  {
+   "name": "Leierhirsch",
+   "bereich": "Afrika",
+   "plan_nr": 41,
+   "quelle": "bild",
+   "treffer": "tier",
+   "osm": [
+    "way/35680864"
+   ],
+   "status": "umbau",
+   "hinweis": "Hirsch im Plan nur abgebildet, Artname aus OSM"
+  },
+  {
+   "name": "Weißnackenkranich",
+   "bereich": "Afrika",
+   "plan_nr": 41,
+   "quelle": "bild",
+   "treffer": "tier",
+   "osm": [
+    "way/35680865"
+   ],
+   "status": "umbau",
+   "hinweis": "Kranich im Plan nur abgebildet, Artname aus OSM"
+  },
+  {
+   "name": "Weitere Hirschart (Waldgehege)",
+   "bereich": "Afrika",
+   "plan_nr": 41,
+   "quelle": "bild",
+   "treffer": "fehlt",
+   "osm": [],
+   "status": "umbau",
+   "hinweis": "Kleiner Hirsch abgebildet, Art unklar. OSM kennt den Schopfhirsch nur beim Roten Panda"
+  },
+  {
+   "name": "Okapi",
+   "bereich": "Afrika",
+   "plan_nr": 42,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/35164022"
+   ],
+   "status": "winter"
+  },
+  {
+   "name": "Giraffe",
+   "bereich": "Afrika",
+   "plan_nr": 43,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/22471837",
+    "node/5974837585"
+   ]
+  },
+  {
+   "name": "Flamingo (Afrika)",
+   "bereich": "Afrika",
+   "plan_nr": 43,
+   "quelle": "bild",
+   "treffer": "tier",
+   "osm": [
+    "node/4988782425"
+   ],
+   "hinweis": "In OSM als Zwergflamingo"
+  },
+  {
+   "name": "Zebra",
+   "bereich": "Afrika",
+   "plan_nr": 44,
+   "quelle": "bild",
+   "treffer": "tier",
+   "osm": [
+    "node/5974769290"
+   ],
+   "status": "winter",
+   "hinweis": "In OSM als Grevy-Zebra"
+  },
+  {
+   "name": "Säbelantilope",
+   "bereich": "Afrika",
+   "plan_nr": 44,
+   "quelle": "bild",
+   "treffer": "tier",
+   "osm": [
+    "node/13821063349"
+   ],
+   "status": "winter",
+   "hinweis": "Artname aus OSM"
+  },
+  {
+   "name": "Löwe",
+   "bereich": "Afrika",
+   "plan_nr": 45,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/22471850"
+   ]
+  },
+  {
+   "name": "Erdmännchen",
+   "bereich": "Afrika",
+   "plan_nr": 46,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/22471847"
+   ]
+  },
+  {
+   "name": "Hyäne",
+   "bereich": "Afrika",
+   "plan_nr": 47,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/22471844"
+   ]
+  },
+  {
+   "name": "Ziegen (Streichelkral Kiwara-Dorf)",
+   "bereich": "Afrika",
+   "plan_nr": 48,
+   "quelle": "bild",
+   "treffer": "anlage",
+   "osm": [
+    "node/5974713289"
+   ],
+   "hinweis": "OSM kennt nur ein \"Streichelgehege\" ohne Tierart"
+  },
+  {
+   "name": "Thomsongazelle",
+   "bereich": "Afrika",
+   "plan_nr": 50,
+   "quelle": "bild",
+   "treffer": "tier",
+   "osm": [
+    "node/13823198951"
+   ],
+   "status": "winter",
+   "hinweis": "Gazelle im Plan nur abgebildet, Artname aus OSM"
+  },
+  {
+   "name": "Spitzmaulnashorn",
+   "bereich": "Afrika",
+   "plan_nr": 50,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/503762056",
+    "way/1512377219"
+   ],
+   "status": "winter"
+  },
+  {
+   "name": "Gepard",
+   "bereich": "Afrika",
+   "plan_nr": 50,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/503762056"
+   ],
+   "status": "winter",
+   "hinweis": "OSM: gemeinsames Gehege mit dem Nashorn"
+  },
+  {
+   "name": "Husarenaffe",
+   "bereich": "Afrika",
+   "plan_nr": 50,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": [],
+   "status": "winter"
+  },
+  {
+   "name": "Stachelschwein",
+   "bereich": "Afrika",
+   "plan_nr": 51,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/503762057"
+   ],
+   "status": "winter"
+  },
+  {
+   "name": "Lama",
+   "bereich": "Südamerika",
+   "plan_nr": 52,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/558800979"
+   ]
+  },
+  {
+   "name": "Aras (Amazonien)",
+   "bereich": "Südamerika",
+   "plan_nr": 53,
+   "quelle": "bild",
+   "treffer": "anlage",
+   "osm": [
+    "way/1360589172"
+   ],
+   "status": "winter",
+   "hinweis": "OSM nennt die Voliere, keine Arten"
+  },
+  {
+   "name": "Meerschweinchen",
+   "bereich": "Südamerika",
+   "plan_nr": 55,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": [],
+   "status": "winter"
+  },
+  {
+   "name": "Capybara",
+   "bereich": "Südamerika",
+   "plan_nr": 56,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/1056923373"
+   ]
+  },
+  {
+   "name": "Chaco-Pekari",
+   "bereich": "Südamerika",
+   "plan_nr": 56,
+   "quelle": "bild",
+   "treffer": "tier",
+   "osm": [
+    "way/1056923374"
+   ],
+   "hinweis": "Pekari im Plan nur abgebildet, Artname aus OSM"
+  },
+  {
+   "name": "Mähnenwolf",
+   "bereich": "Südamerika",
+   "plan_nr": 57,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/1056923372"
+   ]
+  },
+  {
+   "name": "Großer Ameisenbär",
+   "bereich": "Südamerika",
+   "plan_nr": 57,
+   "quelle": "bild",
+   "treffer": "tier",
+   "osm": [
+    "way/1056923372"
+   ]
+  },
+  {
+   "name": "Guanako",
+   "bereich": "Südamerika",
+   "plan_nr": 57,
+   "quelle": "bild",
+   "treffer": "tier",
+   "osm": [
+    "way/1056923371"
+   ]
+  },
+  {
+   "name": "Nandu",
+   "bereich": "Südamerika",
+   "plan_nr": 57,
+   "quelle": "bild",
+   "treffer": "tier",
+   "osm": [
+    "way/1056923371"
+   ],
+   "hinweis": "In OSM als Darwin-Nandu"
+  },
+  {
+   "name": "Humboldtpinguin",
+   "bereich": "Südamerika",
+   "plan_nr": 59,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/1558483502"
+   ]
+  },
+  {
+   "name": "Seevögel/Pelikan (Feuerland)",
+   "bereich": "Südamerika",
+   "plan_nr": 59,
+   "quelle": "text",
+   "treffer": "anlage",
+   "osm": [
+    "way/1376676856"
+   ],
+   "hinweis": "OSM kennt die Küstenvoliere ohne Arten"
+  },
+  {
+   "name": "Pudu",
+   "bereich": "Südamerika",
+   "plan_nr": 61,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": [],
+   "status": "umbau"
+  },
+  {
+   "name": "Kalifornischer Seelöwe",
+   "bereich": "Südamerika",
+   "plan_nr": 62,
+   "quelle": "text",
+   "treffer": "tier",
+   "osm": [
+    "way/1376676855"
+   ]
+  },
+  {
+   "name": "Ziegen (El Ranchito)",
+   "bereich": "Südamerika",
+   "plan_nr": 65,
+   "quelle": "bild",
+   "treffer": "anlage",
+   "osm": [
+    "way/35680286"
+   ],
+   "hinweis": "Streichelzoo ohne Tierart"
+  },
+  {
+   "name": "Flamingo (Südamerika)",
+   "bereich": "Südamerika",
+   "plan_nr": 66,
+   "quelle": "text",
+   "treffer": "anlage",
+   "osm": [
+    "way/957082048",
+    "way/305198649"
+   ],
+   "hinweis": "Lagune erfasst, Art nicht"
+  },
+  {
+   "name": "Faultier",
+   "bereich": "Gondwanaland",
+   "plan_nr": 16,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Riesenotter",
+   "bereich": "Gondwanaland",
+   "plan_nr": 17,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Ozelot",
+   "bereich": "Gondwanaland",
+   "plan_nr": 18,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Kronenmaki",
+   "bereich": "Gondwanaland",
+   "plan_nr": 19,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Strahlenschildkröte",
+   "bereich": "Gondwanaland",
+   "plan_nr": 19,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Kirk-Dikdik",
+   "bereich": "Gondwanaland",
+   "plan_nr": 21,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Eulenkopfmeerkatze",
+   "bereich": "Gondwanaland",
+   "plan_nr": 21,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Zwergflusspferd",
+   "bereich": "Gondwanaland",
+   "plan_nr": 22,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Dianameerkatze",
+   "bereich": "Gondwanaland",
+   "plan_nr": 22,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Fischkatze",
+   "bereich": "Gondwanaland",
+   "plan_nr": 23,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Zwergotter",
+   "bereich": "Gondwanaland",
+   "plan_nr": 24,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Braune Landschildkröte",
+   "bereich": "Gondwanaland",
+   "plan_nr": 24,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Sunda-Gavial",
+   "bereich": "Gondwanaland",
+   "plan_nr": 26,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Komodowaran",
+   "bereich": "Gondwanaland",
+   "plan_nr": 27,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Schabrackentapir",
+   "bereich": "Gondwanaland",
+   "plan_nr": 28,
+   "quelle": "text",
+   "treffer": "fehlt",
+   "osm": []
+  },
+  {
+   "name": "Affen der Tropischen Affeninsel",
+   "bereich": "Gondwanaland",
+   "plan_nr": 14,
+   "quelle": "text",
+   "treffer": "anlage",
+   "osm": [
+    "way/760560323"
+   ],
+   "hinweis": "OSM: \"Totenkopfaffeninsel\". Abgebildete Art unklar"
+  }
+ ]
+}
