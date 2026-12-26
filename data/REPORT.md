@@ -25,7 +25,7 @@ Wichtig für das MVP:
 - [ ] Standorte der fehlenden Tiere: Wellensittich, Husarenaffe, Meerschweinchen, Pudu, Streichelkral Pongoland, zweite Hirschart an den Waldgehegen
 - [ ] Besuchereingänge von Aquarium/Terrarium, Koala-Haus, Elefantentempel und Giraffenhaus
 - [ ] Baustelle: Welche der Wege 36328225, 36328226 und 643105876 sind offen?
-- [ ] Tore im Besuchernetz: offen, saisonal oder zu? Besonders die vier zwischen Okapi, Waldgehegen und Urwalddorf
+- [ ] Tore im Besuchernetz: offen, saisonal oder zu? Besonders die drei zwischen Okapi, Waldgehegen und Urwalddorf
 - [ ] Blickpunkte für Savannentiere und für große Gehege mit mehreren Einblicken (Menschenaffen, Elefant, Löwe, Tiger)
 
 Danach:

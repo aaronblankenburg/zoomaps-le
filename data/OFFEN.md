@@ -35,7 +35,7 @@ Strauß, Nasenbär, Großer Mara, Waldrapp, Schopfhirsch, Skudde, Honigbienen. N
 - Baustelle way/1580079447 (Asiatische Inselwelten, laut OSM bis 2028) berührt way/36328225, way/36328226 und way/643105876
 - Notausgänge Gondwanaland (way/760560303, way/760560294, way/760560302): in OSM ohne Sperrung. Vorschlag für Phase 2: ausschließen
 - Zehn Zweifelsfälle, siehe REPORT.md. Vorschlag für Phase 2: ausschließen, bis sie geprüft sind
-- Acht Tore ohne Angabe, ob sie offen sind, siehe REPORT.md
+- Sieben Tore ohne Angabe, ob sie offen sind, siehe REPORT.md
 - way/760560308: Ende 1,4 m neben way/760560310 in Gondwanaland, vermutlich verschiedene Ebenen
 - way/663451497 kreuzt way/663451498 ohne gemeinsamen Punkt, vermutlich Ober- und Untergeschoss
 - `oneway=yes` auf Fußwegen: Pflicht oder nur Empfehlung?
