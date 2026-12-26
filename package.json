@@ -1,0 +1,14 @@
+{
+  "name": "tierpfad",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Inoffizielle Fußgänger-Navigation für den Zoo Leipzig",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "osm:holen": "node scripts/fetch-osm.mjs",
+    "bericht": "node scripts/analyse.mjs",
+    "test": "node --test"
+  }
+}
