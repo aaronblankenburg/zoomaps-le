@@ -2,16 +2,30 @@
 
 Fußgänger-Navigation für den Zoo Leipzig. Inoffizielles Projekt, nicht mit der Zoo Leipzig GmbH verbunden.
 
-Stand: Phase 3 (App). Noch nicht veröffentlicht.
-
 ```sh
 npm install
 npm run dev      # Entwicklung
 npm run build    # fertige Seite in dist/
 npm run preview  # dist/ lokal ansehen, auch offline
+npm test         # Routing, Graph und Daten
+npm run test:app # App in Chrome: Bedienung, GPS, offline (vorher bauen)
 ```
 
 Die App kommt ohne Server aus und lädt nichts von Dritten. Alle Pfade sind relativ, deshalb läuft sie unter jedem Unterpfad von GitHub Pages. Gehtempo und GPS-Grenzen stehen in `src/konfig.ts`.
+
+Voraussetzung ist Node ab Version 22.18, für `test:app` zusätzlich Chrome (anderer Pfad über `CHROME=…`).
+
+## Aufbau
+
+| Pfad | Inhalt |
+| --- | --- |
+| `src/lib/` | Routing, Geometrie, Suche und Standortprüfung, ohne Bezug zur Oberfläche |
+| `src/` | Oberfläche, Karte (MapLibre GL) und Service Worker |
+| `scripts/` | Erzeugt die Daten, läuft ohne Netz. Ausnahme: `fetch-osm.mjs` |
+| `data/osm/` | OSM-Rohdaten und Zuschnitt auf das Zoogelände, nie von Hand ändern |
+| `data/tiere.json`, `data/korrekturen.geojson`, `data/zooplan-abgleich.json` | Von Hand gepflegt |
+| `data/graph.json`, `data/karte.json`, `data/REPORT.md` | Erzeugt, aber eingecheckt |
+| `test/`, `e2e/` | Tests ohne und mit Browser |
 
 ## Daten-Befehle
 
@@ -24,7 +38,6 @@ Die App kommt ohne Server aus und lädt nichts von Dritten. Alle Pfade sind rela
 | `npm run graph` | Baut `data/graph.json` aus Rohdaten und Korrekturen, ohne Netz |
 | `npm run sichtpunkte` | Ergänzt fehlende Tiere in `data/tiere.json`, lässt vorhandene unverändert |
 | `npm run korrektur` | Legt eine Korrektur für einen OSM-Weg an |
-| `npm test` | Tests |
 
 Vorschau: `vorschau/index.html` direkt im Browser öffnen. Offene Fragen: `data/OFFEN.md`.
 
@@ -44,7 +57,15 @@ Zugeordnet wird über die Lage, nicht über Way-IDs, weil OSM-Wege geteilt und u
 
 Für einen ganzen Weg genügt: `npm run korrektur -- 36328225 gesperrt=true "Baustelle"`
 
+## Veröffentlichen
+
+`.github/workflows/pages.yml` testet jeden Pull Request und veröffentlicht `main` auf GitHub Pages. Einmalig nötig:
+
+1. Platzhalter `[[…]]` in `public/datenschutz.html` ausfüllen. Solange welche übrig sind, bricht die Veröffentlichung ab. Der Text ist ein Entwurf und keine Rechtsberatung.
+2. Im Repository unter Settings → Pages als Quelle „GitHub Actions“ wählen.
+
 ## Lizenzen
 
 - Code: MIT (`LICENSE`)
-- Alles unter `data/` und die in `vorschau/index.html` eingebetteten Daten: ODbL 1.0 (`data/LICENSE`), © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright)
+- Alles unter `data/` sowie die daraus eingebetteten Daten in `vorschau/index.html` und in der gebauten App: ODbL 1.0 (`data/LICENSE`), © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright)
+- MapLibre GL JS: BSD-3-Clause, der Lizenztext liegt der gebauten App bei
