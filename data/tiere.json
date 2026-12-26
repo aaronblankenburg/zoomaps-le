@@ -397,7 +397,9 @@
   "status": "aktiv",
   "hinweis": "",
   "sichtpunkte": [
-   {"lat":51.351961,"lon":12.365241,"geprueft":false}
+   {"lat":51.351961,"lon":12.365241,"geprueft":false},
+   {"lat":51.351875,"lon":12.365536,"geprueft":false,"hand":true},
+   {"lat":51.351945,"lon":12.365768,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -420,7 +422,8 @@
    {"lat":51.351509,"lon":12.365891,"geprueft":false,"hand":true}
   ],
   "sichtpunkte": [
-   {"lat":51.351423,"lon":12.366242,"geprueft":false}
+   {"lat":51.351576,"lon":12.36608,"geprueft":false,"hand":true},
+   {"lat":51.351235,"lon":12.366247,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -433,8 +436,8 @@
    {"lat":51.351519,"lon":12.366383,"geprueft":false,"hand":true}
   ],
   "sichtpunkte": [
-   {"lat":51.351371,"lon":12.366416,"geprueft":false,"hand":true},
-   {"lat":51.351527,"lon":12.3662,"geprueft":false,"hand":true}
+   {"lat":51.351361,"lon":12.366516,"geprueft":false,"hand":true},
+   {"lat":51.351477,"lon":12.366246,"geprueft":false,"hand":true}
   ]
  },
  {
