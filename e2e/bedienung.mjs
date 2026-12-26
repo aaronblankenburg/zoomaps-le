@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { starte } from './browser.mjs';
 
 test('Bedienung im Handyformat', { timeout: 90_000 }, async (t) => {
@@ -9,7 +8,7 @@ test('Bedienung im Handyformat', { timeout: 90_000 }, async (t) => {
   await b.oeffne();
 
   await t.test('Tier auf der Karte antippen', async () => {
-    // Feste Stellen in der Startansicht bei 390 x 780. Die Abzeichen erscheinen erst nach dem Zeichnen.
+    // Die Abzeichen erscheinen erst nach dem Zeichnen, deshalb mehrere Versuche.
     const bis = async (x, y, fertig) => {
       for (let i = 0; i < 40; i++) {
         await b.tippe(x, y);
@@ -18,11 +17,11 @@ test('Bedienung im Handyformat', { timeout: 90_000 }, async (t) => {
       }
       assert.fail(`Tippen auf ${x},${y} ohne Wirkung: ${await b.text('ziel')}`);
     };
-    await bis(323, 302, "document.getElementById('ziel').innerText.includes('Gondwanaland')");
+    await bis(...await b.ort('gondwanaland'), "document.getElementById('ziel').innerText.includes('Gondwanaland')");
     // Nur solange beide im selben Gehege stehen und nicht einzeln verschoben wurden.
-    const { flaechen } = JSON.parse(await readFile(new URL('../data/karte.json', import.meta.url), 'utf8'));
-    if (!flaechen.features.some((f) => f.properties.tiere?.join() === 'spitzmaulnashorn,gepard')) return;
-    await bis(175, 314, "document.getElementById('suche').open");
+    const gehege = await b.ort('spitzmaulnashorn,gepard');
+    if (!gehege) return;
+    await bis(...gehege, "document.getElementById('suche').open");
     assert.deepEqual(await b.js("[...document.querySelectorAll('#treffer button span')].map((x) => x.innerText)"), ['Spitzmaulnashorn', 'Gepard']);
     await b.klick('suche-zu');
   });

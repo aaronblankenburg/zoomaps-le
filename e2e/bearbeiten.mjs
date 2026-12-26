@@ -25,10 +25,15 @@ test('Orte bearbeiten', async (t) => {
   const lies = async (id, art = 'tiere') => JSON.parse(await readFile(join(kopie, `data/${art}.json`), 'utf8'))[art].find((x) => x.id === id);
   const fertig = (text = 'gespeichert.') => b.bis(`!document.body.classList.contains('speichert') && document.getElementById('orte-meldung').innerText.includes('${text}')`);
   const waehle = async (id) => {
-    await b.js(`(() => { const w = document.getElementById('orte-wahl'); w.value = '${id}'; w.onchange(); })()`);
-    // Bis die Kartenfahrt steht.
-    let alt = '';
-    for (;;) { const p = String(await mitte(`[data-id="${id}"]`)); if (p === alt) return; alt = p; await new Promise((ok) => setTimeout(ok, 200)); }
+    const mittig = `(() => { const m = (e) => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+      const k = m(document.getElementById('karte')); return [...document.querySelectorAll('[data-id="${id}"]')].some((e) => { const p = m(e); return Math.hypot(p[0] - k[0], p[1] - k[1]) < 2; }); })()`;
+    // Direkt nach dem Öffnen kann das Einpassen des ganzen Zoos die Fahrt zum Tier abbrechen, dann noch einmal wählen.
+    for (let i = 0; i < 6; i++) {
+      await b.js(`(() => { const w = document.getElementById('orte-wahl'); w.value = '${id}'; w.onchange(); })()`);
+      await new Promise((ok) => setTimeout(ok, 900));
+      if (await b.js(mittig)) return;
+    }
+    assert.fail(`${id} kommt nicht in die Kartenmitte`);
   };
   const mitte = (wahl) => b.js(`(() => { const r = document.querySelector('${wahl}').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   const bearbeite = async () => { await b.bis("!!document.getElementById('orte-auf')"); await b.klick('orte-auf'); };

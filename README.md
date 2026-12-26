@@ -72,8 +72,9 @@ Für einen ganzen Weg genügt: `npm run korrektur -- 36328225 gesperrt=true "Bau
 
 `.github/workflows/pages.yml` testet jeden Pull Request und veröffentlicht `main` auf GitHub Pages. Einmalig nötig:
 
-1. Platzhalter `[[…]]` in `public/datenschutz.html` ausfüllen. Solange welche übrig sind, bricht die Veröffentlichung ab. Der Text ist ein Entwurf und keine Rechtsberatung.
-2. Im Repository unter Settings → Pages als Quelle „GitHub Actions“ wählen.
+Im Repository unter Settings → Pages als Quelle „GitHub Actions“ wählen.
+
+Impressum und Datenschutzerklärung stehen in `public/impressum.html` und `public/datenschutz.html`. Wer einen eigenen Ableger betreibt, muss dort die eigenen Angaben eintragen. Ändert sich etwas an Speicherung, Standort oder eingebundenen Diensten, muss die Datenschutzerklärung mit.
 
 ## Lizenzen
 

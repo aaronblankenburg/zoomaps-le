@@ -18,5 +18,6 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(caches.open(CACHE).then(async (c) => {
     const seite = e.request.mode === 'navigate' && !/\.\w+$/.test(new URL(e.request.url).pathname);
     return (await c.match(seite ? './' : e.request, { ignoreSearch: true })) ?? fetch(e.request);
-  }));
+    // Ein Fehler im Zwischenspeicher darf nichts verhindern, solange es Netz gibt.
+  }).catch(() => fetch(e.request)));
 });

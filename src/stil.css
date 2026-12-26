@@ -53,6 +53,8 @@ main { height: 100dvh; display: flex; flex-direction: column; }
 #fuss input { width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--dunkel); }
 #fuss button { min-height: 2.75rem; padding: 0 .6rem; border: 0; background: none; text-decoration: underline; text-underline-offset: .2em; }
 #inoffiziell { font-size: .72rem; color: var(--leise); text-align: center; margin-top: -.4rem; }
+#recht { display: flex; justify-content: center; gap: .6rem; margin: -.6rem 0 -.2rem; font-size: .78rem; }
+#recht a { padding: .5rem .6rem; color: var(--leise); }
 
 dialog { border: 0; color: inherit; }
 dialog::backdrop { background: #2c1b0d99; }

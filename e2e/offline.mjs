@@ -19,7 +19,10 @@ test('Offline und neue Version', { timeout: 90_000 }, async (t) => {
     await b.waehle('start', 'eingang');
     await b.waehle('ziel', 'okapi');
     assert.match(await b.text('ergebnis'), /Min\./);
-    assert.equal(await b.js("fetch('./datenschutz.html').then((r) => r.ok)"), true);
+    for (const d of ['datenschutz', 'impressum']) {
+      assert.equal(await b.js(`fetch('./${d}.html').then((r) => r.ok)`), true);
+      assert.ok(await b.js(`document.querySelector('#recht a[href="./${d}.html"]').offsetHeight > 0`));
+    }
   });
 
   await t.test('Hinweis bei neuer Version, Wechsel erst nach Klick', async () => {

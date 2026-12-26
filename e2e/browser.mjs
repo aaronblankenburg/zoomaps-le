@@ -100,15 +100,19 @@ export async function starte(fremd) {
       await maus('mouseReleased', x + dx, y + dy);
     };
     // Lage eines Eintrags in der Startansicht: aus der Zoogrenze gerechnet wie fitBounds, mit 12 Pixeln Rand.
-    const ort = async (id) => {
+    const ort = async (passt) => {
       const lies = async (d) => JSON.parse(await readFile(new URL(`../data/${d}.json`, import.meta.url), 'utf8'));
-      const [{ grenze }, { einrichtungen }] = await Promise.all(['karte', 'einrichtungen'].map(lies));
+      const [{ grenze, flaechen }, { einrichtungen }] = await Promise.all(['karte', 'einrichtungen'].map(lies));
       const y = (lat) => -Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)), x = (lon) => (lon * Math.PI) / 180;
       const [xs, ys] = [grenze.map((p) => x(p[0])), grenze.map((p) => y(p[1]))];
       const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
       const r = await js("(() => { const r = document.getElementById('karte').getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()");
       const k = Math.min((r[2] - 24) / (x1 - x0), (r[3] - 24) / (y1 - y0));
-      const { lon, lat } = einrichtungen.find((e) => e.id === id).orte[0];
+      // Kennung einer Einrichtung oder, mit Komma getrennt, die Tiere eines Geheges.
+      const e = einrichtungen.find((x) => x.id === passt);
+      const ring = e ? [[e.orte[0].lon, e.orte[0].lat]] : flaechen.features.find((f) => f.properties.tiere?.join() === passt)?.geometry.coordinates[0];
+      if (!ring) return null;
+      const [lon, lat] = [0, 1].map((i) => { const w = ring.map((q) => q[i]); return (Math.min(...w) + Math.max(...w)) / 2; });
       return [r[0] + r[2] / 2 + (x(lon) - (x0 + x1) / 2) * k, r[1] + r[3] / 2 + (y(lat) - (y0 + y1) / 2) * k];
     };
     return {

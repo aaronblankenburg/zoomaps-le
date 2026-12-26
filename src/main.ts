@@ -1,3 +1,5 @@
+// Hier statt in karte.ts: schlüge das Nachladen fehl, käme die ganze Karte nicht.
+import 'maplibre-gl/dist/maplibre-gl.css';
 import './stil.css';
 import { GEHTEMPO_KMH, GPS_MAX_ABSTAND_M, GPS_MAX_UNGENAU_M, MAX_ABSTAND_M } from './konfig.ts';
 import { graph, karte as daten, NAECHSTE_WC, orte, stand, type Ort } from './daten.ts';
