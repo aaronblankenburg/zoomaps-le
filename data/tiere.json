@@ -16,6 +16,10 @@
   "bereich": "Gründer-Garten",
   "status": "winter",
   "hinweis": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "orte": [
+   {"lat":51.348682,"lon":12.370208,"geprueft":false,"hand":true},
+   {"lat":51.348741,"lon":12.370103,"geprueft":false}
+  ],
   "sichtpunkte": [
    {"lat":51.348729,"lon":12.370364,"geprueft":false}
   ]
@@ -26,8 +30,11 @@
   "bereich": "Gründer-Garten",
   "status": "aktiv",
   "hinweis": "",
+  "orte": [
+   {"lat":51.348865,"lon":12.369561,"geprueft":false,"hand":true}
+  ],
   "sichtpunkte": [
-   {"lat":51.348949,"lon":12.369794,"geprueft":false}
+   {"lat":51.348946,"lon":12.369456,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -46,8 +53,11 @@
   "bereich": "Gründer-Garten",
   "status": "aktiv",
   "hinweis": "",
+  "orte": [
+   {"lat":51.349155,"lon":12.368919,"geprueft":false,"hand":true}
+  ],
   "sichtpunkte": [
-   {"lat":51.348949,"lon":12.369794,"geprueft":false}
+   {"lat":51.34915,"lon":12.369162,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -65,9 +75,12 @@
   "name": "Wellensittich",
   "bereich": "Gründer-Garten",
   "status": "aktiv",
-  "hinweis": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "hinweis": "",
+  "orte": [
+   {"lat":51.349653,"lon":12.36952,"geprueft":false,"hand":true}
+  ],
   "sichtpunkte": [
-   {"lat":51.349857,"lon":12.369229,"geprueft":false}
+   {"lat":51.349603,"lon":12.36956,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -155,10 +168,12 @@
   "status": "aktiv",
   "hinweis": "",
   "sichtpunkte": [
-   {"lat":51.35192,"lon":12.369873,"geprueft":false},
-   {"lat":51.351623,"lon":12.369787,"geprueft":false},
-   {"lat":51.351401,"lon":12.370414,"geprueft":false},
-   {"lat":51.351992,"lon":12.369275,"geprueft":false}
+   {"lat":51.351916,"lon":12.369875,"geprueft":false,"hand":true},
+   {"lat":51.351583,"lon":12.369343,"geprueft":false,"hand":true},
+   {"lat":51.351513,"lon":12.369874,"geprueft":false,"hand":true},
+   {"lat":51.351992,"lon":12.369275,"geprueft":false},
+   {"lat":51.351433,"lon":12.3702,"geprueft":false,"hand":true},
+   {"lat":51.351384,"lon":12.370673,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -167,6 +182,9 @@
   "bereich": "Asien",
   "status": "aktiv",
   "hinweis": "",
+  "orte": [
+   {"lat":51.351938,"lon":12.369988,"geprueft":false,"hand":true}
+  ],
   "sichtpunkte": [
    {"lat":51.35192,"lon":12.369873,"geprueft":false}
   ]
@@ -398,6 +416,9 @@
   "bereich": "Afrika",
   "status": "aktiv",
   "hinweis": "",
+  "orte": [
+   {"lat":51.351509,"lon":12.365891,"geprueft":false,"hand":true}
+  ],
   "sichtpunkte": [
    {"lat":51.351423,"lon":12.366242,"geprueft":false}
   ]
@@ -408,8 +429,12 @@
   "bereich": "Afrika",
   "status": "aktiv",
   "hinweis": "",
+  "orte": [
+   {"lat":51.351519,"lon":12.366383,"geprueft":false,"hand":true}
+  ],
   "sichtpunkte": [
-   {"lat":51.351718,"lon":12.366196,"geprueft":false}
+   {"lat":51.351371,"lon":12.366416,"geprueft":false,"hand":true},
+   {"lat":51.351527,"lon":12.3662,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -451,7 +476,10 @@
   "name": "Husarenaffe",
   "bereich": "Afrika",
   "status": "winter",
-  "hinweis": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet. Im Winter eventuell nur eingeschränkt zu sehen.",
+  "hinweis": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "orte": [
+   {"lat":51.350281,"lon":12.367641,"geprueft":false,"hand":true}
+  ],
   "sichtpunkte": [
    {"lat":51.350324,"lon":12.367747,"geprueft":false}
   ]
@@ -462,6 +490,9 @@
   "bereich": "Afrika",
   "status": "winter",
   "hinweis": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "orte": [
+   {"lat":51.350479,"lon":12.36769,"geprueft":false,"hand":true}
+  ],
   "sichtpunkte": [
    {"lat":51.350398,"lon":12.367693,"geprueft":false}
   ]
@@ -525,6 +556,9 @@
   "bereich": "Südamerika",
   "status": "aktiv",
   "hinweis": "",
+  "orte": [
+   {"lat":51.348612,"lon":12.368146,"geprueft":false,"hand":true}
+  ],
   "sichtpunkte": [
    {"lat":51.348824,"lon":12.367994,"geprueft":false},
    {"lat":51.348544,"lon":12.367959,"geprueft":false}
@@ -536,6 +570,9 @@
   "bereich": "Südamerika",
   "status": "aktiv",
   "hinweis": "",
+  "orte": [
+   {"lat":51.348695,"lon":12.368161,"geprueft":false,"hand":true}
+  ],
   "sichtpunkte": [
    {"lat":51.348824,"lon":12.367994,"geprueft":false},
    {"lat":51.348544,"lon":12.367959,"geprueft":false}
@@ -569,6 +606,9 @@
   "bereich": "Südamerika",
   "status": "aktiv",
   "hinweis": "",
+  "orte": [
+   {"lat":51.348031,"lon":12.368982,"geprueft":false,"hand":true}
+  ],
   "sichtpunkte": [
    {"lat":51.347928,"lon":12.368746,"geprueft":false}
   ]
