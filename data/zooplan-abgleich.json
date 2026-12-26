@@ -1,5 +1,5 @@
 {
- "_hinweis": "Von Hand gepflegt. Fakten (Namen, Bereiche, Einschränkungen) aus dem Zooplan, Stand Oktober 2026. quelle: text = im Plan benannt, bild = nur abgebildet, Bestimmung unsicher. treffer: tier = Tier in OSM benannt, anlage = nur Gebäude/Anlage, fehlt = nichts gefunden. status: winter = im Winter evtl. eingeschränkt, umbau = Anlage soll umgestaltet werden (kann trotzdem offen sein). blick: Aussichtspunkte und Eingänge aus OSM, an denen man das Tier vermutlich sieht.",
+ "_hinweis": "Von Hand gepflegt. Fakten (Namen, Bereiche, Einschränkungen) aus dem Zooplan, Stand Oktober 2026. quelle: text = im Plan benannt, bild = nur abgebildet, Bestimmung unsicher. treffer: tier = Tier in OSM benannt, anlage = nur Gebäude/Anlage, fehlt = nichts gefunden. status: winter = im Winter evtl. eingeschränkt, umbau = Anlage soll umgestaltet werden (kann trotzdem offen sein). blick: Aussichtspunkte und Eingänge aus OSM, an denen man das Tier vermutlich sieht. lage: nachbar = Standort nicht gemessen, sondern aus der Nachbarschaft im Plan abgeleitet und an einem OSM-Objekt verankert.",
  "zooplan_stand": "2026-10",
  "tiere": [
   {
@@ -78,7 +78,12 @@
    "plan_nr": 5,
    "quelle": "text",
    "treffer": "fehlt",
-   "osm": []
+   "osm": [],
+   "lage": "nachbar",
+   "blick": [
+    "node/240610414"
+   ],
+   "hinweis": "Im Plan zwischen Entdeckerhaus Arche und Koala-Haus am Nordende der Lippenbären-Schlucht. Verankert am Wegknick dort"
   },
   {
    "name": "Lippenbär",
@@ -150,7 +155,7 @@
    "hinweis": "Geier im Plan nur abgebildet, Artname aus OSM"
   },
   {
-   "name": "Weitere Vögel der Freiflugvolieren",
+   "name": "Pfau",
    "bereich": "Asien",
    "plan_nr": 31,
    "quelle": "bild",
@@ -158,7 +163,7 @@
    "osm": [
     "way/35769982"
    ],
-   "hinweis": "Zweite Voliere ohne Arten in OSM"
+   "hinweis": "Im Plan nur abgebildet, in der Voliere neben den Geiern. OSM kennt die Voliere ohne Arten"
   },
   {
    "name": "Asiatischer Elefant",
@@ -307,7 +312,11 @@
    "quelle": "text",
    "treffer": "fehlt",
    "osm": [],
-   "hinweis": "Kein Objekt am Urwalddorf gefunden"
+   "hinweis": "Im Plan Teil des Urwalddorfs. Verankert am Weg durch das Dorf",
+   "lage": "nachbar",
+   "blick": [
+    "node/240610056"
+   ]
   },
   {
    "name": "Leierhirsch",
@@ -338,10 +347,13 @@
    "bereich": "Afrika",
    "plan_nr": 41,
    "quelle": "bild",
-   "treffer": "fehlt",
-   "osm": [],
+   "treffer": "anlage",
+   "osm": [
+    "way/35680859"
+   ],
    "status": "umbau",
-   "hinweis": "Kleiner Hirsch abgebildet, Art unklar. OSM kennt den Schopfhirsch nur beim Roten Panda"
+   "hinweis": "Im Plan das nördlichste Waldgehege, passt zum namenlosen Gehege in OSM. Art unklar, der Abbildung nach vielleicht Schopfhirsch",
+   "lage": "nachbar"
   },
   {
    "name": "Okapi",
@@ -511,7 +523,12 @@
    "quelle": "text",
    "treffer": "fehlt",
    "osm": [],
-   "status": "winter"
+   "status": "winter",
+   "lage": "nachbar",
+   "blick": [
+    "node/5010064596"
+   ],
+   "hinweis": "Im Plan am Ostende der Kiwara-Kopje zwischen Stachelschwein und Lama. Verankert am Weg dort"
   },
   {
    "name": "Stachelschwein",
@@ -556,7 +573,12 @@
    "quelle": "text",
    "treffer": "fehlt",
    "osm": [],
-   "status": "winter"
+   "status": "winter",
+   "lage": "nachbar",
+   "blick": [
+    "node/414751669"
+   ],
+   "hinweis": "Im Plan zwischen Hacienda Las Casas und Pantanal. Verankert am Wegende bei der Hacienda"
   },
   {
    "name": "Capybara",
@@ -646,9 +668,13 @@
    "bereich": "Südamerika",
    "plan_nr": 61,
    "quelle": "text",
-   "treffer": "fehlt",
-   "osm": [],
-   "status": "umbau"
+   "treffer": "anlage",
+   "osm": [
+    "way/1376676854"
+   ],
+   "status": "umbau",
+   "lage": "nachbar",
+   "hinweis": "Im Plan an der Südspitze von Feuerland, passt zu einem Gehege, das in OSM widersprüchlich als Papagei/Mähnenrobbe erfasst ist"
   },
   {
    "name": "Kalifornischer Seelöwe",
@@ -762,6 +788,15 @@
    "quelle": "text",
    "treffer": "fehlt",
    "osm": []
+  },
+  {
+   "name": "Hornvogel",
+   "bereich": "Gondwanaland",
+   "plan_nr": 24,
+   "quelle": "bild",
+   "treffer": "fehlt",
+   "osm": [],
+   "hinweis": "Nur abgebildet, Art unklar"
   },
   {
    "name": "Zwergotter",

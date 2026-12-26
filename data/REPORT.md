@@ -22,7 +22,7 @@ Nicht geprüft: ob die OSM-Lage mit der Wirklichkeit übereinstimmt. Das geht nu
 
 Wichtig für das MVP:
 
-- [ ] Standorte der fehlenden Tiere: Wellensittich, Husarenaffe, Meerschweinchen, Pudu, Streichelkral Pongoland, zweite Hirschart an den Waldgehegen
+- [ ] Nur ungefähr bekannte Standorte prüfen: Wellensittich, Husarenaffe, Meerschweinchen, Pudu, Streichelkral Pongoland, zweite Hirschart an den Waldgehegen
 - [x] Brücke zwischen Arche und zentralem Platz (way/105928464, way/480367804): freigegeben nach Auskunft des Projektinhabers
 - [ ] Besuchereingänge von Aquarium/Terrarium, Koala-Haus, Elefantentempel und Giraffenhaus: Stimmen die Eingänge aus OSM?
 - [ ] Baustelle: Welche der Wege 36328225, 36328226 und 643105876 sind offen?
@@ -164,7 +164,7 @@ Knoten der Hauptkomponente: 919. Mit Einbahnregeln vom Eingang nicht erreichbar:
 
 ## 3. Tiere: Zooplan gegen OSM
 
-Zuordnung von Hand in `data/zooplan-abgleich.json`. Ohne Gondwanaland 57 Einträge: **40 als Tier benannt, 11 nur als Anlage, 6 fehlen**. „Bild“ heißt: im Plan nur abgebildet, die Bestimmung ist unsicher. Abstand: Gehegerand oder Punkt bis zum nächsten Besucherweg.
+Zuordnung von Hand in `data/zooplan-abgleich.json`. Ohne Gondwanaland 57 Einträge: **40 als Tier benannt, 13 nur als Anlage, 4 fehlen**. „Bild“ heißt: im Plan nur abgebildet, die Bestimmung ist unsicher. Abstand: Gehegerand oder Punkt bis zum nächsten Besucherweg.
 
 | Tier | Bereich | Plan | Quelle | in OSM | Objekte | Abstand | Status | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -173,14 +173,14 @@ Zuordnung von Hand in `data/zooplan-abgleich.json`. Ohne Gondwanaland 57 Einträ
 | Fische (Aquarium) | Gründer-Garten | 2 | bild | anlage | [22376948](https://www.openstreetmap.org/way/22376948), [49423490](https://www.openstreetmap.org/way/49423490), [1072927395](https://www.openstreetmap.org/way/1072927395) | 0 m | – | Gebäude, Ringbecken und Panoramabecken erfasst, keine Arten |
 | Krokodile/Reptilien (Terrarium) | Gründer-Garten | 3 | bild | anlage | [22376948](https://www.openstreetmap.org/way/22376948) | 0 m | – | Art vor Ort bestimmen |
 | Koala | Gründer-Garten | 4 | text | tier | [22471868](https://www.openstreetmap.org/way/22471868) | 2 m | – | – |
-| Wellensittich | Gründer-Garten | 5 | text | fehlt | – | – | – | – |
+| Wellensittich | Gründer-Garten | 5 | text | fehlt | – | – | – | Im Plan zwischen Entdeckerhaus Arche und Koala-Haus am Nordende der Lippenbären-Schlucht. Verankert am Wegknick dort |
 | Lippenbär | Asien | 7 | text | tier | [35376437](https://www.openstreetmap.org/way/35376437), [35376438](https://www.openstreetmap.org/way/35376438) | 3 m | winter | – |
 | Rhesusaffe | Asien | 7 | bild | tier | [35376438](https://www.openstreetmap.org/way/35376438) | 3 m | winter | – |
 | Loris | Asien | 9 | text | anlage | [1498577952](https://www.openstreetmap.org/way/1498577952) | 3 m | winter | OSM nennt die Anlage, keine Arten |
 | Schneeleopard | Asien | 30 | text | tier | [361511168](https://www.openstreetmap.org/way/361511168) | 0 m | – | – |
 | Roter Panda | Asien | 30 | text | tier | [558800980](https://www.openstreetmap.org/way/558800980) | 1 m | – | – |
 | Gänsegeier | Asien | 31 | bild | tier | [35769983](https://www.openstreetmap.org/way/35769983) | 1 m | – | Geier im Plan nur abgebildet, Artname aus OSM |
-| Weitere Vögel der Freiflugvolieren | Asien | 31 | bild | anlage | [35769982](https://www.openstreetmap.org/way/35769982) | 0 m | – | Zweite Voliere ohne Arten in OSM |
+| Pfau | Asien | 31 | bild | anlage | [35769982](https://www.openstreetmap.org/way/35769982) | 0 m | – | Im Plan nur abgebildet, in der Voliere neben den Geiern. OSM kennt die Voliere ohne Arten |
 | Asiatischer Elefant | Asien | 32 | text | tier | [22471874](https://www.openstreetmap.org/way/22471874) | 0 m | – | – |
 | Schuppentier | Asien | 32 | text | anlage | [22471872](https://www.openstreetmap.org/way/22471872) | 0 m | – | Lebt im Elefantentempel, nur das Gebäude ist erfasst |
 | Anoa | Asien | 33 | text | tier | [35398299](https://www.openstreetmap.org/way/35398299) | 6 m | umbau | – |
@@ -192,10 +192,10 @@ Zuordnung von Hand in `data/zooplan-abgleich.json`. Ohne Gondwanaland 57 Einträ
 | Schimpanse | Pongoland | 39 | text | tier | [22471852](https://www.openstreetmap.org/way/22471852), [22471862](https://www.openstreetmap.org/way/22471862) | 2 m | – | – |
 | Bonobo | Pongoland | 39 | text | tier | [22471857](https://www.openstreetmap.org/way/22471857) | 5 m | – | – |
 | Orang-Utan | Pongoland | 39 | text | tier | [22471855](https://www.openstreetmap.org/way/22471855) | 2 m | – | – |
-| Tiere im Streichelkral Pongoland | Pongoland | 40 | text | fehlt | – | – | – | Kein Objekt am Urwalddorf gefunden |
+| Tiere im Streichelkral Pongoland | Pongoland | 40 | text | fehlt | – | – | – | Im Plan Teil des Urwalddorfs. Verankert am Weg durch das Dorf |
 | Leierhirsch | Afrika | 41 | bild | tier | [35680864](https://www.openstreetmap.org/way/35680864) | 4 m | umbau | Hirsch im Plan nur abgebildet, Artname aus OSM |
 | Weißnackenkranich | Afrika | 41 | bild | tier | [35680865](https://www.openstreetmap.org/way/35680865) | 4 m | umbau | Kranich im Plan nur abgebildet, Artname aus OSM |
-| Weitere Hirschart (Waldgehege) | Afrika | 41 | bild | fehlt | – | – | umbau | Kleiner Hirsch abgebildet, Art unklar. OSM kennt den Schopfhirsch nur beim Roten Panda |
+| Weitere Hirschart (Waldgehege) | Afrika | 41 | bild | anlage | [35680859](https://www.openstreetmap.org/way/35680859) | 3 m | umbau | Im Plan das nördlichste Waldgehege, passt zum namenlosen Gehege in OSM. Art unklar, der Abbildung nach vielleicht Schopfhirsch |
 | Okapi | Afrika | 42 | text | tier | [35164022](https://www.openstreetmap.org/way/35164022) | 2 m | winter | – |
 | Giraffe | Afrika | 43 | text | tier | [22471837](https://www.openstreetmap.org/way/22471837), [5974837585](https://www.openstreetmap.org/node/5974837585) | 0 m | – | – |
 | Flamingo (Afrika) | Afrika | 43 | bild | tier | [4988782425](https://www.openstreetmap.org/node/4988782425) | 12 m | – | In OSM als Zwergflamingo |
@@ -208,11 +208,11 @@ Zuordnung von Hand in `data/zooplan-abgleich.json`. Ohne Gondwanaland 57 Einträ
 | Thomsongazelle | Afrika | 50 | bild | tier | [13823198951](https://www.openstreetmap.org/node/13823198951) | 61 m | winter | Gazelle im Plan nur abgebildet, Artname aus OSM |
 | Spitzmaulnashorn | Afrika | 50 | text | tier | [503762056](https://www.openstreetmap.org/way/503762056), [1512377219](https://www.openstreetmap.org/way/1512377219) | 1 m | winter | – |
 | Gepard | Afrika | 50 | text | tier | [503762056](https://www.openstreetmap.org/way/503762056) | 2 m | winter | OSM: gemeinsames Gehege mit dem Nashorn |
-| Husarenaffe | Afrika | 50 | text | fehlt | – | – | winter | – |
+| Husarenaffe | Afrika | 50 | text | fehlt | – | – | winter | Im Plan am Ostende der Kiwara-Kopje zwischen Stachelschwein und Lama. Verankert am Weg dort |
 | Stachelschwein | Afrika | 51 | text | tier | [503762057](https://www.openstreetmap.org/way/503762057) | 2 m | winter | – |
 | Lama | Südamerika | 52 | text | tier | [558800979](https://www.openstreetmap.org/way/558800979) | 5 m | – | – |
 | Aras (Amazonien) | Südamerika | 53 | bild | anlage | [1360589172](https://www.openstreetmap.org/way/1360589172) | 0 m | winter | OSM nennt die Voliere, keine Arten |
-| Meerschweinchen | Südamerika | 55 | text | fehlt | – | – | winter | – |
+| Meerschweinchen | Südamerika | 55 | text | fehlt | – | – | winter | Im Plan zwischen Hacienda Las Casas und Pantanal. Verankert am Wegende bei der Hacienda |
 | Capybara | Südamerika | 56 | text | tier | [1056923373](https://www.openstreetmap.org/way/1056923373) | 1 m | – | – |
 | Chaco-Pekari | Südamerika | 56 | bild | tier | [1056923374](https://www.openstreetmap.org/way/1056923374) | 2 m | – | Pekari im Plan nur abgebildet, Artname aus OSM |
 | Mähnenwolf | Südamerika | 57 | text | tier | [1056923372](https://www.openstreetmap.org/way/1056923372) | 1 m | – | – |
@@ -221,7 +221,7 @@ Zuordnung von Hand in `data/zooplan-abgleich.json`. Ohne Gondwanaland 57 Einträ
 | Nandu | Südamerika | 57 | bild | tier | [1056923371](https://www.openstreetmap.org/way/1056923371) | 3 m | – | In OSM als Darwin-Nandu |
 | Humboldtpinguin | Südamerika | 59 | text | tier | [1558483502](https://www.openstreetmap.org/way/1558483502) | 0 m | – | – |
 | Seevögel/Pelikan (Feuerland) | Südamerika | 59 | text | anlage | [1376676856](https://www.openstreetmap.org/way/1376676856) | 0 m | – | OSM kennt die Küstenvoliere ohne Arten |
-| Pudu | Südamerika | 61 | text | fehlt | – | – | umbau | – |
+| Pudu | Südamerika | 61 | text | anlage | [1376676854](https://www.openstreetmap.org/way/1376676854) | 1 m | umbau | Im Plan an der Südspitze von Feuerland, passt zu einem Gehege, das in OSM widersprüchlich als Papagei/Mähnenrobbe erfasst ist |
 | Kalifornischer Seelöwe | Südamerika | 62 | text | tier | [1376676855](https://www.openstreetmap.org/way/1376676855) | 0 m | – | – |
 | Ziegen (El Ranchito) | Südamerika | 65 | bild | anlage | [35680286](https://www.openstreetmap.org/way/35680286) | 5 m | – | Streichelzoo ohne Tierart |
 | Flamingo (Südamerika) | Südamerika | 66 | text | anlage | [957082048](https://www.openstreetmap.org/way/957082048), [305198649](https://www.openstreetmap.org/way/305198649) | 0 m | – | Lagune erfasst, Art nicht |
@@ -238,11 +238,9 @@ Zuordnung von Hand in `data/zooplan-abgleich.json`. Ohne Gondwanaland 57 Einträ
 | [472619773](https://www.openstreetmap.org/way/472619773) | Themenwelt Südamerika | – | – |
 | [834815529](https://www.openstreetmap.org/way/834815529) | Feuerland | – | – |
 | [1022905668](https://www.openstreetmap.org/way/1022905668) | Tienda de Pizote | – | – |
-| [1376676854](https://www.openstreetmap.org/way/1376676854) | Papagei | Otaria flavescens | – |
 | [1376676853](https://www.openstreetmap.org/way/1376676853) | (ohne Namen) | – | zZ nicht belegt |
 | [1512377220](https://www.openstreetmap.org/way/1512377220) | (ohne Namen) | – | – |
 | [35372920](https://www.openstreetmap.org/way/35372920) | (ohne Namen) | – | – |
-| [35680859](https://www.openstreetmap.org/way/35680859) | (ohne Namen) | – | – |
 | [342152377](https://www.openstreetmap.org/way/342152377) | Kiwara-Savanne | – | – |
 | [35398301](https://www.openstreetmap.org/way/35398301) | (ohne Namen) | – | – |
 | [35398303](https://www.openstreetmap.org/way/35398303) | (ohne Namen) | – | – |
@@ -293,4 +291,4 @@ Halle: [760560327](https://www.openstreetmap.org/way/760560327). Darin 35 Wege (
 
 Benannte Objekte in der Halle: Marché Bambus-Bar ([1826305580](https://www.openstreetmap.org/node/1826305580)), Gondwanaland ([13821063348](https://www.openstreetmap.org/node/13821063348)), Totenkopfaffeninsel ([760560323](https://www.openstreetmap.org/way/760560323)), Vulkanstollen ([760720674](https://www.openstreetmap.org/way/760720674)), Afrikanische Rundhütten ([760560283](https://www.openstreetmap.org/way/760560283)), Gamanil ([10533595](https://www.openstreetmap.org/relation/10533595)).
 
-Tiere laut Plan in der Halle: Faultier (fehlt), Riesenotter (fehlt), Ozelot (fehlt), Kronenmaki (fehlt), Strahlenschildkröte (fehlt), Kirk-Dikdik (fehlt), Eulenkopfmeerkatze (fehlt), Zwergflusspferd (fehlt), Dianameerkatze (fehlt), Fischkatze (fehlt), Zwergotter (fehlt), Braune Landschildkröte (fehlt), Sunda-Gavial (fehlt), Komodowaran (fehlt), Schabrackentapir (fehlt), Affen der Tropischen Affeninsel (anlage).
+Tiere laut Plan in der Halle: Faultier (fehlt), Riesenotter (fehlt), Ozelot (fehlt), Kronenmaki (fehlt), Strahlenschildkröte (fehlt), Kirk-Dikdik (fehlt), Eulenkopfmeerkatze (fehlt), Zwergflusspferd (fehlt), Dianameerkatze (fehlt), Fischkatze (fehlt), Hornvogel (fehlt), Zwergotter (fehlt), Braune Landschildkröte (fehlt), Sunda-Gavial (fehlt), Komodowaran (fehlt), Schabrackentapir (fehlt), Affen der Tropischen Affeninsel (anlage).

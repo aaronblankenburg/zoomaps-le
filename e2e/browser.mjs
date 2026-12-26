@@ -24,6 +24,10 @@ export async function starte() {
       r.writeHead(200, { 'content-type': TYP[extname(datei)] ?? 'application/octet-stream', 'cache-control': 'max-age=600' }).end(inhalt);
     } catch { r.writeHead(404).end(); }
   });
+  // Auch Verbindungen ohne Anfrage merken: closeAllConnections() lässt sie offen, close() wartete dann ewig.
+  const verbindungen = new Set();
+  server.on('connection', (v) => { verbindungen.add(v); v.on('close', () => verbindungen.delete(v)); });
+  const trenne = () => { server.close(); for (const v of verbindungen) v.destroy(); };
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const { port } = server.address();
@@ -35,9 +39,8 @@ export async function starte() {
   let startfehler = null;
   chrome.on('error', (f) => { startfehler = f; });
   const beende = async () => {
-    if (chrome.exitCode === null && !startfehler) { chrome.kill(); await once(chrome, 'exit'); }
-    server.closeAllConnections();
-    server.close();
+    if (chrome.exitCode === null && chrome.signalCode === null && !startfehler) { chrome.kill(); await once(chrome, 'exit'); }
+    trenne();
     await rm(ordner, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   };
 
@@ -59,17 +62,25 @@ export async function starte() {
     ws.onmessage = (m) => {
       const d = JSON.parse(m.data);
       if (!d.id) { ereignisse.push(d); return; }
+      if (!offen.has(d.id)) return;
       const { ok, nein } = offen.get(d.id);
       if (d.error) nein(new Error(d.error.message)); else ok(d.result);
     };
-    const sende = (method, params = {}) => new Promise((ok, nein) => { offen.set(++nr, { ok, nein }); ws.send(JSON.stringify({ id: nr, method, params })); });
-    const js = async (expression) => {
-      const r = await sende('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+    // Chrome beantwortet Befehle nicht, deren Seite inzwischen gewechselt hat. Ohne Frist hinge der Test.
+    const sende = (method, params = {}, frist = 10000) => new Promise((ok, nein) => {
+      const id = ++nr;
+      const uhr = setTimeout(() => { offen.delete(id); nein(new Error(`Keine Antwort auf ${method} ${params.expression ?? ''}`)); }, frist);
+      const ende = (f) => (x) => { clearTimeout(uhr); offen.delete(id); f(x); };
+      offen.set(id, { ok: ende(ok), nein: ende(nein) });
+      ws.send(JSON.stringify({ id, method, params }));
+    });
+    const js = async (expression, frist) => {
+      const r = await sende('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, frist);
       if (r.exceptionDetails) throw new Error(`${expression}: ${r.exceptionDetails.exception?.description}`);
       return r.result.value;
     };
     const bis = async (bedingung, ms = 15000) => {
-      for (const ende = Date.now() + ms; Date.now() < ende; await warte(50)) if (await js(bedingung).catch(() => false)) return;
+      for (const ende = Date.now() + ms; Date.now() < ende; await warte(50)) if (await js(bedingung, 2000).catch(() => false)) return;
       throw new Error(`Nicht eingetreten: ${bedingung}\nBedienfeld: ${await js("document.getElementById('feld')?.innerText")}`);
     };
     for (const d of ['Runtime', 'Network', 'Page', 'Log']) await sende(`${d}.enable`);
@@ -93,7 +104,7 @@ export async function starte() {
         await js("document.getElementById('suchform').requestSubmit()");
       },
       schreibe: async (datei, aendere) => { const p = join(site, datei); await writeFile(p, aendere(await readFile(p, 'utf8'))); },
-      serverAus: async () => { server.closeAllConnections(); server.close(); await once(server, 'close'); },
+      serverAus: async () => { const zu = once(server, 'close'); trenne(); await zu; },
       serverAn: async () => { server.listen(port, '127.0.0.1'); await once(server, 'listening'); },
       fremdeAnfragen: () => ereignisse.filter((e) => e.method === 'Network.requestWillBeSent').map((e) => e.params.request.url).filter((u) => /^(https?|wss?):/.test(u) && !u.startsWith(url)),
       fehler: () => ereignisse.filter((e) => e.method === 'Runtime.exceptionThrown' || (e.method === 'Runtime.consoleAPICalled' && e.params.type === 'error') || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error')).slice(0, 3)

@@ -73,7 +73,7 @@ function aktualisiere(einpassen = true) {
       p.append(' ', strecke);
       inhalt.push(p);
     }
-    const hinweise = [route.treppen ? 'Route führt über Treppen.' : '', ziel!.hinweis, z.geprueft ? '' : 'Der Sichtpunkt ist geschätzt und noch nicht vor Ort geprüft.'].filter(Boolean);
+    const hinweise = [route.treppen ? 'Route führt über Treppen.' : '', ziel!.hinweis, z.geprueft || ziel!.hinweis.includes('nur ungefähr') ? '' : 'Der Sichtpunkt ist geschätzt und noch nicht vor Ort geprüft.'].filter(Boolean);
     if (hinweise.length) inhalt.push(absatz('hinweis', hinweise.join(' ')));
     const zubringer = [s, z].filter((k) => haversine(k.ort, k.lage.punkt) > 2).map((k): [Punkt, Punkt] => [k.ort, k.lage.punkt]);
     karte?.zeige(route.geometrie, start === 'gps' ? null : s.ort, z.ort, zubringer);

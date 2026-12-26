@@ -5,7 +5,7 @@ import { imRing } from '../src/lib/geo.ts';
 import { slug } from './lib/slug.mjs';
 
 const lies = async (p) => JSON.parse(await readFile(new URL(`../data/${p}`, import.meta.url), 'utf8'));
-const [zoo, graph, { tiere }] = await Promise.all(['osm/zoo.geojson', 'graph.json', 'zooplan-abgleich.json'].map(lies));
+const [zoo, graph, { tiere }, { tiere: ziele }] = await Promise.all(['osm/zoo.geojson', 'graph.json', 'zooplan-abgleich.json', 'tiere.json'].map(lies));
 
 const rund = (c) => (typeof c[0] === 'number' ? c.map((x) => +x.toFixed(6)) : c.map(rund));
 const f = (geometry, properties) => ({ type: 'Feature', geometry: { ...geometry, coordinates: rund(geometry.coordinates) }, properties });
@@ -32,6 +32,11 @@ for (const { geometry: g, properties: p } of zoo.features) {
     if (p.art === 'wc') { const r = g.coordinates[0].slice(1); punkte.push(f({ type: 'Point', coordinates: [0, 1].map((i) => r.reduce((x, q) => x + q[i], 0) / r.length) }, { art: 'wc' })); }
     flaechen.push(f(g, { art: p.art === 'wc' ? 'gebaeude' : p.art, ...mehr }));
   }
+}
+// Tiere ohne eigenes OSM-Objekt erscheinen an ihrem ungefähren Sichtpunkt.
+for (const t of tiere) {
+  const s = t.lage && !t.osm.length && ziele.find((z) => z.id === slug(t.name))?.sichtpunkte[0];
+  if (s) punkte.push(f({ type: 'Point', coordinates: [s.lon, s.lat] }, { art: 'gehege', name: t.name.replace(/^Tiere im /, ''), bereich: t.bereich, tiere: [slug(t.name)] }));
 }
 // Gehege ohne eigenen Eintrag gehören zur Themenwelt der Tiere, die als Punkt darin liegen (Savanne).
 for (const g of flaechen) {

@@ -16,7 +16,7 @@ Nicht geprüft: ob die OSM-Lage mit der Wirklichkeit übereinstimmt. Das geht nu
 
 Wichtig für das MVP:
 
-- [ ] Standorte der fehlenden Tiere: Wellensittich, Husarenaffe, Meerschweinchen, Pudu, Streichelkral Pongoland, zweite Hirschart an den Waldgehegen
+- [ ] Nur ungefähr bekannte Standorte prüfen: Wellensittich, Husarenaffe, Meerschweinchen, Pudu, Streichelkral Pongoland, zweite Hirschart an den Waldgehegen
 - [x] Brücke zwischen Arche und zentralem Platz (way/105928464, way/480367804): freigegeben nach Auskunft des Projektinhabers
 - [ ] Besuchereingänge von Aquarium/Terrarium, Koala-Haus, Elefantentempel und Giraffenhaus: Stimmen die Eingänge aus OSM?
 - [ ] Baustelle: Welche der Wege 36328225, 36328226 und 643105876 sind offen?

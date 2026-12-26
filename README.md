@@ -45,7 +45,7 @@ Vorschau: `vorschau/index.html` direkt im Browser öffnen. Offene Fragen: `data/
 
 **Reihenfolge nach einem OSM-Import:** `npm run osm:holen`, `npm run daten`, `npm test`. `npm run build` baut Graph und Karte immer frisch.
 
-**Sichtpunkte** stehen in `data/tiere.json`. Nach der Prüfung vor Ort Koordinaten anpassen und `geprueft` auf `true` setzen. `npm run sichtpunkte -- --neu` rechnet nur Tiere neu, bei denen noch kein Punkt geprüft ist. Tiere mit `ziel` führen zum genannten Eintrag, etwa alle aus Gondwanaland. `status` ist `aktiv`, `winter` (eventuell eingeschränkt), `umbau` (soll umgestaltet werden) oder `ohne_standort`.
+**Sichtpunkte** stehen in `data/tiere.json`. Nach der Prüfung vor Ort Koordinaten anpassen und `geprueft` auf `true` setzen. `npm run sichtpunkte -- --neu` rechnet nur Tiere neu, bei denen noch kein Punkt geprüft ist. Beginnt der `hinweis` mit „Standort nur ungefähr“, diesen Satz nach der Prüfung löschen. Tiere mit `ziel` führen zum genannten Eintrag, etwa alle aus Gondwanaland. `status` ist `aktiv`, `winter` (eventuell eingeschränkt), `umbau` (soll umgestaltet werden) oder `ohne_standort`.
 
 **Wege** nie in den OSM-Dateien ändern, sondern in `data/korrekturen.geojson`. Jede Korrektur ist ein LineString mit:
 

@@ -64,9 +64,11 @@
   "id": "wellensittich",
   "name": "Wellensittich",
   "bereich": "Gründer-Garten",
-  "status": "ohne_standort",
-  "hinweis": "Standort noch nicht aufgenommen.",
-  "sichtpunkte": []
+  "status": "aktiv",
+  "hinweis": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "sichtpunkte": [
+   {"lat":51.349857,"lon":12.369229,"geprueft":false}
+  ]
  },
  {
   "id": "lippenbaer",
@@ -137,8 +139,8 @@
   ]
  },
  {
-  "id": "weitere-voegel-der-freiflugvolieren",
-  "name": "Weitere Vögel der Freiflugvolieren",
+  "id": "pfau",
+  "name": "Pfau",
   "bereich": "Asien",
   "status": "aktiv",
   "hinweis": "",
@@ -274,9 +276,11 @@
   "id": "tiere-im-streichelkral-pongoland",
   "name": "Tiere im Streichelkral Pongoland",
   "bereich": "Pongoland",
-  "status": "ohne_standort",
-  "hinweis": "Standort noch nicht aufgenommen.",
-  "sichtpunkte": []
+  "status": "aktiv",
+  "hinweis": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "sichtpunkte": [
+   {"lat":51.353761,"lon":12.364154,"geprueft":false}
+  ]
  },
  {
   "id": "leierhirsch",
@@ -303,9 +307,11 @@
   "id": "weitere-hirschart-waldgehege",
   "name": "Weitere Hirschart (Waldgehege)",
   "bereich": "Afrika",
-  "status": "ohne_standort",
-  "hinweis": "Standort noch nicht aufgenommen. Anlage wird laut Zooplan noch umgestaltet.",
-  "sichtpunkte": []
+  "status": "umbau",
+  "hinweis": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet. Anlage wird laut Zooplan noch umgestaltet.",
+  "sichtpunkte": [
+   {"lat":51.353708,"lon":12.363732,"geprueft":false}
+  ]
  },
  {
   "id": "okapi",
@@ -444,9 +450,11 @@
   "id": "husarenaffe",
   "name": "Husarenaffe",
   "bereich": "Afrika",
-  "status": "ohne_standort",
-  "hinweis": "Standort noch nicht aufgenommen. Im Winter eventuell nur eingeschränkt zu sehen.",
-  "sichtpunkte": []
+  "status": "winter",
+  "hinweis": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet. Im Winter eventuell nur eingeschränkt zu sehen.",
+  "sichtpunkte": [
+   {"lat":51.350324,"lon":12.367747,"geprueft":false}
+  ]
  },
  {
   "id": "stachelschwein",
@@ -483,9 +491,11 @@
   "id": "meerschweinchen",
   "name": "Meerschweinchen",
   "bereich": "Südamerika",
-  "status": "ohne_standort",
-  "hinweis": "Standort noch nicht aufgenommen. Im Winter eventuell nur eingeschränkt zu sehen.",
-  "sichtpunkte": []
+  "status": "winter",
+  "hinweis": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet. Im Winter eventuell nur eingeschränkt zu sehen.",
+  "sichtpunkte": [
+   {"lat":51.349235,"lon":12.367565,"geprueft":false}
+  ]
  },
  {
   "id": "capybara",
@@ -579,9 +589,11 @@
   "id": "pudu",
   "name": "Pudu",
   "bereich": "Südamerika",
-  "status": "ohne_standort",
-  "hinweis": "Standort noch nicht aufgenommen. Anlage wird laut Zooplan noch umgestaltet.",
-  "sichtpunkte": []
+  "status": "umbau",
+  "hinweis": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet. Anlage wird laut Zooplan noch umgestaltet.",
+  "sichtpunkte": [
+   {"lat":51.34729,"lon":12.368685,"geprueft":false}
+  ]
  },
  {
   "id": "kalifornischer-seeloewe",
@@ -755,6 +767,15 @@
  {
   "id": "affen-der-tropischen-affeninsel",
   "name": "Affen der Tropischen Affeninsel",
+  "bereich": "Gondwanaland",
+  "status": "aktiv",
+  "hinweis": "In der Halle Gondwanaland.",
+  "ziel": "gondwanaland",
+  "sichtpunkte": []
+ },
+ {
+  "id": "hornvogel",
+  "name": "Hornvogel",
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland.",

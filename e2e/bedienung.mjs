@@ -41,7 +41,7 @@ test('Bedienung im Handyformat', { timeout: 90_000 }, async (t) => {
     await b.waehle('ziel', 'ozelot');
     assert.match(await b.text('ergebnis'), /Min\.[^]*Halle Gondwanaland/);
     await b.klick('ziel');
-    assert.equal(await b.js("[...document.querySelectorAll('#treffer button')].find((x) => x.innerText.includes('Standort fehlt')).disabled"), true);
+    assert.ok(await b.js("[...document.querySelectorAll('#treffer button')].every((x) => x.disabled === x.innerText.includes('Standort fehlt'))"));
     await b.klick('suche-zu');
   });
 

@@ -7,21 +7,26 @@ Unsichere oder fehlende Daten. Nichts davon ist geraten oder ergänzt worden. St
 - **Wirtschaftsweg am Kiwara-Dorf und bei den Löwen** (way/22376939, way/107684848, way/107684840, way/107684845): bis zu 67 m Umweg
 - **Alle Sichtpunkte** in `tiere.json` stehen auf `geprueft: false`
 
-## Standort fehlt in OSM
+## Standort nur ungefähr
 
-- Wellensittich-Oase (Plan 5)
-- Streichelkral Pongoland (40)
-- Husarenaffe (50)
-- Meerschweinchen (55)
-- Pudu (61)
-- Alle Tierstandorte in Gondwanaland (10 bis 29)
+Nicht aus dem Zooplan ausgemessen (er ist verzerrt), sondern aus der Nachbarschaft abgeleitet und an OSM-Objekten verankert. Beim Zoobesuch zuerst prüfen:
+
+- Wellensittich (Plan 5): Wegknick zwischen Arche und Koala-Haus
+- Husarenaffe (50): Ostende der Kiwara-Kopje, zwischen Stachelschwein und Lama
+- Meerschweinchen (55): Wegende zwischen Hacienda und Pantanal
+- Streichelkral Pongoland (40): im Urwalddorf, genaue Stelle unbekannt
+- Weitere Hirschart (41): nördlichstes Waldgehege, way/35680859
+- Pudu (61): Südspitze Feuerland, way/1376676854
+
+Ganz ohne Standort: die einzelnen Tiere in Gondwanaland (10 bis 29). Sie führen zum Eingang der Halle.
 
 ## Art unklar
 
 - Plan 1: Krallenaffen, nur abgebildet
 - Plan 3: Reptilien im Terrarium
 - Plan 14: Affenart. OSM nennt „Totenkopfaffeninsel“
-- Plan 31: Vögel der zweiten Freiflugvoliere
+- Plan 31: Pfau nach Abbildung bestimmt, genaue Art unklar
+- Plan 24: Hornvogel nach Abbildung bestimmt, genaue Art unklar
 - Plan 41: kleiner Hirsch neben Leierhirsch und Kranich. OSM führt einen Schopfhirsch, aber beim Roten Panda
 - Gondwanaland: weitere Tiere sind nur abgebildet und noch nicht aufgenommen
 

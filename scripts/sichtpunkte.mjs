@@ -91,11 +91,11 @@ const UMBAU = 'Anlage wird laut Zooplan noch umgestaltet.';
 const soll = [{ id: 'gondwanaland', name: 'Gondwanaland', bereich: 'Gondwanaland', status: 'aktiv', hinweis: 'Ziel ist der Eingang der Halle.', blick: ['node/2994806357'], osm: [] }];
 for (const t of plan) {
   const inHalle = t.bereich === 'Gondwanaland';
-  const ohne = !inHalle && t.treffer === 'fehlt';
+  const ohne = !inHalle && t.treffer === 'fehlt' && !t.lage;
   soll.push({
     id: slug(t.name), name: t.name, bereich: t.bereich,
     status: ohne ? 'ohne_standort' : t.status ?? 'aktiv',
-    hinweis: [inHalle && 'In der Halle Gondwanaland.', ohne && 'Standort noch nicht aufgenommen.', t.status === 'winter' && WINTER, t.status === 'umbau' && UMBAU].filter(Boolean).join(' '),
+    hinweis: [inHalle && 'In der Halle Gondwanaland.', ohne && 'Standort noch nicht aufgenommen.', t.lage === 'nachbar' && 'Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.', t.status === 'winter' && WINTER, t.status === 'umbau' && UMBAU].filter(Boolean).join(' '),
     ...(inHalle && { ziel: 'gondwanaland' }), blick: t.blick, osm: inHalle ? [] : t.osm,
   });
 }
@@ -103,9 +103,11 @@ const ergebnis = [...alt.tiere];
 let neu = 0;
 for (const { blick, osm: refs, ...t } of soll) {
   const i = ergebnis.findIndex((x) => x.id === t.id);
-  if (i >= 0 && !(NEU && !ergebnis[i].sichtpunkte.some((s) => s.geprueft))) continue;
+  // Einträge ohne Standort werden nachgetragen, sobald der Abgleich einen hergibt.
+  const nachtrag = i >= 0 && ergebnis[i].status === 'ohne_standort' && !ergebnis[i].sichtpunkte.length && t.status !== 'ohne_standort';
+  if (i >= 0 && !nachtrag && !(NEU && !ergebnis[i].sichtpunkte.some((s) => s.geprueft))) continue;
   const punkte = t.ziel ? [] : vorschlaege({ blick, osm: refs }).map(sp);
-  if (i >= 0) ergebnis[i] = { ...ergebnis[i], sichtpunkte: punkte };
+  if (i >= 0) ergebnis[i] = { ...ergebnis[i], ...(nachtrag && { status: t.status, hinweis: t.hinweis }), sichtpunkte: punkte };
   else ergebnis.push({ ...t, sichtpunkte: punkte });
   neu++;
 }

@@ -16,11 +16,11 @@ export const WELTEN: Record<string, { hell: string; satt: string }> = {
 export const ZEICHEN: Record<string, string> = {
   haupteingang: '🎟️', ausgang: '🚪', gondwanaland: '🌴',
   krallenaffen: '🐒', quallen: '🪼', 'fische-aquarium': '🐠', 'krokodile-reptilien-terrarium': '🐊', koala: '🐨', wellensittich: '🦜',
-  lippenbaer: '🐻', rhesusaffe: '🐒', loris: '🦜', schneeleopard: '🐆', 'asiatischer-elefant': '🐘', anoa: '🐃', pustelschwein: '🐗',
+  lippenbaer: '🐻', rhesusaffe: '🐒', loris: '🦜', schneeleopard: '🐆', pfau: '🦚', 'asiatischer-elefant': '🐘', anoa: '🐃', pustelschwein: '🐗',
   wildpferd: '🐎', amurtiger: '🐅', amurleopard: '🐆', gorilla: '🦍', schimpanse: '🐵', bonobo: '🐵', 'orang-utan': '🦧',
   leierhirsch: '🦌', 'weitere-hirschart-waldgehege': '🦌', giraffe: '🦒', 'flamingo-afrika': '🦩', zebra: '🦓', loewe: '🦁',
   'ziegen-streichelkral-kiwara-dorf': '🐐', spitzmaulnashorn: '🦏', gepard: '🐆', husarenaffe: '🐒', lama: '🦙', 'aras-amazonien': '🦜',
-  meerschweinchen: '🐹', 'chaco-pekari': '🐗', maehnenwolf: '🐺', humboldtpinguin: '🐧', pudu: '🦌',
+  meerschweinchen: '🐹', 'chaco-pekari': '🐗', maehnenwolf: '🐺', humboldtpinguin: '🐧', pudu: '🦌', 'tiere-im-streichelkral-pongoland': '🐐',
   'kalifornischer-seeloewe': '🦭', 'ziegen-el-ranchito': '🐐', 'flamingo-suedamerika': '🦩',
   faultier: '🦥', riesenotter: '🦦', zwergotter: '🦦', ozelot: '🐆', strahlenschildkroete: '🐢', 'braune-landschildkroete': '🐢',
   eulenkopfmeerkatze: '🐒', dianameerkatze: '🐒', zwergflusspferd: '🦛', 'sunda-gavial': '🐊', komodowaran: '🦎', 'affen-der-tropischen-affeninsel': '🐒',
