@@ -43,7 +43,7 @@ for (const t of tiere) {
 }
 // Von Hand gesetzte Orte und die Plätze in der Halle.
 for (const z of ziele) for (const o of z.orte ?? []) {
-  punkte.push(f({ type: 'Point', coordinates: [o.lon, o.lat] }, { art: 'gehege', name: z.name.replace(/ \(.*\)$/, '').replace(/^Tiere im /, ''), bereich: z.bereich, tiere: [z.id], ...(z.ziel && { halle: true }) }));
+  punkte.push(f({ type: 'Point', coordinates: [o.lon, o.lat] }, { art: 'gehege', name: z.name.replace(/ \(.*\)$/, '').replace(/^Tiere im /, ''), bereich: z.bereich, tiere: [z.id] }));
 }
 // Gehege ohne eigenen Eintrag gehören zur Themenwelt der Tiere, die als Punkt darin liegen (Savanne).
 for (const g of flaechen) {

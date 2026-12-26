@@ -8,6 +8,7 @@ export const TIERE = new URL('../../data/tiere.json', import.meta.url);
 export const EINRICHTUNGEN = new URL('../../data/einrichtungen.json', import.meta.url);
 /** Sätze, die nur gelten, solange niemand den Ort von Hand gesetzt hat. */
 export const NACHBAR = 'Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.';
+export const HALLE = 'In der Halle Gondwanaland.';
 export const HALLENPLATZ = 'Platz in der Halle nur ungefähr.';
 
 /** Ein Punkt je Zeile, damit Änderungen im Diff lesbar bleiben. */
@@ -21,18 +22,25 @@ export async function schreibe(datei, eintraege) {
   await rename(neben, datei);
 }
 
-/** Wege, an denen Sichtpunkte liegen dürfen: offen, vom Eingang erreichbar, außerhalb von Gondwanaland. */
+/**
+ * Wege, an denen Sichtpunkte liegen dürfen: offen und vom Eingang erreichbar. Was in Gondwanaland liegt,
+ * gehört an einen Weg in der Halle, alles andere an einen draußen, sonst führte die Route hinter die Wand.
+ */
 export function wegfinder(osm, graph) {
   const halle = osm.way.get(GONDWANALAND).nodes.map((n) => punkt(osm, n));
+  const inHalle = (p) => imRing(p, halle);
   const da = begehbar(graph, EINGANG);
-  const nutzbar = (k) => !k.gesperrt && da.has(k.von) && da.has(k.nach) && !k.geometrie.some((p) => imRing(p, halle));
+  const offen = (k) => !k.gesperrt && da.has(k.von) && da.has(k.nach);
+  const draussen = (k) => offen(k) && !k.geometrie.some(inHalle);
+  const drinnen = (k) => offen(k) && k.geometrie.every(inHalle);
   // Ohne Treppen erreichbare Wege gehen vor: ein Weg oben auf einem Bauwerk liegt sonst scheinbar am nächsten.
   const eben = begehbar({ kanten: graph.kanten.filter((k) => !k.treppe) }, EINGANG);
-  const naechster = (p) => {
-    const b = naechsteKante(graph, p, (k) => nutzbar(k) && !k.treppe && eben.has(k.von) && eben.has(k.nach));
-    return b.abstand <= 30 ? b : naechsteKante(graph, p, nutzbar);
+  const einrasten = (p, innen = inHalle(p)) => naechsteKante(graph, p, innen ? drinnen : draussen);
+  const naechster = (p, innen = inHalle(p)) => {
+    const b = naechsteKante(graph, p, (k) => (innen ? drinnen : draussen)(k) && !k.treppe && eben.has(k.von) && eben.has(k.nach));
+    return b.abstand <= 30 ? b : einrasten(p, innen);
   };
-  return { nutzbar, naechster };
+  return { draussen, naechster, einrasten };
 }
 
 /** Mit 60 m Spielraum: Kongresshalle, Palmensaal und Zooshop liegen am Rand oder knapp außerhalb der OSM-Fläche. */
@@ -44,7 +52,7 @@ const alsPunkt = (p, rest) => ({ lat: +p[1].toFixed(6), lon: +p[0].toFixed(6), .
  * Änderung aus dem Bearbeitungsmodus. a: { id, orte?, sichtpunkte?, geprueft?, zurueck? }
  * Punkte sind { lat, lon, geprueft, hand?, neu?, vorschlag? }; neu = gerade verschoben.
  */
-export function aendere(t, a, { grenze, graph, wege }) {
+export function aendere(t, a, { grenze, wege }) {
   const pruefe = (l) => {
     if (!Array.isArray(l) || l.length > 20) throw new Error('Ungültige Punktliste');
     for (const s of l) {
@@ -64,12 +72,11 @@ export function aendere(t, a, { grenze, graph, wege }) {
   let o = a.orte ? pruefe(a.orte).map((s) => fertig(s)) : orte;
   let s = sichtpunkte;
   if (a.sichtpunkte) {
-    if (t.ziel) throw new Error('Dieser Eintrag führt zum Eingang der Halle und hat keine eigenen Sichtpunkte');
     if (!a.sichtpunkte.length) throw new Error('Mindestens ein Sichtpunkt muss bleiben');
     // Verschobene Punkte rasten auf dem nächsten offenen Weg ein, sonst gäbe es keine Route dorthin.
     s = pruefe(a.sichtpunkte).map((x) => {
       const p = [x.lon, x.lat];
-      return fertig(x, x.neu ? (x.vorschlag ? wege.naechster(p) : naechsteKante(graph, p, wege.nutzbar)).punkt : p);
+      return fertig(x, x.neu ? (x.vorschlag ? wege.naechster(p, t.hinweis.includes(HALLE) || undefined) : wege.einrasten(p)).punkt : p);
     }).filter((x, i, l) => l.findIndex((y) => haversine([x.lon, x.lat], [y.lon, y.lat]) < 1) === i);
   }
   if (typeof a.geprueft === 'boolean') [o, s] = [o, s].map((l) => l?.map((x) => ({ ...x, geprueft: a.geprueft })));

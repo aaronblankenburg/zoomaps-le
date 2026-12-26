@@ -72,7 +72,7 @@ test('Orte bearbeiten', async (t) => {
     await fertig();
     const neu = await lies('faultier');
     assert.ok(neu.orte[0].lon > vorher.orte[0].lon);
-    assert.deepEqual([neu.ziel, neu.sichtpunkte], ['gondwanaland', []]);
+    assert.equal(neu.sichtpunkte.length, vorher.sichtpunkte.length);
     await b.klick('orte-geprueft');
     await b.bis("document.getElementById('orte-geprueft').checked && !document.getElementById('orte-feld').inert");
     assert.equal((await lies('faultier')).orte[0].geprueft, true);

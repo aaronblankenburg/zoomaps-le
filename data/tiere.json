@@ -678,11 +678,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350215,"lon":12.371715,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350215,"lon":12.371715,"geprueft":false}
+  ]
  },
  {
   "id": "riesenotter",
@@ -690,11 +691,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350003,"lon":12.372051,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350003,"lon":12.372051,"geprueft":false}
+  ]
  },
  {
   "id": "ozelot",
@@ -702,11 +704,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350257,"lon":12.371984,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350257,"lon":12.371984,"geprueft":false}
+  ]
  },
  {
   "id": "kronenmaki",
@@ -714,11 +717,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350833,"lon":12.372035,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350833,"lon":12.372035,"geprueft":false}
+  ]
  },
  {
   "id": "strahlenschildkroete",
@@ -726,11 +730,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350841,"lon":12.371988,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350841,"lon":12.371988,"geprueft":false}
+  ]
  },
  {
   "id": "kirk-dikdik",
@@ -738,11 +743,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350915,"lon":12.371919,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350915,"lon":12.371919,"geprueft":false}
+  ]
  },
  {
   "id": "eulenkopfmeerkatze",
@@ -750,11 +756,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350981,"lon":12.371972,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350981,"lon":12.371972,"geprueft":false}
+  ]
  },
  {
   "id": "zwergflusspferd",
@@ -762,11 +769,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.351044,"lon":12.371843,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.351044,"lon":12.371843,"geprueft":false}
+  ]
  },
  {
   "id": "dianameerkatze",
@@ -774,11 +782,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350971,"lon":12.371722,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350971,"lon":12.371722,"geprueft":false}
+  ]
  },
  {
   "id": "fischkatze",
@@ -786,11 +795,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350983,"lon":12.371355,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350983,"lon":12.371355,"geprueft":false}
+  ]
  },
  {
   "id": "zwergotter",
@@ -798,11 +808,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350661,"lon":12.370736,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350661,"lon":12.370736,"geprueft":false}
+  ]
  },
  {
   "id": "braune-landschildkroete",
@@ -810,11 +821,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350667,"lon":12.370668,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350667,"lon":12.370668,"geprueft":false}
+  ]
  },
  {
   "id": "sunda-gavial",
@@ -822,11 +834,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350481,"lon":12.370812,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350481,"lon":12.370812,"geprueft":false}
+  ]
  },
  {
   "id": "komodowaran",
@@ -834,11 +847,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350478,"lon":12.370928,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350478,"lon":12.370928,"geprueft":false}
+  ]
  },
  {
   "id": "schabrackentapir",
@@ -846,11 +860,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350673,"lon":12.371174,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350673,"lon":12.371174,"geprueft":false}
+  ]
  },
  {
   "id": "affen-der-tropischen-affeninsel",
@@ -858,11 +873,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.35044,"lon":12.371693,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.35044,"lon":12.371693,"geprueft":false}
+  ]
  },
  {
   "id": "hornvogel",
@@ -870,11 +886,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.35073,"lon":12.37082,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.35073,"lon":12.37082,"geprueft":false}
+  ]
  },
  {
   "id": "nachtaktive-tiere-vulkanstollen",
@@ -882,11 +899,12 @@
   "bereich": "Gondwanaland",
   "status": "aktiv",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.35031,"lon":12.370705,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350348,"lon":12.370727,"geprueft":false}
+  ]
  }
 ]
 }

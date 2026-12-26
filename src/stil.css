@@ -72,6 +72,7 @@ h3 { font: 400 1.15rem/1.2 var(--schrift); }
 #treffer i { flex: none; align-self: center; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; font-style: normal; font-size: 1.3rem; }
 #treffer i[data-zeichen]::before { content: attr(data-zeichen); display: grid; place-items: center; width: 100%; height: 100%; border: 2.5px solid var(--welt); border-radius: 50%; background: #fff; }
 #treffer i[data-zeichen='']::before { width: .9rem; height: .9rem; background: var(--welt); }
+#treffer i[data-bild]::before { width: 100%; height: 100%; background: #fff var(--bild) center / 78% no-repeat; }
 #treffer button:disabled i { opacity: .5; }
 #treffer button { display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 3.1rem; padding: .4rem 1rem .4rem .8rem; border: 0; background: none; text-align: left; font-weight: 600; }
 #treffer button:active { background: #f3e5c5; }
@@ -117,6 +118,7 @@ h3 { font: 400 1.15rem/1.2 var(--schrift); }
 .zeile > i { flex: none; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 2.5px solid var(--welt); border-radius: 50%; background: #fff; font-style: normal; font-size: 1.2rem; }
 .zeile > i::before { content: attr(data-zeichen); }
 .zeile > i[data-zeichen=''] { width: .9rem; height: .9rem; margin: 0 .7rem; border: 0; background: var(--welt); }
+.zeile > i[data-bild] { width: 2.3rem; height: 2.3rem; margin: 0; border: 2.5px solid var(--welt); background: #fff var(--bild) center / 78% no-repeat; }
 .zeile > span { flex: 1; min-width: 0; }
 .zeile small { display: block; color: var(--leise); font-size: .88rem; font-weight: 400; }
 .zeile input, #info input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--dunkel); }
@@ -132,6 +134,7 @@ h3 { font: 400 1.15rem/1.2 var(--schrift); }
 .schild { min-height: 1.9rem; padding: .1rem .55rem; border: 2px solid #fff; border-radius: 1rem; background: #fff; color: #2c1b0d; box-shadow: 0 0 0 1.5px #2c1b0d; font-size: .85rem; font-weight: 700; white-space: nowrap; z-index: 1; }
 /* Größere Trefferfläche als das Schild selbst. */
 .schild::after { content: ''; position: absolute; inset: -.5rem -.3rem; }
+.schild img { width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #fff; vertical-align: -.3rem; }
 .schild span { display: none; } .nah .schild span, .schild.ohne-bild span { display: inline; }
 .schild.naechste { background: var(--warn); z-index: 3; }
 .schild.laeuft { background: #b3261e; color: #fff; z-index: 4; }

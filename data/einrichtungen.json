@@ -29,22 +29,24 @@
   "name": "Restaurant Patakan",
   "art": "essen",
   "hinweis": "In der Halle Gondwanaland.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.349928,"lon":12.371019,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350109,"lon":12.37118,"geprueft":false}
+  ]
  },
  {
   "id": "bambusbar",
   "name": "Bambusbar",
   "art": "essen",
   "hinweis": "In der Halle Gondwanaland.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350288,"lon":12.370765,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350288,"lon":12.370821,"geprueft":false}
+  ]
  },
  {
   "id": "happiness-station",
@@ -147,11 +149,12 @@
   "name": "Toilette Restaurant Patakan",
   "art": "wc",
   "hinweis": "In der Halle Gondwanaland. Rollstuhlgerecht. Mit Wickelraum.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350251,"lon":12.370867,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350237,"lon":12.37085,"geprueft":false}
+  ]
  },
  {
   "id": "toilette-hacienda",
@@ -350,66 +353,72 @@
   "name": "Asiatisches Dorf Mubaan",
   "art": "erlebnis",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350108,"lon":12.371273,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350108,"lon":12.371273,"geprueft":false}
+  ]
  },
  {
   "id": "bootsfahrt-durch-die-erdgeschichte",
   "name": "Bootsfahrt durch die Erdgeschichte",
   "art": "erlebnis",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr. Kostenpflichtig.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.35007,"lon":12.371697,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.35007,"lon":12.371697,"geprueft":false}
+  ]
  },
  {
   "id": "amazonasgrotte",
   "name": "Amazonasgrotte",
   "art": "erlebnis",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350194,"lon":12.372029,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350194,"lon":12.372029,"geprueft":false}
+  ]
  },
  {
   "id": "baumwipfelpfad",
   "name": "Baumwipfelpfad",
   "art": "erlebnis",
   "hinweis": "In der Halle Gondwanaland.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350566,"lon":12.371675,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350558,"lon":12.371697,"geprueft":false}
+  ]
  },
  {
   "id": "nutzpflanzengarten",
   "name": "Nutzpflanzengarten",
   "art": "erlebnis",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350632,"lon":12.370475,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350632,"lon":12.370475,"geprueft":false}
+  ]
  },
  {
   "id": "artenschutzhuette-tabin",
   "name": "Artenschutzhütte Tabin",
   "art": "erlebnis",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.35047,"lon":12.37062,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.35047,"lon":12.37062,"geprueft":false}
+  ]
  },
  {
   "id": "kasse",
@@ -452,11 +461,12 @@
   "name": "Infopunkt Gondwanaland",
   "art": "info",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350151,"lon":12.371423,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350116,"lon":12.371405,"geprueft":false}
+  ]
  },
  {
   "id": "zooshop-am-ausgang",
@@ -475,11 +485,12 @@
   "name": "Zooshop Gondwanaland",
   "art": "shop",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.349901,"lon":12.371148,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350109,"lon":12.37118,"geprueft":false}
+  ]
  },
  {
   "id": "zooshop-feuerland",
@@ -546,22 +557,24 @@
   "name": "Erste Hilfe Dorf Mubaan",
   "art": "hilfe",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350062,"lon":12.371579,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350062,"lon":12.371579,"geprueft":false}
+  ]
  },
  {
   "id": "erste-hilfe-gondwanaland-sued",
   "name": "Erste Hilfe Gondwanaland Süd",
   "art": "hilfe",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.349945,"lon":12.371755,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350032,"lon":12.371893,"geprueft":false}
+  ]
  },
  {
   "id": "aufzug-felsentribuene",
@@ -616,11 +629,12 @@
   "name": "Aufzug Restaurant Patakan",
   "art": "aufzug",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.350269,"lon":12.370766,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350275,"lon":12.370821,"geprueft":false}
+  ]
  },
  {
   "id": "schliessfaecher-am-ausgang",
@@ -639,11 +653,12 @@
   "name": "Schließfächer Gondwanaland",
   "art": "schliessfach",
   "hinweis": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
-  "ziel": "gondwanaland",
   "orte": [
    {"lat":51.349901,"lon":12.370889,"geprueft":false}
   ],
-  "sichtpunkte": []
+  "sichtpunkte": [
+   {"lat":51.350109,"lon":12.37118,"geprueft":false}
+  ]
  },
  {
   "id": "bollerwagen-und-rollstuhlverleih",

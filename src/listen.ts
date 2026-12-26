@@ -8,6 +8,7 @@ import { istAlt, minuten, tagesplan, zooMinuten, type Termin } from './lib/termi
 import { ordne } from './lib/tour.ts';
 import { beschreibe } from './lib/wegtext.ts';
 import type { Schild } from './karte.ts';
+import { BILDER } from './bilder.ts';
 import { t } from './sprache.ts';
 import { WELTEN, ZEICHEN } from './welten.ts';
 
@@ -41,6 +42,7 @@ function zeile(o: Ort, name: string, zusatz: string, beiKlick: () => void, zeit 
   b.type = 'button';
   z.setAttribute('aria-hidden', 'true');
   z.dataset.zeichen = o.zeichen ?? ZEICHEN[o.id] ?? '';
+  if (BILDER[o.id]) { z.dataset.bild = ''; z.style.setProperty('--bild', `url("${BILDER[o.id]}")`); }
   z.style.setProperty('--welt', WELTEN[o.bereich].satt);
   if (zeit) b.append(el('b', '', zeit)); else b.append(z);
   b.append(el('span', '', name, el('small', '', zusatz)));
@@ -111,7 +113,7 @@ export function terminLage(): { oben: string; unten: string; schilder: Schild[] 
   const dazu = (x: Termin, klasse: string) => {
     if (schilder.has(x.ziel)) return;
     const o = nachId.get(x.ziel)!, zeit = klasse === 'laeuft' ? t('Jetzt') : x.zeit;
-    schilder.set(x.ziel, { ort: x.ziel, klasse, zeichen: ZEICHEN[x.tier ?? x.ziel], text: zeit, zusatz: t(x.name), ansage: `${zeit}, ${t(x.name)}, ${artText(x)}, ${t(x.wo)}`, klick: () => u.waehleZiel(o) });
+    schilder.set(x.ziel, { ort: x.ziel, klasse, zeichen: ZEICHEN[x.tier ?? x.ziel], bild: BILDER[x.tier ?? x.ziel], text: zeit, zusatz: t(x.name), ansage: `${zeit}, ${t(x.name)}, ${artText(x)}, ${t(x.wo)}`, klick: () => u.waehleZiel(o) });
   };
   for (const x of p.laufend) dazu(x, 'laeuft');
   for (const x of p.naechste) dazu(x, 'naechste');
@@ -132,10 +134,9 @@ function naehe(): Node[] {
     .sort((a, b) => a.r.meter - b.r.meter);
   const zeilen = (l: typeof mit) => l.map(({ o, r }) => zeile(o, o.name, minutenText(r), () => geheZu(o)));
   const gruppe = (titel: string, passt: (o: Ort) => boolean, zahl: number) => abschnitt(titel, zeilen(mit.filter((x) => passt(x.o)).slice(0, zahl)));
-  // Alles in der Halle hat denselben Eingang, dort genügt der Eintrag „Gondwanaland“.
   return [
     absatz(t('Gehzeit ab {0}', start)),
-    ...gruppe(t('Tiere'), (o) => !o.art && !o.halle && o.bereich !== 'Eingang und Ausgang', 6),
+    ...gruppe(t('Tiere'), (o) => !o.art && o.bereich !== 'Eingang und Ausgang', 6),
     ...gruppe(t('Toiletten (WC)'), (o) => o.art === 'wc', 2),
     ...gruppe(t('Essen und Trinken'), (o) => o.art === 'essen', 3),
     ...gruppe(t('Spielplätze'), (o) => o.art === 'spielplatz', 2),
@@ -155,7 +156,7 @@ const alt = lies().tour;
 if (alt?.halte?.[alt.nr] && alt.halte.every((h) => h.length && h.every((id) => nachId.get(id)?.punkte.length))) tour = { nr: alt.nr, halte: alt.halte.map((h) => h.map((id) => nachId.get(id)!)) };
 const sichere = () => merke({ tour: tour ? { nr: tour.nr, halte: tour.halte.map((h) => h.map((o) => o.id)) } : undefined });
 
-/** Orte mit denselben Sichtpunkten, etwa alle Tiere in Gondwanaland, sind ein einziger Halt. */
+/** Orte mit denselben Sichtpunkten, etwa zwei Tiere in einem Gehege, sind ein einziger Halt. */
 function halte(): Ort[][] {
   const nachPunkt = new Map<string, Ort[]>();
   for (const id of gemerkt) { const o = nachId.get(id)!, k = JSON.stringify(o.punkte); nachPunkt.set(k, [...(nachPunkt.get(k) ?? []), o]); }
@@ -233,7 +234,7 @@ export const tourSchilder = (): Schild[] => (tour?.halte ?? []).map((h, i) => ({
 const HIMMEL = ['Norden', 'Nordosten', 'Osten', 'Südosten', 'Süden', 'Südwesten', 'Westen', 'Nordwesten'];
 const DREHUNG = { links: 'Links abbiegen', rechts: 'Rechts abbiegen', halblinks: 'Halb links halten', halbrechts: 'Halb rechts halten', zurueck: 'Umkehren', los: '' };
 export function zeigeWegtext(route: Route, ziel: Ort) {
-  const marken = orte.filter((o) => o.id !== NAECHSTE_WC && !o.halle).flatMap((o) => o.punkte.map((p) => ({ name: o.name.replace(/ \(.*\)/, ''), punkt: p.punkt })));
+  const marken = orte.filter((o) => o.id !== NAECHSTE_WC).flatMap((o) => o.punkte.map((p) => ({ name: o.name.replace(/ \(.*\)/, ''), punkt: p.punkt })));
   const schritte = beschreibe(route.geometrie, marken).map((s) => {
     const m = Math.max(5, Math.round(s.meter / 5) * 5);
     if (s.himmel !== undefined) return t('Gehe {0} m nach {1}.', m, t(HIMMEL[s.himmel]));

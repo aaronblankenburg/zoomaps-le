@@ -2,13 +2,14 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './stil.css';
 import { GEHTEMPO_KMH, GPS_MAX_ABSTAND_M, GPS_MAX_UNGENAU_M, MAX_ABSTAND_M } from './konfig.ts';
-import { graph, karte as daten, NAECHSTE_WC, orte, rollstuhlWc, stand, type Ort } from './daten.ts';
-import { haversine, type Punkt } from './lib/geo.ts';
+import { graph, halle, karte as daten, NAECHSTE_WC, orte, rollstuhlWc, stand, type Ort } from './daten.ts';
+import { haversine, imRing, type Punkt } from './lib/geo.ts';
 import { aufKante, benutzbar, finde, gehminuten, type Lage, type Route } from './lib/route.ts';
 import { lies, merke } from './lib/speicher.ts';
 import { beurteile, type Position } from './lib/standort.ts';
 import { suche } from './lib/suche.ts';
 import type { Kartenansicht } from './karte.ts';
+import { BILDER } from './bilder.ts';
 import { WELTEN, ZEICHEN } from './welten.ts';
 import { frischeAuf, starteListen, terminLage, termineBei, tourLeiste, tourSchilder, zeigeWegtext } from './listen.ts';
 import { starteOffline } from './offline.ts';
@@ -32,7 +33,7 @@ const optionen = () => ({ rollen: zustand.rollen });
 function lagen(w: Wahl): Kandidat[] {
   if (w === 'gps') {
     if (!position) return [];
-    const lage = aufKante(graph, position.punkt, { ...optionen(), max: GPS_MAX_ABSTAND_M, innenAufschlag: 10 });
+    const lage = aufKante(graph, position.punkt, { ...optionen(), max: GPS_MAX_ABSTAND_M, innenAufschlag: imRing(position.punkt, halle) ? 0 : 10 });
     return lage ? [{ lage, ort: position.punkt, geprueft: true }] : [];
   }
   const punkte = w?.id === NAECHSTE_WC && zustand.rollen ? rollstuhlWc : w?.punkte ?? [];
@@ -189,7 +190,7 @@ function zeigeTreffer(nur?: Ort[]) {
     s.textContent = name; k.textContent = zusatz;
     const z = document.createElement('i');
     z.setAttribute('aria-hidden', 'true');
-    if (w && w !== 'gps') { z.dataset.zeichen = w.zeichen ?? ZEICHEN[w.id] ?? ''; z.style.setProperty('--welt', WELTEN[w.bereich].satt); }
+    if (w && w !== 'gps') { z.dataset.zeichen = w.zeichen ?? ZEICHEN[w.id] ?? ''; z.style.setProperty('--welt', WELTEN[w.bereich].satt); if (BILDER[w.id]) { z.dataset.bild = ''; z.style.setProperty('--bild', `url("${BILDER[w.id]}")`); } }
     b.append(z, s, k);
     b.onclick = () => { dialog.close(); waehle(seite, w); };
     li.append(b);

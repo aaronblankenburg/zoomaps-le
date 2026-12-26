@@ -13,7 +13,7 @@ try {
   const [datei, liste] = tiere.some((t) => t.id === a.id) ? [TIERE, tiere] : [EINRICHTUNGEN, einrichtungen];
   const i = liste.findIndex((t) => t.id === a.id);
   if (i < 0) throw new Error('Unbekannter Eintrag');
-  liste[i] = aendere(liste[i], a, { grenze, graph, wege: wegfinder(osm, graph) });
+  liste[i] = aendere(liste[i], a, { grenze, wege: wegfinder(osm, graph) });
   await schreibe(datei, liste);
   await import('./karte.mjs');
   console.log(JSON.stringify(liste[i]));

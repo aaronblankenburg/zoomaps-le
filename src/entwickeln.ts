@@ -5,11 +5,12 @@ import einrichtungenJson from '../data/einrichtungen.json';
 import karteJson from '../data/karte.json';
 import tiereJson from '../data/tiere.json';
 import { haversine, type Punkt } from './lib/geo.ts';
+import { BILDER } from './bilder.ts';
 import { ARTEN, WELTEN, ZEICHEN } from './welten.ts';
 import './entwickeln.css';
 
 interface Stelle { lat: number; lon: number; geprueft: boolean; hand?: boolean; neu?: boolean; vorschlag?: boolean }
-interface Tier { id: string; name: string; bereich: string; hinweis: string; ziel?: string; art?: string; orte?: Stelle[]; sichtpunkte: Stelle[] }
+interface Tier { id: string; name: string; bereich: string; hinweis: string; art?: string; orte?: Stelle[]; sichtpunkte: Stelle[] }
 type Aenderung = { orte?: Stelle[]; sichtpunkte?: Stelle[]; geprueft?: boolean; zurueck?: Pick<Tier, 'hinweis' | 'orte' | 'sichtpunkte'> };
 
 /** Ab dieser Verschiebung passen geschätzte Sichtpunkte nicht mehr zum Tier und werden neu vorgeschlagen. */
@@ -117,7 +118,9 @@ export function starteBearbeitung(map: Karte) {
     e.className = klasse;
     e.dataset.text = text;
     e.title = titel;
-    const m = new Marker({ element: e, draggable: true }).setLngLat(punkt(s)).addTo(map);
+    // Liegt ein Sichtpunkt genau auf dem Tier, daneben zeigen, damit beide zu greifen sind.
+    const verdeckt = klasse === 'sicht-marke' && (tier!.orte ?? ausKarte(tier!.id)).some((o) => haversine(punkt(o), punkt(s)) < 2);
+    const m = new Marker({ element: e, draggable: true, offset: verdeckt ? [26, -18] : [0, 0] }).setLngLat(punkt(s)).addTo(map);
     let von = m.getLngLat();
     e.addEventListener('click', (x) => { x.stopPropagation(); tippen(); });
     m.on('dragstart', () => { von = LngLat.convert(punkt(s)); });
@@ -130,17 +133,18 @@ export function starteBearbeitung(map: Karte) {
     if (t.id === 'gondwanaland') return;
     const orte = t.orte ?? ausKarte(t.id);
     marken.set(t.id, orte.map((s, i) => {
-      const m = marke(t.art ? 'ort-marke eckig' : 'ort-marke', t.art ? ARTEN[t.art].zeichen : ZEICHEN[t.id] ?? '●', t.name, s, () => waehle(t.id), (x, von) => {
+      const m = marke(t.art ? 'ort-marke eckig' : 'ort-marke', t.art ? ARTEN[t.art].zeichen : BILDER[t.id] ? '' : ZEICHEN[t.id] ?? '●', t.name, s, () => waehle(t.id), (x, von) => {
         waehle(t.id);
         const neu = orte.map((o, j) => (j === i ? stelle(x) : o));
         const a: Aenderung = { orte: neu };
-        if (!t.ziel && haversine(von, punkt(neu[i])) > (t.art ? NEU_AB_EINRICHTUNG_M : NEU_AB_M)) {
+        if (haversine(von, punkt(neu[i])) > (t.art ? NEU_AB_EINRICHTUNG_M : NEU_AB_M)) {
           // Nur geschätzte Sichtpunkte dieses Geheges ersetzen, geprüfte und die anderer Gehege bleiben.
           const naechster = (p: Punkt) => orte.reduce((b, o, j) => (haversine(p, punkt(o)) < haversine(p, punkt(orte[b])) ? j : b), 0);
           a.sichtpunkte = [...t.sichtpunkte.filter((q) => q.geprueft || naechster(punkt(q)) !== i), { ...neu[i], vorschlag: true }];
         }
         sichern(a);
       });
+      if (BILDER[t.id]) m.getElement().style.background = `#fff url("${BILDER[t.id]}") center / 78% no-repeat`;
       m.getElement().dataset.id = t.id;
       m.getElement().dataset.name = t.name;
       m.getElement().style.setProperty('--welt', WELTEN[t.bereich].satt);
@@ -164,12 +168,11 @@ export function starteBearbeitung(map: Karte) {
     const alle = [...tier?.orte ?? [], ...tier?.sichtpunkte ?? []];
     geprueft.disabled = !alle.length;
     geprueft.checked = alle.length > 0 && alle.every((s) => s.geprueft);
-    dazu.disabled = !tier || !!tier.ziel;
+    dazu.disabled = !tier;
     weg.disabled = nr < 0 || (tier?.sichtpunkte.length ?? 0) < 2;
     zurueck.disabled = !verlauf.length;
     lage.textContent = !tier ? 'Runde Abzeichen = Tiere. Orte blendest du links über die Symbole ein, sie sind eckig.'
-      : tier.ziel ? 'Routen führen zum Eingang der Halle. Verschieben lässt sich nur der Platz in der Halle.'
-        : tier.id === 'gondwanaland' ? 'Sichtpunkt 1 ist der Eingang der Halle, an dem alle Routen dorthin enden.'
+      : tier.id === 'gondwanaland' ? 'Sichtpunkt 1 ist der Eingang der Halle.'
           : 'Nummern = Sichtpunkte, sie rasten auf dem nächsten Weg ein.';
   }
 

@@ -52,7 +52,7 @@ Vorschau: `vorschau/index.html` direkt im Browser öffnen. Offene Fragen: `data/
 - Wird ein Tier um mehr als 25 m verschoben, ersetzt ein neuer Vorschlag die ungeprüften Sichtpunkte dieses Geheges.
 - Haken „vor Ort geprüft“ setzt `geprueft`. „Rückgängig“ gilt bis zum Neuladen, danach hilft Git.
 
-Verschobene Punkte tragen `hand: true`. `npm run sichtpunkte -- --neu` rechnet nur Tiere neu, bei denen nichts geprüft oder von Hand verschoben ist. Tiere mit `ziel` führen zum genannten Eintrag, etwa alle aus Gondwanaland. `status` ist `aktiv`, `winter` (eventuell eingeschränkt), `umbau` (soll umgestaltet werden) oder `ohne_standort`.
+Verschobene Punkte tragen `hand: true`. `npm run sichtpunkte -- --neu` rechnet nur Tiere neu, bei denen nichts geprüft oder von Hand verschoben ist. `status` ist `aktiv`, `winter` (eventuell eingeschränkt), `umbau` (soll umgestaltet werden) oder `ohne_standort`.
 
 **Orte wie Gastronomie, Toiletten, Spielplätze, Erlebnisse und Service** stehen in `data/einrichtungen.json`, mit denselben Feldern wie Tiere und `art` (siehe `ARTEN` in `src/welten.ts`). Grundlage ist `einrichtungen` in `data/zooplan-abgleich.json`; `npm run sichtpunkte` ergänzt fehlende. Im Bearbeitungsmodus blendet die Symbolleiste links die Gruppen ein, verschoben wird wie bei Tieren.
 
@@ -88,6 +88,7 @@ Impressum und Datenschutzerklärung stehen in `public/impressum.html` und `publi
 - Code: MIT (`LICENSE`)
 - Alles unter `data/` sowie die daraus eingebetteten Daten in `vorschau/index.html` und in der gebauten App: ODbL 1.0 (`data/LICENSE`), © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright)
 - MapLibre GL JS: BSD-3-Clause, der Lizenztext liegt der gebauten App bei
+- Tierbilder in `src/tierbilder/`: eigene Zeichnungen, MIT. Ausnahme `schuppentier.svg`: Silhouette von Steven Traver, [PhyloPic](https://www.phylopic.org/images/f628f6fe-6e2d-4173-a20f-265dc7d2d04f), CC0, eingefärbt
 - Schrift Chelsea Market: SIL Open Font License, liegt ebenfalls bei
 
 Die Farben je Themenwelt und die Bildzeichen (Emojis des Geräts) stehen in `src/welten.ts`. Die Gestaltung lehnt sich an die Stimmung des Zooplans an, übernimmt aber keine seiner Grafiken, Icons oder Logos.

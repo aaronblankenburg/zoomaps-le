@@ -8,7 +8,7 @@ Schwach sind nicht die Wege, sondern drei andere Dinge:
 2. **Aktueller Zustand.** Ob Tore offen sind und wo die Baustelle gerade sperrt, steht nicht verlässlich in OSM. Drei Besucherwege berühren die Baustelle. Fallen sie weg, bleiben trotzdem alle verorteten Tiere erreichbar.
 3. **Plätze.** Sechs Flächen haben nur einen Umriss. Der Graph (Phase 2) ergänzt berechnete Querverbindungen. Bänke, Beete und Absperrungen, die nicht in OSM stehen, kennt er nicht.
 
-Gondwanaland ist innen überraschend gut erfasst (rund 1 km Wege), aber ohne Tierstandorte. Ein einzelnes Ziel am Eingang ist deshalb für das MVP richtig.
+Gondwanaland ist innen überraschend gut erfasst (rund 1 km Wege), aber ohne Tierstandorte. Ein einzelnes Ziel am Eingang war deshalb der erste Schritt. Inzwischen haben die Tiere dort ungefähre Plätze, und die Navigation führt bis zu ihnen.
 
 Nicht geprüft: ob die OSM-Lage mit der Wirklichkeit übereinstimmt. Das geht nur vor Ort.
 
