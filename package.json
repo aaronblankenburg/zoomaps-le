@@ -8,6 +8,9 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "osm:holen": "node scripts/fetch-osm.mjs",
+    "graph": "node scripts/graph.mjs",
+    "sichtpunkte": "node scripts/sichtpunkte.mjs",
+    "korrektur": "node scripts/korrektur.mjs",
     "bericht": "node scripts/analyse.mjs",
     "test": "node --test"
   }
