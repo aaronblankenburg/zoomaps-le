@@ -51,8 +51,11 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 90_000 }, a
   await t.test('Tour: planen, weiter, Neuladen, löschen', async () => {
     await b.klick('tour-auf');
     for (const id of ['okapi', 'koala', 'ozelot', 'riesenotter']) await b.js(`document.querySelector('#liste-inhalt input[value="${id}"]').click()`);
+    assert.ok(await b.js("[...document.querySelectorAll('#liste-inhalt label')].every((l) => l.querySelector('.abzeichen'))"));
+    assert.ok(await b.js("document.querySelector('input[value=okapi] + .abzeichen').style.getPropertyValue('--bild') !== ''"));
     await b.js("document.querySelector('#liste-inhalt .haupt').click()");
     assert.match(await b.text('tour'), /Ziel 1 von 4/);
+    assert.ok(await b.js("!!document.querySelector('#tour .abzeichen')"));
     assert.equal((await schilder('halt')).length, 4);
     await b.klick('tour-weiter');
     assert.match(await b.text('tour'), /Ziel 2 von 4/);

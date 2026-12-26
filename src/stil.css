@@ -100,7 +100,7 @@ h3 { font: 400 1.15rem/1.2 var(--schrift); }
 #wegtext { float: right; min-height: 2.4rem; font: 600 .9rem system-ui, sans-serif; color: var(--tinte); }
 #liste-titel:focus { outline: none; }
 #tour { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .5rem .6rem; border: 1.5px solid var(--akzent); border-radius: .6rem; background: var(--flaeche); }
-#tour p { min-width: 0; font-weight: 600; }
+#tour p { display: flex; align-items: center; gap: .6rem; min-width: 0; font-weight: 600; }
 #tour button { flex: none; background: var(--dunkel); color: #fff; }
 #recht button { padding: .5rem .6rem; border: 0; background: none; color: var(--leise); text-decoration: underline; }
 
@@ -115,10 +115,10 @@ h3 { font: 400 1.15rem/1.2 var(--schrift); }
 #liste-inhalt li + li { border-top: 1px solid var(--linie); }
 .zeile { display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 3.1rem; padding: .45rem 0; border: 0; background: none; text-align: left; font-weight: 600; }
 .zeile > b { flex: none; width: 3.2rem; font-size: 1.1rem; color: var(--akzent); font-variant-numeric: tabular-nums; }
-.zeile > i { flex: none; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 2.5px solid var(--welt); border-radius: 50%; background: #fff; font-style: normal; font-size: 1.2rem; }
-.zeile > i::before { content: attr(data-zeichen); }
-.zeile > i[data-zeichen=''] { width: .9rem; height: .9rem; margin: 0 .7rem; border: 0; background: var(--welt); }
-.zeile > i[data-bild] { width: 2.3rem; height: 2.3rem; margin: 0; border: 2.5px solid var(--welt); background: #fff var(--bild) center / 78% no-repeat; }
+.abzeichen { flex: none; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 2.5px solid var(--welt); border-radius: 50%; background: #fff; font-style: normal; font-size: 1.2rem; }
+.abzeichen::before { content: attr(data-zeichen); }
+.abzeichen[data-zeichen=''] { width: .9rem; height: .9rem; margin: 0 .7rem; border: 0; background: var(--welt); }
+.abzeichen[data-bild] { width: 2.3rem; height: 2.3rem; margin: 0; border: 2.5px solid var(--welt); background: #fff var(--bild) center / 78% no-repeat; }
 .zeile > span { flex: 1; min-width: 0; }
 .zeile small { display: block; color: var(--leise); font-size: .88rem; font-weight: 400; }
 .zeile input, #info input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--dunkel); }

@@ -37,14 +37,20 @@ function el(art: string, klasse = '', ...inhalt: (string | Node)[]) {
 const absatz = (text: string) => el('p', 'hinweis', text);
 const minutenText = (r: Route | null) => (r ? t('{0} Min. Weg', gehminuten(r.meter, GEHTEMPO_KMH)) : '');
 
-function zeile(o: Ort, name: string, zusatz: string, beiKlick: () => void, zeit = '') {
-  const b = el('button', 'zeile') as HTMLButtonElement, z = el('i');
-  b.type = 'button';
+/** Rundes Abzeichen mit Bild oder Emoji, sonst ein Punkt in der Farbe des Bereichs. */
+function abzeichen(o: Ort) {
+  const z = el('i', 'abzeichen');
   z.setAttribute('aria-hidden', 'true');
   z.dataset.zeichen = o.zeichen ?? ZEICHEN[o.id] ?? '';
   if (BILDER[o.id]) { z.dataset.bild = ''; z.style.setProperty('--bild', `url("${BILDER[o.id]}")`); }
   z.style.setProperty('--welt', WELTEN[o.bereich].satt);
-  if (zeit) b.append(el('b', '', zeit)); else b.append(z);
+  return z;
+}
+
+function zeile(o: Ort, name: string, zusatz: string, beiKlick: () => void, zeit = '') {
+  const b = el('button', 'zeile') as HTMLButtonElement;
+  b.type = 'button';
+  b.append(zeit ? el('b', '', zeit) : abzeichen(o));
   b.append(el('span', '', name, el('small', '', zusatz)));
   b.onclick = beiKlick;
   return el('li', '', b);
@@ -200,7 +206,7 @@ function tourInhalt(): Node[] {
       k.toggleAttribute('checked', gemerkt.has(o.id));
       k.value = o.id;
       k.onchange = () => { if (k.checked) gemerkt.add(o.id); else gemerkt.delete(o.id); merke({ merkliste: [...gemerkt] }); frischeAuf(); };
-      return el('li', '', el('label', 'zeile', k, el('span', '', o.name)));
+      return el('li', '', el('label', 'zeile', k, abzeichen(o), el('span', '', o.name)));
     });
     aus.push(...abschnitt(t(bereich), l));
   }
@@ -209,10 +215,11 @@ function tourInhalt(): Node[] {
 export const zeigeTour = () => zeige(t('Meine Tour'), tourInhalt);
 
 /** Leiste im Bedienfeld während einer Tour. */
-export function tourLeiste(ziel: Ort | null): { text: string; knopf: string; weiter: () => void } | null {
+export function tourLeiste(ziel: Ort | null): { bild: Node; text: string; knopf: string; weiter: () => void } | null {
   if (!tour) return null;
   const { halte: h, nr } = tour, da = h[nr].some((o) => o.id === ziel?.id), letzter = nr === h.length - 1;
   return {
+    bild: abzeichen(h[nr][0]),
     text: t('Ziel {0} von {1}: {2}', nr + 1, h.length, haltName(h[nr])),
     knopf: t(!da ? 'Zurück zur Tour' : letzter ? 'Tour beenden' : 'Gesehen, weiter'),
     weiter: () => {
@@ -226,7 +233,7 @@ export function tourLeiste(ziel: Ort | null): { text: string; knopf: string; wei
   };
 }
 export const tourSchilder = (): Schild[] => (tour?.halte ?? []).map((h, i) => ({
-  ort: h[0].id, klasse: i < tour!.nr ? 'halt gesehen' : 'halt', text: String(i + 1), ansage: t('Halt {0}: {1}', i + 1, haltName(h)),
+  ort: h[0].id, klasse: i < tour!.nr ? 'halt gesehen' : 'halt', zeichen: h[0].zeichen ?? ZEICHEN[h[0].id], bild: BILDER[h[0].id], text: String(i + 1), ansage: t('Halt {0}: {1}', i + 1, haltName(h)),
   klick: () => { tour!.nr = i; sichere(); u.waehleZiel(h[0]); },
 }));
 

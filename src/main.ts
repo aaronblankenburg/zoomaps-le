@@ -119,7 +119,7 @@ function aktualisiere(einpassen = true) {
 
   const tour = tourLeiste(ziel);
   $('tour').hidden = !tour;
-  if (tour) { $('tour').firstElementChild!.textContent = tour.text; $('tour-weiter').textContent = tour.knopf; $('tour-weiter').onclick = tour.weiter; }
+  if (tour) { $('tour').firstElementChild!.replaceChildren(tour.bild, tour.text); $('tour-weiter').textContent = tour.knopf; $('tour-weiter').onclick = tour.weiter; }
   karte?.zeigeSchilder('tour', tourSchilder());
   frischeAuf();
 }
