@@ -1,4 +1,51 @@
 {
  "type": "FeatureCollection",
- "features": []
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "aktion": "aendern",
+    "gesperrt": false,
+    "hinweis": "Brücke zur Arche: für Besucher offen, Freigabe durch Projektinhaber",
+    "osm": "way/105928464",
+    "datum": "2026-12-26"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      12.3688903,
+      51.3503048
+     ],
+     [
+      12.3690473,
+      51.3502196
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "aktion": "aendern",
+    "gesperrt": false,
+    "hinweis": "Anschluss der Brücke zur Arche: für Besucher offen, Freigabe durch Projektinhaber",
+    "osm": "way/480367804",
+    "datum": "2026-12-26"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      12.3690473,
+      51.3502196
+     ],
+     [
+      12.3690679,
+      51.3502121
+     ]
+    ]
+   }
+  }
+ ]
 }

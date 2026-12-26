@@ -2,7 +2,7 @@
 // Phase 1: wertet die abgelegten OSM-Rohdaten aus (ohne Netz) und schreibt
 //   data/REPORT.md, data/osm/zoo.geojson und vorschau/index.html
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { haversine, imRing, projiziere, schnitt, zuMeter } from './lib/geo.mjs';
+import { haversine, imRing, projiziere, schnitt, zuMeter } from '../src/lib/geo.ts';
 import { ladeOsm, punkt, ringe } from './lib/osm.mjs';
 import { ladeWege } from './lib/wege.mjs';
 

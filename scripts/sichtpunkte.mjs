@@ -4,7 +4,7 @@
 // Tiere neu berechnet, bei denen noch kein einziger Sichtpunkt geprüft ist.
 import { readFile, writeFile } from 'node:fs/promises';
 import { GONDWANALAND, EINGANG, begehbar, naechsteKante } from './lib/graph.mjs';
-import { haversine, imRing, projiziere, schnitt } from './lib/geo.mjs';
+import { haversine, imRing, projiziere, schnitt } from '../src/lib/geo.ts';
 import { ladeOsm, punkt, ringe } from './lib/osm.mjs';
 
 const NEU = process.argv.includes('--neu');

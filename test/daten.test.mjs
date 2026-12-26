@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { haversine, imRing } from '../scripts/lib/geo.mjs';
+import { haversine, imRing } from '../src/lib/geo.ts';
 import { GONDWANALAND, begehbar, naechsteKante } from '../scripts/lib/graph.mjs';
 import { ladeOsm, punkt } from '../scripts/lib/osm.mjs';
 

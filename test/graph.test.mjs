@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { haversine } from '../scripts/lib/geo.mjs';
+import { haversine } from '../src/lib/geo.ts';
 import { attribute, baueGraph, begehbar, querverbindungen } from '../scripts/lib/graph.mjs';
 
 const P = (x, y) => [12.37 + x / 69450, 51.35 + y / 111195]; // etwa Meter

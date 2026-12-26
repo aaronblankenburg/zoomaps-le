@@ -1,4 +1,4 @@
-import { haversine, imRing, projiziere, schnitt } from './geo.mjs';
+import { haversine, imRing, projiziere, schnitt } from '../../src/lib/geo.ts';
 
 export const EINGANG = 2419480991; // entrance=main am Haupteingang
 export const AUSGANG = 3983731742; // Drehkreuz exit=yes

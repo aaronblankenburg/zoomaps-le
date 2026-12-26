@@ -1,4 +1,4 @@
-import { haversine, schneideZu } from './geo.mjs';
+import { haversine, schneideZu } from '../../src/lib/geo.ts';
 import { einstufung, punkt, ringe } from './osm.mjs';
 
 /** Alle Wege, auf das Zoogelände (tourism=zoo) zugeschnitten. */

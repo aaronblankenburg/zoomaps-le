@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { haversine, projiziere, schneideZu, schnitt } from '../scripts/lib/geo.mjs';
+import { haversine, projiziere, schneideZu, schnitt } from '../src/lib/geo.ts';
 import { einstufung, ladeOsm, punkt, ringe } from '../scripts/lib/osm.mjs';
 
 const nah = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} ≉ ${b}`);

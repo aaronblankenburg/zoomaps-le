@@ -5,13 +5,27 @@
   "description": "Inoffizielle Fußgänger-Navigation für den Zoo Leipzig",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
     "osm:holen": "node scripts/fetch-osm.mjs",
     "graph": "node scripts/graph.mjs",
     "sichtpunkte": "node scripts/sichtpunkte.mjs",
     "korrektur": "node scripts/korrektur.mjs",
     "bericht": "node scripts/analyse.mjs",
+    "karte": "node scripts/karte.mjs",
+    "daten": "node scripts/graph.mjs && node scripts/sichtpunkte.mjs && node scripts/karte.mjs && node scripts/analyse.mjs",
     "test": "node --test"
+  },
+  "dependencies": {
+    "maplibre-gl": "^6.23.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   }
 }
