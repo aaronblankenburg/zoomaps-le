@@ -8,6 +8,7 @@ import { aufKante, finde, gehminuten, type Lage } from './lib/route.ts';
 import { beurteile, type Position } from './lib/standort.ts';
 import { suche } from './lib/suche.ts';
 import type { Kartenansicht } from './karte.ts';
+import { BILDER } from './bilder.ts';
 import { WELTEN, ZEICHEN } from './welten.ts';
 import { starteOffline } from './offline.ts';
 
@@ -153,7 +154,7 @@ function zeigeTreffer(nur?: Ort[]) {
     s.textContent = name; k.textContent = zusatz;
     const z = document.createElement('i');
     z.setAttribute('aria-hidden', 'true');
-    if (w && w !== 'gps') { z.dataset.zeichen = w.zeichen ?? ZEICHEN[w.id] ?? ''; z.style.setProperty('--welt', WELTEN[w.bereich].satt); }
+    if (w && w !== 'gps') { z.dataset.zeichen = w.zeichen ?? ZEICHEN[w.id] ?? ''; z.style.setProperty('--welt', WELTEN[w.bereich].satt); if (BILDER[w.id]) { z.dataset.bild = ''; z.style.setProperty('--bild', `url("${BILDER[w.id]}")`); } }
     b.append(z, s, k);
     b.onclick = () => { dialog.close(); waehle(seite, w); };
     li.append(b);

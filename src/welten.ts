@@ -24,8 +24,8 @@ export const ARTEN: Record<string, { bereich: string; zeichen: string }> = {
 };
 
 /**
- * Bildzeichen aus der Emoji-Schrift des Geräts, keine eigenen oder fremden Grafiken.
- * Tiere ohne passendes Emoji fehlen hier absichtlich und bekommen einen Farbpunkt.
+ * Bildzeichen aus der Emoji-Schrift des Geräts.
+ * Tiere ohne passendes Emoji haben ein eigenes Bild in src/tierbilder/, siehe bilder.ts.
  */
 export const ZEICHEN: Record<string, string> = {
   haupteingang: '🎟️', ausgang: '🚪', gondwanaland: '🌴',

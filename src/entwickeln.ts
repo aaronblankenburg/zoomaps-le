@@ -5,6 +5,7 @@ import einrichtungenJson from '../data/einrichtungen.json';
 import karteJson from '../data/karte.json';
 import tiereJson from '../data/tiere.json';
 import { haversine, type Punkt } from './lib/geo.ts';
+import { BILDER } from './bilder.ts';
 import { ARTEN, WELTEN, ZEICHEN } from './welten.ts';
 import './entwickeln.css';
 
@@ -132,7 +133,7 @@ export function starteBearbeitung(map: Karte) {
     if (t.id === 'gondwanaland') return;
     const orte = t.orte ?? ausKarte(t.id);
     marken.set(t.id, orte.map((s, i) => {
-      const m = marke(t.art ? 'ort-marke eckig' : 'ort-marke', t.art ? ARTEN[t.art].zeichen : ZEICHEN[t.id] ?? '●', t.name, s, () => waehle(t.id), (x, von) => {
+      const m = marke(t.art ? 'ort-marke eckig' : 'ort-marke', t.art ? ARTEN[t.art].zeichen : BILDER[t.id] ? '' : ZEICHEN[t.id] ?? '●', t.name, s, () => waehle(t.id), (x, von) => {
         waehle(t.id);
         const neu = orte.map((o, j) => (j === i ? stelle(x) : o));
         const a: Aenderung = { orte: neu };
@@ -143,6 +144,7 @@ export function starteBearbeitung(map: Karte) {
         }
         sichern(a);
       });
+      if (BILDER[t.id]) m.getElement().style.background = `#fff url("${BILDER[t.id]}") center / 78% no-repeat`;
       m.getElement().dataset.id = t.id;
       m.getElement().dataset.name = t.name;
       m.getElement().style.setProperty('--welt', WELTEN[t.bereich].satt);

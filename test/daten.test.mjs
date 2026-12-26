@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { haversine, imRing } from '../src/lib/geo.ts';
 import { aufKante, finde } from '../src/lib/route.ts';
 import { GONDWANALAND, begehbar, naechsteKante } from '../scripts/lib/graph.mjs';
 import { ladeOsm, punkt } from '../scripts/lib/osm.mjs';
 import { slug } from '../scripts/lib/slug.mjs';
 import { imZoo } from '../scripts/lib/tiere.mjs';
-import { ARTEN } from '../src/welten.ts';
+import { ARTEN, ZEICHEN } from '../src/welten.ts';
 
 const lies = async (p) => JSON.parse(await readFile(new URL(`../data/${p}`, import.meta.url), 'utf8'));
 const graph = await lies('graph.json');
@@ -87,4 +87,10 @@ test('In Gondwanaland navigieren: vom Haupteingang hin, untereinander und zum Au
     assert.ok(finde(graph, l, aus), `${id} → Ausgang`);
     for (const [id2, l2] of innen) assert.ok(finde(graph, l, l2), `${id} → ${id2}`);
   }
+});
+
+test('Jedes Tier hat ein Emoji oder ein eigenes Bild, kein Bild ist überzählig', async () => {
+  const bilder = (await readdir(new URL('../src/tierbilder', import.meta.url))).map((d) => d.replace('.svg', ''));
+  assert.deepEqual(tiere.filter((t) => !ZEICHEN[t.id] && !bilder.includes(t.id)).map((t) => t.id), []);
+  assert.deepEqual(bilder.filter((id) => !tiere.some((t) => t.id === id)), []);
 });

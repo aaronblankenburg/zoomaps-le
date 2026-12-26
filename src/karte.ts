@@ -4,6 +4,7 @@ import type { Feature, FeatureCollection } from 'geojson';
 import { einrichtungsKarte, karte as daten } from './daten.ts';
 import type { Punkt } from './lib/geo.ts';
 import { kreis, type Position } from './lib/standort.ts';
+import { BILDER } from './bilder.ts';
 import { ARTEN, WELTEN, ZEICHEN } from './welten.ts';
 
 // Der Quellenhinweis steht fest im HTML, damit er auch ohne Karte sichtbar bleibt.
@@ -16,13 +17,21 @@ const breite = (a: number, b: number) => ['interpolate', ['exponential', 2], ['z
 
 const welt = (ton: 'hell' | 'satt', sonst: string) => ['match', ['get', 'bereich'], ...Object.entries(WELTEN).flatMap(([k, v]) => [k, v[ton]]), sonst] as never;
 
+// Vor der Karte laden, die Abzeichen werden daraus gezeichnet. Fehlt eines, bleibt der Farbpunkt.
+const geladen = new Map(await Promise.all(Object.entries(BILDER).map(async ([id, quelle]): Promise<[string, HTMLImageElement | undefined]> => {
+  const b = new Image();
+  b.src = quelle;
+  return [id, await b.decode().then(() => b, () => undefined)];
+})));
+const zeichenVon = (id: string) => geladen.get(id) ?? ZEICHEN[id];
+
 const bilder = new Map<string, ImageData>();
 for (const { features } of [daten.flaechen, daten.punkte]) for (const { properties: p } of features) {
   if (!p?.tiere) continue;
   // Bei mehreren Tieren zeigt das Abzeichen das erste, für das es ein Zeichen gibt.
-  const id = (p.tiere as string[]).find((t) => ZEICHEN[t]);
+  const id = (p.tiere as string[]).find(zeichenVon);
   p.bild = id ?? `punkt-${p.bereich}`;
-  if (!bilder.has(p.bild)) bilder.set(p.bild, abzeichen(id && ZEICHEN[id], WELTEN[p.bereich].satt));
+  if (!bilder.has(p.bild)) bilder.set(p.bild, abzeichen(id && zeichenVon(id), WELTEN[p.bereich].satt));
 }
 
 for (const [art, { bereich, zeichen }] of Object.entries(ARTEN)) bilder.set(`art-${art}`, abzeichen(zeichen, WELTEN[bereich].satt, true));
@@ -83,8 +92,8 @@ const stil: StyleSpecification = {
   ],
 };
 
-/** Abzeichen mit dem Emoji des Geräts, rund für Tiere, eckig für Einrichtungen. Ohne Emoji ein kleiner Farbpunkt. */
-function abzeichen(zeichen: string | undefined, farbe: string, eckig = false): ImageData {
+/** Abzeichen mit Bild oder Emoji des Geräts, rund für Tiere, eckig für Einrichtungen. Ohne beides ein kleiner Farbpunkt. */
+function abzeichen(zeichen: string | HTMLImageElement | undefined, farbe: string, eckig = false): ImageData {
   const g = zeichen ? 84 : 36, c = document.createElement('canvas');
   c.width = c.height = g;
   const x = c.getContext('2d')!;
@@ -95,7 +104,8 @@ function abzeichen(zeichen: string | undefined, farbe: string, eckig = false): I
   x.lineWidth = 6;
   x.strokeStyle = zeichen ? farbe : '#fffaf0';
   x.stroke();
-  if (zeichen) {
+  if (zeichen instanceof HTMLImageElement) x.drawImage(zeichen, 13, 13, g - 26, g - 26);
+  else if (zeichen) {
     x.font = '46px sans-serif';
     x.textAlign = 'center';
     x.textBaseline = 'middle';
@@ -169,6 +179,6 @@ export class Kartenansicht {
     const b = punkte.length ? punkte.reduce((x, p) => x.extend(p), new LngLatBounds()) : this.grenzen;
     const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Erst nach dem Layout: das Bedienfeld kann gerade seine Höhe geändert haben.
-    requestAnimationFrame(() => { this.map.resize(); this.map.fitBounds(b, { padding: punkte.length ? { top: 105, bottom: 40, left: 40, right: 40 } : 12, maxZoom: 18.5, animate: !ruhig, duration: 600 }); });
+    requestAnimationFrame(() => { this.map.resize(); this.map.fitBounds(b, { padding: punkte.length ? { top: 105, bottom: 40, left: 80, right: 40 } : 12, maxZoom: 18.5, animate: !ruhig, duration: 600 }); });
   }
 }
