@@ -63,8 +63,10 @@ const stil: StyleSpecification = {
     { id: 'baustelle', type: 'fill', source: 'flaechen', filter: ['==', ['get', 'art'], 'baustelle'], paint: { 'fill-color': '#d9cdb8' } },
     { id: 'baustelle-rand', type: 'line', source: 'flaechen', filter: ['==', ['get', 'art'], 'baustelle'], paint: { 'line-color': '#c65a00', 'line-width': 2.5, 'line-dasharray': [2, 1.5] } },
     { id: 'gebaeude', type: 'fill', source: 'flaechen', filter: ['==', ['get', 'art'], 'gebaeude'], paint: { 'fill-color': welt('hell', '#cdbda6'), 'fill-outline-color': '#806a50' } },
-    { id: 'platz', type: 'fill', source: 'flaechen', filter: ['==', ['get', 'art'], 'platz'], paint: { 'fill-color': '#fffdf7', 'fill-outline-color': '#a58d6c' } },
+    // Plätze gehören zum Weg: Ihr Rand liegt unter allen Wegen, ihre Fläche über den Wegrändern. So geht beides ineinander über.
+    { id: 'platz-rand', type: 'line', source: 'flaechen', filter: ['==', ['get', 'art'], 'platz'], layout: { 'line-join': 'round' }, paint: { 'line-color': '#a58d6c', 'line-width': breite(1.2, 5) } },
     { id: 'weg-rand', type: 'line', source: 'wege', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#a58d6c', 'line-width': breite(3.2, 28) } },
+    { id: 'platz', type: 'fill', source: 'flaechen', filter: ['==', ['get', 'art'], 'platz'], paint: { 'fill-color': '#fffdf7' } },
     { id: 'weg', type: 'line', source: 'wege', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fffdf7', 'line-width': breite(2, 23) } },
     { id: 'treppe', type: 'line', source: 'wege', filter: ['get', 'treppe'], paint: { 'line-color': '#6b5538', 'line-width': breite(2, 23), 'line-dasharray': [0.15, 0.15] } },
     // Nur in der Ich-Perspektive. Echte Höhen gibt es in den Daten nicht, alle Gebäude sind gleich hoch.
@@ -127,7 +129,7 @@ const KONTRAST: [ebene: string, eigenschaft: string, wert: unknown][] = [
   ['grund', 'background-color', '#bdbdbd'], ['gelaende', 'fill-color', '#e6e6e6'], ['gehege', 'fill-color', '#fff'],
   ['gehege-rand', 'line-color', '#000'], ['gehege-rand', 'line-opacity', 1], ['wasser', 'fill-color', '#9fd0ff'], ['wasser', 'fill-outline-color', '#000'],
   ['gebaeude', 'fill-color', '#c4c4c4'], ['gebaeude', 'fill-outline-color', '#000'], ['gebaeude-hoch', 'fill-extrusion-color', '#c4c4c4'], ['weg-rand', 'line-color', '#000'], ['weg', 'line-color', '#fff'],
-  ['platz', 'fill-outline-color', '#000'], ['treppe', 'line-color', '#000'], ['route', 'line-color', '#0033cc'], ['route-rand', 'line-color', '#000'], ['zubringer', 'line-color', '#0033cc'],
+  ['platz', 'fill-color', '#fff'], ['platz-rand', 'line-color', '#000'], ['treppe', 'line-color', '#000'], ['route', 'line-color', '#0033cc'], ['route-rand', 'line-color', '#000'], ['zubringer', 'line-color', '#0033cc'],
   ...['tiere-punkte', 'tiere-flaechen', 'orte-nah', 'orte-an'].flatMap((e): [string, string, unknown][] => [[e, 'text-color', '#000'], [e, 'text-halo-color', '#fff'], [e, 'text-halo-width', 2.5]]),
 ];
 

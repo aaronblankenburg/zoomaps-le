@@ -62,6 +62,8 @@ Verschobene Punkte tragen `hand: true`. `npm run sichtpunkte -- --neu` rechnet n
 
 **Tour mit Terminen** (`src/lib/ablauf.ts`): 15 Minuten je Fütterung oder Kommentierung, 10 Minuten für jeden anderen Halt (Annahme), 3 Minuten Puffer vor jedem Termin.
 
+**Plätze** (`scripts/lib/graph.mjs`, `src/lib/platz.ts`): Über Flächen, die in OSM als Platz eingetragen sind, führen unsichtbare Querkanten zwischen allen Zugängen und einspringenden Ecken, die sich sehen. Vorspringende Ecken braucht kein kürzester Weg. Standort und Sichtpunkte auf einem Platz sind zur Laufzeit direkt mit jeder sichtbaren Ecke verbunden. Keine Linie verlässt den Platz oder schneidet Gebäude, Wasser oder Gehege.
+
 **Blickpunkte einer Tour** (`src/lib/tour.ts`): Hat ein Gehege mehrere Sichtpunkte, zählt der, mit dem die ganze restliche Strecke am kürzesten ist, nicht der nächste. Unterwegs wird das vom jeweiligen Standort aus neu gerechnet. Ein einzelnes Ziel ohne Tour führt weiter zum nächsten Sichtpunkt.
 
 **Zustand:** Start, Ziel, Tour, eingeblendete Orte und Kartenausschnitt gelten für einen Tag (`src/lib/speicher.ts`, `src/lib/tag.ts`), nach Zooschluss Geplantes für den nächsten. Der Standort selbst wird nie gespeichert.

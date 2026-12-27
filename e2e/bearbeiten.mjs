@@ -97,6 +97,24 @@ test('Orte bearbeiten', async (t) => {
     assert.deepEqual((await lies('koala')).sichtpunkte, neu.sichtpunkte);
   });
 
+  await t.test('Sichtpunkte hinzufügen, egal welcher markiert ist', async () => {
+    const vorher = await lies('koala'), n = vorher.sichtpunkte.length;
+    await waehle('koala');
+    for (let i = 1; i <= 3; i++) {
+      // Immer der erste ist markiert, und die Karte bleibt stehen.
+      await b.js("document.getElementById('orte-meldung').textContent = ''; document.querySelector('.sicht-marke').click()");
+      await b.klick('orte-dazu');
+      await fertig();
+      const { sichtpunkte: s } = await lies('koala');
+      assert.equal(s.length, n + i);
+      assert.deepEqual(s.slice(0, n), vorher.sichtpunkte);
+      assert.ok(s.every((x, j) => s.every((y, k) => j === k || haversine([x.lon, x.lat], [y.lon, y.lat]) >= 3.5)));
+      assert.equal(await b.js("document.querySelector('.sicht-marke.gewaehlt').dataset.text"), String(n + i));
+    }
+    for (let i = 3; i > 0; i--) { await b.js("document.getElementById('orte-meldung').textContent = ''"); await b.klick('orte-zurueck'); await fertig(); }
+    assert.deepEqual(await lies('koala'), vorher);
+  });
+
   await t.test('Orte einblenden und ziehen', async () => {
     const sichtbar = () => b.js("[...document.querySelectorAll('.ort-marke.eckig')].filter((x) => !x.hidden).length");
     await waehle('koala');

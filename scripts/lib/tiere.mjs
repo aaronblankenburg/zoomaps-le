@@ -40,7 +40,7 @@ export function wegfinder(osm, graph) {
     const b = naechsteKante(graph, p, (k) => (innen ? drinnen : draussen)(k) && !k.treppe && eben.has(k.von) && eben.has(k.nach));
     return b.abstand <= 30 ? b : einrasten(p, innen);
   };
-  return { draussen, naechster, einrasten };
+  return { draussen, naechster, einrasten, innen: inHalle };
 }
 
 /** Mit 60 m Spielraum: Kongresshalle, Palmensaal und Zooshop liegen am Rand oder knapp außerhalb der OSM-Fläche. */
@@ -48,9 +48,18 @@ export const imZoo = (p, grenze) => imRing(p, grenze) || grenze.some((q, i) => i
 
 const alsPunkt = (p, rest) => ({ lat: +p[1].toFixed(6), lon: +p[0].toFixed(6), ...rest });
 
+/** Platz für einen zusätzlichen Sichtpunkt: möglichst nah an p, aber nicht auf einem vorhandenen, sonst fiele er als doppelt weg. */
+function freierPlatz(p, andere, wege) {
+  for (let r = 0; r <= 60; r += 4) for (let i = 0; i < (r ? 8 : 1); i++) {
+    const w = (i * Math.PI) / 4, q = wege.einrasten([p[0] + (r * Math.sin(w)) / 69450, p[1] + (r * Math.cos(w)) / 111195], wege.innen(p)).punkt;
+    if (andere.every((a) => haversine(q, [a.lon, a.lat]) >= 4)) return q;
+  }
+  throw new Error('Hier ist kein Platz für einen weiteren Sichtpunkt. Bitte die Karte verschieben.');
+}
+
 /**
  * Änderung aus dem Bearbeitungsmodus. a: { id, orte?, sichtpunkte?, geprueft?, zurueck? }
- * Punkte sind { lat, lon, geprueft, hand?, neu?, vorschlag? }; neu = gerade verschoben.
+ * Punkte sind { lat, lon, geprueft, hand?, neu?, vorschlag? }; neu = gerade verschoben, dazu = mit „+ Sichtpunkt“ angelegt.
  */
 export function aendere(t, a, { grenze, wege }) {
   const pruefe = (l) => {
@@ -76,7 +85,7 @@ export function aendere(t, a, { grenze, wege }) {
     // Verschobene Punkte rasten auf dem nächsten offenen Weg ein, sonst gäbe es keine Route dorthin.
     s = pruefe(a.sichtpunkte).map((x) => {
       const p = [x.lon, x.lat];
-      return fertig(x, x.neu ? (x.vorschlag ? wege.naechster(p, t.hinweis.includes(HALLE) || undefined) : wege.einrasten(p)).punkt : p);
+      return fertig(x, x.dazu ? freierPlatz(p, a.sichtpunkte.filter((y) => y !== x), wege) : x.neu ? (x.vorschlag ? wege.naechster(p, t.hinweis.includes(HALLE) || undefined) : wege.einrasten(p)).punkt : p);
     }).filter((x, i, l) => l.findIndex((y) => haversine([x.lon, x.lat], [y.lon, y.lat]) < 1) === i);
   }
   if (typeof a.geprueft === 'boolean') [o, s] = [o, s].map((l) => l?.map((x) => ({ ...x, geprueft: a.geprueft })));

@@ -22,7 +22,7 @@ const zeilen = (o) => o.map((x) => ' ' + JSON.stringify(x)).join(',\n');
 const kopf = { quelle: '© OpenStreetMap-Mitwirkende, ODbL 1.0', osm_stand: osm.stand, eingang: String(EINGANG), ausgang: String(AUSGANG) };
 const knoten = Object.entries(graph.knoten).map(([id, p]) => ` ${JSON.stringify(id)}:${JSON.stringify(p)}`).join(',\n');
 await writeFile(new URL('../data/graph.json', import.meta.url),
-  `{"meta":${JSON.stringify(kopf)},\n"knoten":{\n${knoten}\n},\n"kanten":[\n${zeilen(graph.kanten)}\n]}\n`);
+  `{"meta":${JSON.stringify(kopf)},\n"knoten":{\n${knoten}\n},\n"plaetze":[\n${zeilen(graph.plaetze)}\n],\n"kanten":[\n${zeilen(graph.kanten)}\n]}\n`);
 
 const m = (f) => Math.round(graph.kanten.filter(f).reduce((x, k) => x + k.laenge, 0));
 console.log(`${Object.keys(graph.knoten).length} Knoten, ${graph.kanten.length} Kanten; offen ${m((k) => !k.gesperrt)} m, ` +

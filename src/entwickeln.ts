@@ -9,7 +9,7 @@ import { BILDER } from './bilder.ts';
 import { ARTEN, WELTEN, ZEICHEN } from './welten.ts';
 import './entwickeln.css';
 
-interface Stelle { lat: number; lon: number; geprueft: boolean; hand?: boolean; neu?: boolean; vorschlag?: boolean }
+interface Stelle { lat: number; lon: number; geprueft: boolean; hand?: boolean; neu?: boolean; dazu?: boolean; vorschlag?: boolean }
 interface Tier { id: string; name: string; bereich: string; hinweis: string; art?: string; orte?: Stelle[]; sichtpunkte: Stelle[] }
 type Aenderung = { orte?: Stelle[]; sichtpunkte?: Stelle[]; geprueft?: boolean; zurueck?: Pick<Tier, 'hinweis' | 'orte' | 'sichtpunkte'> };
 
@@ -21,7 +21,7 @@ const NEU_AB_EINRICHTUNG_M = 3;
 // Offene Luftbilder des Landes Sachsen, 20 cm je Bildpunkt. Nutzung und Ableiten erlaubt mit Quellenangabe.
 const LUFTBILD = 'https://geodienste.sachsen.de/wms_geosn_dop-rgb/guest?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=sn_dop_020&STYLES=&SRS=EPSG:3857&BBOX={bbox-epsg-3857}&WIDTH=512&HEIGHT=512&FORMAT=image/jpeg';
 /** Flächen, die über dem Luftbild lägen. */
-const FLAECHEN = ['wasser', 'baustelle', 'gebaeude', 'platz'];
+const FLAECHEN = ['wasser', 'baustelle', 'gebaeude', 'platz', 'platz-rand'];
 const punkt = (s: Stelle): Punkt => [s.lon, s.lat];
 const stelle = (m: Marker): Stelle => { const { lng, lat } = m.getLngLat(); return { lat, lon: lng, geprueft: false, neu: true }; };
 
@@ -92,7 +92,9 @@ export function starteBearbeitung(map: Karte) {
   const knopf = (id: string, text: string, tu: () => void) => { const b = el('button', id, text); b.type = 'button'; b.onclick = tu; return b; };
   const dazu = knopf('orte-dazu', '+ Sichtpunkt', () => {
     const c = map.getCenter();
-    sichern({ sichtpunkte: [...tier!.sichtpunkte, { lat: c.lat, lon: c.lng, geprueft: false, neu: true }] });
+    // Der neue ist danach markiert und lässt sich gleich ziehen.
+    nr = tier!.sichtpunkte.length;
+    sichern({ sichtpunkte: [...tier!.sichtpunkte, { lat: c.lat, lon: c.lng, geprueft: false, neu: true, dazu: true }] });
   });
   const weg = knopf('orte-weg', '− Sichtpunkt', () => { sichern({ sichtpunkte: tier!.sichtpunkte.filter((_, i) => i !== nr) }); });
   const zurueck = knopf('orte-zurueck', 'Rückgängig', () => {

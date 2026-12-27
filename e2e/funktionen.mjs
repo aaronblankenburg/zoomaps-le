@@ -105,6 +105,8 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 240_000 }, 
     // Lage einer Marke in der Gesamtansicht ab der Kartenmitte. Die Leiste darunter ist je nach Text verschieden hoch.
     const lage = async (m) => {
       const wo = () => b.js(`(() => { const r = document.querySelector('.marke.${m}').getBoundingClientRect(); return [r.x + r.width / 2, ${m === 'ziel' ? 'r.bottom' : 'r.y + r.height / 2'} - document.getElementById('karte').offsetHeight / 2]; })()`);
+      // Auch wenn der Knopf verborgen ist: Eine lange Route zeigt fast den ganzen Zoo, aber in anderer Größe.
+      await b.klick('uebersicht');
       // Erst wenn die Gesamtansicht erreicht ist und die Karte steht.
       for (let i = 0, alt = '', ruhig = 0; i < 80 && ruhig < 4; i++) {
         if (!await b.js("document.getElementById('uebersicht').hidden")) await b.klick('uebersicht');

@@ -1,4 +1,5 @@
 import { haversine, projiziere, type Punkt } from './geo.ts';
+import { aufPlatz, sichtfrei, type Platz } from './platz.ts';
 
 export interface Kante {
   id: string;
@@ -14,11 +15,14 @@ export interface Kante {
   /** Fehlt er, gilt der Weg als fest. */
   belag?: 'fest' | 'kies' | 'rau' | 'ungeeignet' | 'unbekannt';
   geometrie: Punkt[];
+  /** Nummer des Platzes, auf dem die Kante liegt. */
+  platz?: number;
 }
-export interface Graph { knoten: Record<string, Punkt>; kanten: Kante[] }
+export interface Graph { knoten: Record<string, Punkt>; kanten: Kante[]; plaetze?: Platz[] }
 
-/** Lage auf einer Kante: `m` Meter ab `von`, `abstand` Meter neben dem Weg. */
-export interface Lage { kante: Kante; m: number; punkt: Punkt; abstand: number }
+/** Lage auf einer Kante: `m` Meter ab `von`, `abstand` Meter neben dem Weg.
+ * platz: Dort geht es außerdem geradeaus zu jeder sichtbaren Ecke. Mitten darauf (drin) spielt die Kante keine Rolle. */
+export interface Lage { kante: Kante; m: number; punkt: Punkt; abstand: number; platz?: { platz: Platz; strahlen: Kante[]; drin: boolean } }
 export interface Route { meter: number; geometrie: Punkt[]; treppen: number; rau: number; unbekannt: number; start: number; ziel: number }
 /** rollen: für Rollstuhl und Kinderwagen. Keine Treppen und Hängebrücken, unebene Wege nur, wenn es kaum anders geht. */
 export interface Optionen { rollen?: boolean }
@@ -49,8 +53,19 @@ export function aufKante(graph: Graph, p: Punkt, o: Optionen & { max: number; in
       bis += stueck;
     }
   }
-  return beste;
+  const platz = beste?.kante.platz === undefined ? undefined : graph.plaetze?.[beste.kante.platz];
+  if (!beste || !platz) return beste;
+  const drin = aufPlatz(p, platz), ort = drin ? p : beste.punkt, { kante } = beste;
+  const strahlen = platz.knoten.filter((k) => sichtfrei(ort, graph.knoten[k], platz)).map((k) => gerade(kante, ort, graph.knoten[k], k));
+  if (!strahlen.length) return beste;
+  return { ...beste, ...(drin ? { punkt: p, abstand: 0 } : {}), platz: { platz, strahlen, drin } };
 }
+
+/** Gerade Strecke über einen Platz, mit dem Belag der Kante daneben. */
+const gerade = (k: Kante, a: Punkt, b: Punkt, nach = ''): Kante => ({ ...k, id: 'platz', von: '', nach, laenge: haversine(a, b), einbahn: 0, treppe: false, geometrie: [a, b] });
+/** Direkt von Lage zu Lage auf demselben Platz. */
+const direkt = (s: Lage, z: Lage): Kante | null =>
+  s.platz && z.platz && s.platz.platz === z.platz.platz && sichtfrei(s.punkt, z.punkt, s.platz.platz) ? gerade(s.kante, s.punkt, z.punkt) : null;
 
 /** Geometrie einer Kante zwischen zwei Lagen, bei bis < ab in Gegenrichtung. */
 function ausschnitt(k: Kante, ab: number, bis: number): Punkt[] {
@@ -130,19 +145,27 @@ export function finde(graph: Graph, starts: Lage[], ziele: Lage[], o: Optionen =
   starts.forEach((s, i) => {
     if (!benutzbar(s.kante, o)) return;
     const k = s.kante, f = faktor(k, o);
-    if (vor(k)) besser(k.nach, s.abstand + (k.laenge - s.m) * f, { kante: k, ab: s.m, bis: k.laenge, vorher: null, start: i });
-    if (zurueck(k)) besser(k.von, s.abstand + s.m * f, { kante: k, ab: s.m, bis: 0, vorher: null, start: i });
+    if (!s.platz?.drin) {
+      if (vor(k)) besser(k.nach, s.abstand + (k.laenge - s.m) * f, { kante: k, ab: s.m, bis: k.laenge, vorher: null, start: i });
+      if (zurueck(k)) besser(k.von, s.abstand + s.m * f, { kante: k, ab: s.m, bis: 0, vorher: null, start: i });
+    }
+    for (const g of s.platz?.strahlen ?? []) besser(g.nach, s.abstand + g.laenge * f, { kante: g, ab: 0, bis: g.laenge, vorher: null, start: i });
     // Start und Ziel auf derselben Kante: direkt, sofern die Richtung erlaubt ist.
     ziele.forEach((z, j) => {
+      const g = benutzbar(z.kante, o) ? direkt(s, z) : null;
+      if (g) fertig(s.abstand + g.laenge * f + z.abstand, { kante: g, ab: 0, bis: g.laenge, vorher: null, start: i }, j);
+      if (s.platz?.drin || z.platz?.drin) return;
       if (z.kante !== k || !(z.m >= s.m ? vor(k) || z.m === s.m : zurueck(k))) return;
       fertig(s.abstand + Math.abs(z.m - s.m) * f + z.abstand, { kante: k, ab: s.m, bis: z.m, vorher: null, start: i }, j);
     });
   });
 
-  const enden = new Map<string, { z: Lage; j: number; ab: number }[]>();
+  const enden = new Map<string, { z: Lage; j: number; ab: number; bis: number; kante: Kante }[]>();
   ziele.forEach((z, j) => {
     if (!benutzbar(z.kante, o)) return;
-    const merke = (n: string, ab: number) => enden.set(n, [...(enden.get(n) ?? []), { z, j, ab }]);
+    const merke = (n: string, ab: number, bis = z.m, kante = z.kante) => enden.set(n, [...(enden.get(n) ?? []), { z, j, ab, bis, kante }]);
+    for (const g of z.platz?.strahlen ?? []) merke(g.nach, g.laenge, 0, g);
+    if (z.platz?.drin) return;
     if (vor(z.kante)) merke(z.kante.von, 0);
     if (zurueck(z.kante)) merke(z.kante.nach, z.kante.laenge);
   });
@@ -152,8 +175,8 @@ export function finde(graph: Graph, starts: Lage[], ziele: Lage[], o: Optionen =
     if (d > dist.get(n)!) continue;
     if (best && d >= (best as { d: number }).d) break;
     const start = her.get(n)!.start;
-    for (const { z, j, ab } of enden.get(n) ?? []) {
-      fertig(d + Math.abs(z.m - ab) * faktor(z.kante, o) + z.abstand, { kante: z.kante, ab, bis: z.m, vorher: n, start }, j);
+    for (const { z, j, ab, bis, kante } of enden.get(n) ?? []) {
+      fertig(d + Math.abs(bis - ab) * faktor(kante, o) + z.abstand, { kante, ab, bis, vorher: n, start }, j);
     }
     for (const { kante, nach } of nachbarn.get(n) ?? []) {
       const hin = nach === kante.nach && n === kante.von;
@@ -194,8 +217,10 @@ export function wegeAb(graph: Graph, s: Lage, o: Optionen = {}): (z: Lage) => Ab
     if (wert < (dist.get(n)?.wert ?? Infinity)) { dist.set(n, { wert, meter: von.meter + m }); offen.rein([wert, n]); }
   };
   const null_ = { wert: s.abstand, meter: s.abstand }, geht = benutzbar(s.kante, o);
-  if (geht && vor(s.kante)) besser(s.kante.nach, null_, s.kante, s.kante.laenge - s.m);
-  if (geht && zurueck(s.kante)) besser(s.kante.von, null_, s.kante, s.m);
+  const drin = !!s.platz?.drin;
+  if (geht) for (const g of s.platz?.strahlen ?? []) besser(g.nach, null_, g, g.laenge);
+  if (geht && !drin && vor(s.kante)) besser(s.kante.nach, null_, s.kante, s.kante.laenge - s.m);
+  if (geht && !drin && zurueck(s.kante)) besser(s.kante.von, null_, s.kante, s.m);
   while (!offen.leer) {
     const [d, n] = offen.raus(), da = dist.get(n)!;
     if (d <= da.wert) for (const [k, b] of nachbarn.get(n) ?? []) besser(b, da, k, k.laenge);
@@ -208,9 +233,13 @@ export function wegeAb(graph: Graph, s: Lage, o: Optionen = {}): (z: Lage) => Ab
       const wert = von ? von.wert + m * f + z.abstand : Infinity;
       if (von && wert < (best?.wert ?? Infinity)) best = { wert, meter: von.meter + m + z.abstand };
     };
+    for (const g of z.platz?.strahlen ?? []) nimm(dist.get(g.nach), g.laenge);
+    const g = direkt(s, z);
+    if (g) nimm(null_, g.laenge);
+    if (z.platz?.drin) return best;
     if (vor(k)) nimm(dist.get(k.von), z.m);
     if (zurueck(k)) nimm(dist.get(k.nach), k.laenge - z.m);
-    if (k === s.kante && (z.m === s.m || (z.m > s.m ? vor(k) : zurueck(k)))) nimm(null_, Math.abs(z.m - s.m));
+    if (k === s.kante && !drin && (z.m === s.m || (z.m > s.m ? vor(k) : zurueck(k)))) nimm(null_, Math.abs(z.m - s.m));
     return best;
   };
 }

@@ -1,4 +1,5 @@
-import { haversine, imRing, projiziere, schnitt } from '../../src/lib/geo.ts';
+import { haversine, imRing, projiziere, schnitt, zuMeter } from '../../src/lib/geo.ts';
+import { aufPlatz, sichtfrei } from '../../src/lib/platz.ts';
 
 export const EINGANG = 2419480991; // entrance=main am Haupteingang
 export const AUSGANG = 3983731742; // Drehkreuz exit=yes
@@ -58,54 +59,34 @@ function verknuepfe(v, w, name) {
   }
 }
 
-/** Kürzeste Wege über einen Platz: Sichtlinien zwischen den Ecken, die weder den Umriss noch ein Hindernis schneiden. */
-export function querverbindungen(ring, zugaenge, hindernisse = []) {
-  const ids = ring.slice(0, -1).map((r) => r.id);
-  const c = ring.map((r) => r.c);
-  const pos = new Map(ring.map((r) => [r.id, r.c]));
-  const schneidet = (p, q, linie) => linie.some((x, i) => {
-    if (!i) return false;
-    const t = schnitt(p, q, linie[i - 1], x), u = schnitt(linie[i - 1], x, p, q);
-    return t !== null && t > 1e-6 && t < 1 - 1e-6 && u > 1e-6 && u < 1 - 1e-6;
-  });
-  const frei = (p, q) => {
-    if (schneidet(p, q, c)) return false;
-    // Ecken liegen auf dem Umriss, deshalb mehrere Punkte der Strecke prüfen.
-    for (const f of [0.1, 0.3, 0.5, 0.7, 0.9]) {
-      const m = [p[0] + f * (q[0] - p[0]), p[1] + f * (q[1] - p[1])];
-      if (!imRing(m, c) || hindernisse.some((h) => imRing(m, h))) return false;
-    }
-    return !hindernisse.some((h) => schneidet(p, q, h));
-  };
-  const nachbarn = new Map(ids.map((i) => [i, new Map()]));
-  const setze = (a, b, umriss) => {
-    const m = haversine(pos.get(a), pos.get(b));
-    if (a === b || m < 0.01) return;
-    nachbarn.get(a).set(b, { m, umriss });
-    nachbarn.get(b).set(a, { m, umriss });
-  };
-  for (let i = 0; i < ids.length; i++) for (let j = i + 2; j < ids.length; j++) {
-    if (frei(pos.get(ids[i]), pos.get(ids[j]))) setze(ids[i], ids[j], false);
-  }
-  for (let i = 1; i < ring.length; i++) setze(ring[i - 1].id, ring[i].id, true);
+/** Einspringende Ecken eines Umrisses. Nur dort und an Zugängen kann ein kürzester Weg über den Platz abknicken. */
+export function einspringend(ring) {
+  const p = ring.slice(0, -1).map((r) => ({ id: r.id, m: zuMeter(r.c) })), n = p.length;
+  const kreuz = (a, b, c) => (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
+  const flaeche = p.reduce((x, { m }, i) => { const q = p[(i + 1) % n].m; return x + m[0] * q[1] - q[0] * m[1]; }, 0);
+  return p.filter(({ m }, i) => kreuz(p[(i + n - 1) % n].m, m, p[(i + 1) % n].m) * Math.sign(flaeche) < 0).map((x) => x.id);
+}
 
-  const genutzt = new Map();
-  for (const start of zugaenge) {
-    const d = new Map([[start, 0]]), vor = new Map(), offen = new Set([start]);
-    while (offen.size) {
-      const k = [...offen].reduce((x, y) => (d.get(x) <= d.get(y) ? x : y));
-      offen.delete(k);
-      for (const [n, { m }] of nachbarn.get(k)) if (d.get(k) + m < (d.get(n) ?? Infinity) - 1e-9) {
-        d.set(n, d.get(k) + m); vor.set(n, k); offen.add(n);
-      }
-    }
-    for (let k of zugaenge) while (vor.has(k)) {
-      const v = vor.get(k);
-      if (!nachbarn.get(k).get(v).umriss) genutzt.set([k, v].map(String).sort().join('|'), [v, k]);
-      k = v;
-    }
-  }
-  return [...genutzt.values()];
+/** Querkanten über einen Platz: gerade Linien zwischen allen Zugängen und Ecken, die sich sehen. */
+export function querverbindungen(ring, zugaenge, hindernisse = [], innen = []) {
+  const pos = new Map([...ring, ...innen].map((r) => [r.id, r.c])), ecken = [...new Set([...zugaenge, ...innen.map((r) => r.id), ...einspringend(ring)])];
+  const umriss = new Set(ring.flatMap((r, i) => (i ? [`${ring[i - 1].id}|${r.id}`, `${r.id}|${ring[i - 1].id}`] : [])));
+  const platz = { ring: ring.map((r) => r.c), hindernisse }, quer = [];
+  // An einer Ecke knickt ein kürzester Weg nur ab, wenn die Linie sie streift: Beide Nachbarn der Ecke liegen auf derselben Seite.
+  const nachbarn = new Map();
+  for (const r of [platz.ring, ...hindernisse]) r.slice(1).forEach((c, i) => nachbarn.set(c.join(), [r[i], r[i + 2] ?? r[1]].map(zuMeter)));
+  const frei = new Set([...zugaenge, ...innen.filter((r) => !r.ecke).map((r) => r.id)]);
+  const streift = (a, b) => {
+    const n = nachbarn.get(pos.get(a).join());
+    if (frei.has(a) || !n) return true;
+    const [p, q] = [a, b].map((x) => zuMeter(pos.get(x))), l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const [s, t] = n.map((m) => ((q[0] - p[0]) * (m[1] - p[1]) - (q[1] - p[1]) * (m[0] - p[0])) / l);
+    return s * t >= 0 || Math.min(Math.abs(s), Math.abs(t)) < 0.1;
+  };
+  ecken.forEach((a, i) => ecken.slice(i + 1).forEach((b) => {
+    if (streift(a, b) && streift(b, a) && !umriss.has(`${a}|${b}`) && haversine(pos.get(a), pos.get(b)) > 0.01 && sichtfrei(pos.get(a), pos.get(b), platz)) quer.push([a, b]);
+  }));
+  return quer;
 }
 
 /** Fügt an der nächsten Stelle des Netzes einen Knoten ein und liefert ihn. */
@@ -190,6 +171,7 @@ export function baueGraph(wegeRoh, { korrekturen = { features: [] }, notausgaeng
     return { ...w, teile: w.teile.map((s) => ({ ...s, attr: { ...attr, innen: attr.innen || hallen.some((h) => imRing(mitte(s.pa, s.pb), h)) } })) };
   });
 
+  const plaetze = [];
   for (const platz of wege.filter((w) => w.flaeche)) {
     const zu = platz.teile.every((s, i) => !i || s.a === platz.teile[i - 1].b) && platz.teile.at(-1).b === platz.teile[0].a;
     const begehbare = wege.filter((w) => !w.flaeche && !w.quer && w.klasse !== 'gesperrt');
@@ -198,13 +180,20 @@ export function baueGraph(wegeRoh, { korrekturen = { features: [] }, notausgaeng
     const ring = [{ id: platz.teile[0].a, c: platz.teile[0].pa }, ...platz.teile.map((s) => ({ id: s.b, c: s.pb }))];
     const andere = new Set(wege.filter((w) => w !== platz && !w.quer).flatMap((w) => w.teile.flatMap((s) => [s.a, s.b])));
     const zugaenge = [...new Set(ring.map((r) => r.id))].filter((id) => andere.has(id));
-    const pos = new Map(ring.map((r) => [r.id, r.c]));
-    const quer = querverbindungen(ring, zugaenge, hindernisse).map(([a, b], i) => ({
+    const umriss = ring.map((r) => r.c);
+    const darauf = hindernisse.filter((h) => h.some((p) => imRing(p, umriss)) || h.some((p, i) => i && umriss.some((q, j) => j && schnitt(h[i - 1], p, umriss[j - 1], q) !== null)));
+    // Auch mitten auf dem Platz können Wege abzweigen.
+    const ebene = platz.tags.layer ?? '0', enden = new Set(wege.filter((w) => !w.flaeche && !w.quer).flatMap((w) => [w.teile[0].a, w.teile.at(-1).b]));
+    const innen = [...new Map(begehbare.filter((w) => (w.tags.layer ?? '0') === ebene).flatMap((w) => w.teile.flatMap((s) => [[s.a, s.pa], [s.b, s.pb]]))
+      // Um ein Beet oder Becken herum geht es über dessen Ecken.
+      .concat(darauf.flatMap((h, i) => h.slice(1).map((c, j) => [`${platz.ref}/ecke${i}-${j}`, c])).filter(([, c]) => umriss.every((q, i) => !i || projiziere(c, umriss[i - 1], q).abstand > 0.5)))
+      .filter(([id, c]) => (id.toString().includes('/ecke') ? imRing(c, umriss) : enden.has(id)) && !ring.some((r) => r.id === id) && (id.toString().includes('/ecke') || aufPlatz(c, { ring: umriss, hindernisse: darauf })))).entries()].map(([id, c]) => ({ id, c, ecke: String(id).includes('/ecke') }));
+    const pos = new Map([...ring, ...innen].map((r) => [r.id, r.c]));
+    if (platz.klasse !== 'gesperrt') plaetze.push({ layer: ebene, knoten: [...new Set([...zugaenge, ...innen.map((r) => r.id), ...einspringend(ring)])].map(String), ring: umriss, hindernisse: darauf });
+    const quer = querverbindungen(ring, zugaenge, darauf, innen).map(([a, b], i) => ({
       ref: `${platz.ref}/quer${i}`, tags: platz.tags, quer: true,
       teile: [{ a, b, pa: pos.get(a), pb: pos.get(b), m: haversine(pos.get(a), pos.get(b)), attr: { ...platz.teile[0].attr } }],
     }));
-    // Wer mitten auf dem Platz steht, soll zwischen den Linien wechseln können.
-    quer.forEach((q, i) => [...begehbare, ...quer.slice(0, i)].forEach((w, j) => verknuepfe(w, q, `${q.ref}x${j}`)));
     wege.push(...quer);
   }
   korrigiere(wege, korrekturen);
@@ -221,7 +210,9 @@ export function baueGraph(wegeRoh, { korrekturen = { features: [] }, notausgaeng
     beruehre(s.a, i, !(vor?.b === s.a && gleich(vor)));
     beruehre(s.b, i, !(nach?.a === s.b && gleich(nach)));
   }));
-  const istKnoten = (k) => k === eingang || k === ausgang || an.get(k).ende || an.get(k).wege.size > 1 || an.get(k).zahl > 2;
+  // Platzecken immer, auch ohne Querkante: Wer auf dem Platz steht, muss dort abbiegen können.
+  const platzecken = new Set(plaetze.flatMap((p) => p.knoten));
+  const istKnoten = (k) => k === eingang || k === ausgang || platzecken.has(String(k)) || an.get(k).ende || an.get(k).wege.size > 1 || an.get(k).zahl > 2;
 
   const kanten = [];
   for (const w of wege) {
@@ -230,7 +221,7 @@ export function baueGraph(wegeRoh, { korrekturen = { features: [] }, notausgaeng
       if (!lauf) lauf = { von: s.a, geometrie: [s.pa], m: 0, attr: s.attr };
       lauf.geometrie.push(s.pb); lauf.m += s.m;
       if (!istKnoten(s.b)) continue;
-      kanten.push({ id: `${w.ref}#${n++}`, von: String(lauf.von), nach: String(s.b), laenge: lauf.m, ...lauf.attr, geometrie: lauf.geometrie });
+      kanten.push({ id: `${w.ref}#${n++}`, von: String(lauf.von), nach: String(s.b), laenge: lauf.m, ...lauf.attr, geometrie: lauf.geometrie, layer: w.tags.layer ?? '0' });
       lauf = null;
     }
   }
@@ -261,7 +252,16 @@ export function baueGraph(wegeRoh, { korrekturen = { features: [] }, notausgaeng
     knoten[k.von] = k.geometrie[0];
     knoten[k.nach] = k.geometrie.at(-1);
   }
-  return { knoten, kanten: behalten, verworfen };
+  // Kanten auf einem Platz verweisen auf ihn: Von dort geht es zur Laufzeit geradeaus zu jeder sichtbaren Ecke.
+  const flach = plaetze.map(({ layer, ...p }) => ({ ...p, ring: p.ring.map((q) => q.map(rund)), hindernisse: p.hindernisse.map((h) => h.map((q) => q.map(rund))), knoten: p.knoten.filter((k) => knoten[k]) }));
+  for (const k of behalten) {
+    const { layer } = k, i = k.geometrie.length >> 1, m = mitte(k.geometrie[i - 1], k.geometrie[i]);
+    delete k.layer;
+    // Auch der Umriss gehört dazu, seine Mitte liegt genau auf dem Rand.
+    const nr = plaetze.findIndex((p, j) => p.layer === layer && (aufPlatz(m, flach[j]) || [flach[j].ring, ...flach[j].hindernisse].some((r) => r.some((q, l) => l && projiziere(m, r[l - 1], q).abstand < 0.1))));
+    if (nr >= 0 && !k.gesperrt) k.platz = nr;
+  }
+  return { knoten, kanten: behalten, plaetze: flach, verworfen };
 }
 
 /** Knoten, die von start aus begehbar sind (Einbahn beachtet). rueckwaerts: von wo aus man start erreicht. */

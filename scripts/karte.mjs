@@ -25,7 +25,7 @@ const flaechen = [], punkte = [], wege = [];
 let grenze;
 for (const { geometry: g, properties: p } of zoo.features) {
   if (p.art === 'grenze') { grenze = rund(g.coordinates[0]); continue; }
-  if (p.art === 'weg') { if (p.flaeche && p.klasse === 'besucher') flaechen.push(f({ type: 'Polygon', coordinates: [g.coordinates] }, { art: 'platz' })); continue; }
+  if (p.art === 'weg') continue;
   // Ganze Themenwelten enthalten Wege und andere Gehege, sind also selbst keines.
   if (p.tags.tourism === 'attraction' && g.type !== 'Point') continue;
   // Nur Namen aus dem Abgleich, damit alles Beschriftete auch zu finden ist.
@@ -51,8 +51,11 @@ for (const g of flaechen) {
   const tier = punkte.find((p) => p.properties.bereich && imRing(p.geometry.coordinates, g.geometry.coordinates[0]));
   if (tier) g.properties.bereich = tier.properties.bereich;
 }
+// Beete und Becken auf einem Platz bleiben als Loch sichtbar.
+for (const p of graph.plaetze) flaechen.push(f({ type: 'Polygon', coordinates: [p.ring, ...p.hindernisse.filter((h) => h.every((q) => imRing(q, p.ring)))] }, { art: 'platz' }));
 for (const k of graph.kanten) {
-  if (k.gesperrt || k.id.includes('/quer')) continue;
+  // Umriss, Querkanten und Wege auf einem Platz gehen in seiner Fläche auf.
+  if (k.gesperrt || (k.platz !== undefined && !k.treppe)) continue;
   wege.push(f({ type: 'LineString', coordinates: k.geometrie }, { treppe: k.treppe, innen: k.innen }));
 }
 const fc = (features) => ({ type: 'FeatureCollection', features });
