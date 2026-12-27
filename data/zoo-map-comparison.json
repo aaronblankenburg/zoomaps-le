@@ -1,0 +1,1356 @@
+{
+ "_note": "Von Hand gepflegt. Fakten (Namen, Bereiche, Einschränkungen) aus dem Zooplan, Stand Oktober 2026. source: text = im Plan benannt, image = nur abgebildet, Bestimmung unsicher. match: animal = Tier in OSM benannt, structure = nur Gebäude/Anlage, missing = nichts gefunden. status: winter = im Winter evtl. eingeschränkt, rebuilding = Anlage soll umgestaltet werden (kann trotzdem offen sein). lookouts: Aussichtspunkte und Eingänge aus OSM, an denen man das Tier vermutlich sieht. placement: neighbour = Standort nicht gemessen, sondern aus der Nachbarschaft im Plan abgeleitet und an einem OSM-Objekt verankert. hall: Wegpunkt in Gondwanaland, abgeleitet aus der Reihenfolge der Stationen am Rundweg im Plan, nicht gemessen. facilities: Orte aus Legende und Symbolen des Plans, osm = Objekt an dieser Stelle. Mit placement: neighbour ist es nur der Anker, shift verschiebt um Meter nach Ost/Nord.",
+ "zoo_map_as_of": "2026-10",
+ "animals": [
+  {
+   "name": "Krallenaffen",
+   "zone": "Gründer-Garten",
+   "plan_no": 1,
+   "source": "image",
+   "match": "animal",
+   "osm": [
+    "relation/13814312",
+    "way/35680289"
+   ],
+   "status": "winter",
+   "hint": "Art im Plan nicht benannt, nur Abbildung"
+  },
+  {
+   "name": "Quallen",
+   "zone": "Gründer-Garten",
+   "plan_no": 2,
+   "source": "text",
+   "match": "structure",
+   "osm": [
+    "way/22376948"
+   ],
+   "hint": "Nur das Aquariumsgebäude ist erfasst",
+   "lookouts": [
+    "node/9843307616"
+   ]
+  },
+  {
+   "name": "Fische (Aquarium)",
+   "zone": "Gründer-Garten",
+   "plan_no": 2,
+   "source": "image",
+   "match": "structure",
+   "osm": [
+    "way/22376948",
+    "way/49423490",
+    "way/1072927395"
+   ],
+   "hint": "Gebäude, Ringbecken und Panoramabecken erfasst, keine Arten",
+   "lookouts": [
+    "node/9843307616"
+   ]
+  },
+  {
+   "name": "Krokodile/Reptilien (Terrarium)",
+   "zone": "Gründer-Garten",
+   "plan_no": 3,
+   "source": "image",
+   "match": "structure",
+   "osm": [
+    "way/22376948"
+   ],
+   "hint": "Art vor Ort bestimmen",
+   "lookouts": [
+    "node/9843307616"
+   ]
+  },
+  {
+   "name": "Koala",
+   "zone": "Gründer-Garten",
+   "plan_no": 4,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/22471868"
+   ],
+   "lookouts": [
+    "node/9843306194"
+   ]
+  },
+  {
+   "name": "Wellensittich",
+   "zone": "Gründer-Garten",
+   "plan_no": 5,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "placement": "neighbour",
+   "lookouts": [
+    "node/240610414"
+   ],
+   "hint": "Im Plan zwischen Entdeckerhaus Arche und Koala-Haus am Nordende der Lippenbären-Schlucht. Verankert am Wegknick dort"
+  },
+  {
+   "name": "Lippenbär",
+   "zone": "Asien",
+   "plan_no": 7,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/35376437",
+    "way/35376438"
+   ],
+   "status": "winter"
+  },
+  {
+   "name": "Rhesusaffe",
+   "zone": "Asien",
+   "plan_no": 7,
+   "source": "image",
+   "match": "animal",
+   "osm": [
+    "way/35376438"
+   ],
+   "status": "winter"
+  },
+  {
+   "name": "Loris",
+   "zone": "Asien",
+   "plan_no": 9,
+   "source": "text",
+   "match": "structure",
+   "osm": [
+    "way/1498577952"
+   ],
+   "status": "winter",
+   "hint": "OSM nennt die Anlage, keine Arten",
+   "lookouts": [
+    "node/13723607632"
+   ]
+  },
+  {
+   "name": "Schneeleopard",
+   "zone": "Asien",
+   "plan_no": 30,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/361511168"
+   ]
+  },
+  {
+   "name": "Roter Panda",
+   "zone": "Asien",
+   "plan_no": 30,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/558800980"
+   ]
+  },
+  {
+   "name": "Gänsegeier",
+   "zone": "Asien",
+   "plan_no": 31,
+   "source": "image",
+   "match": "animal",
+   "osm": [
+    "way/35769983"
+   ],
+   "hint": "Geier im Plan nur abgebildet, Artname aus OSM"
+  },
+  {
+   "name": "Pfau",
+   "zone": "Asien",
+   "plan_no": 31,
+   "source": "image",
+   "match": "structure",
+   "osm": [
+    "way/35769982"
+   ],
+   "hint": "Im Plan nur abgebildet, in der Voliere neben den Geiern. OSM kennt die Voliere ohne Arten"
+  },
+  {
+   "name": "Asiatischer Elefant",
+   "zone": "Asien",
+   "plan_no": 32,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/22471874"
+   ],
+   "lookouts": [
+    "node/241111196"
+   ]
+  },
+  {
+   "name": "Schuppentier",
+   "zone": "Asien",
+   "plan_no": 32,
+   "source": "text",
+   "match": "structure",
+   "osm": [
+    "way/22471872"
+   ],
+   "hint": "Lebt im Elefantentempel, nur das Gebäude ist erfasst",
+   "lookouts": [
+    "node/241111196"
+   ]
+  },
+  {
+   "name": "Anoa",
+   "zone": "Asien",
+   "plan_no": 33,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/35398299"
+   ],
+   "status": "rebuilding"
+  },
+  {
+   "name": "Pustelschwein",
+   "zone": "Asien",
+   "plan_no": 33,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/35398290"
+   ],
+   "status": "rebuilding"
+  },
+  {
+   "name": "Wildpferd",
+   "zone": "Asien",
+   "plan_no": 34,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/35398311"
+   ],
+   "status": "rebuilding"
+  },
+  {
+   "name": "Amurtiger",
+   "zone": "Asien",
+   "plan_no": 36,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/35372916",
+    "way/1512377221"
+   ]
+  },
+  {
+   "name": "Amurleopard",
+   "zone": "Asien",
+   "plan_no": 37,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/295570551",
+    "way/295570552"
+   ]
+  },
+  {
+   "name": "Gorilla",
+   "zone": "Pongoland",
+   "plan_no": 39,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/22471859"
+   ],
+   "lookouts": [
+    "node/5974919385",
+    "node/5974919785",
+    "node/9498350314"
+   ]
+  },
+  {
+   "name": "Schimpanse",
+   "zone": "Pongoland",
+   "plan_no": 39,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/22471852",
+    "way/22471862"
+   ],
+   "lookouts": [
+    "node/5975177387",
+    "node/9498350314"
+   ]
+  },
+  {
+   "name": "Bonobo",
+   "zone": "Pongoland",
+   "plan_no": 39,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/22471857"
+   ],
+   "lookouts": [
+    "node/5974919786",
+    "node/9498350314"
+   ]
+  },
+  {
+   "name": "Orang-Utan",
+   "zone": "Pongoland",
+   "plan_no": 39,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/22471855"
+   ],
+   "lookouts": [
+    "node/5974965185",
+    "node/9498350314"
+   ]
+  },
+  {
+   "name": "Tiere im Streichelkral Pongoland",
+   "zone": "Pongoland",
+   "plan_no": 40,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hint": "Im Plan Teil des Urwalddorfs. Verankert am Weg durch das Dorf",
+   "placement": "neighbour",
+   "lookouts": [
+    "node/240610056"
+   ]
+  },
+  {
+   "name": "Leierhirsch",
+   "zone": "Afrika",
+   "plan_no": 41,
+   "source": "image",
+   "match": "animal",
+   "osm": [
+    "way/35680864"
+   ],
+   "status": "rebuilding",
+   "hint": "Hirsch im Plan nur abgebildet, Artname aus OSM"
+  },
+  {
+   "name": "Weißnackenkranich",
+   "zone": "Afrika",
+   "plan_no": 41,
+   "source": "image",
+   "match": "animal",
+   "osm": [
+    "way/35680865"
+   ],
+   "status": "rebuilding",
+   "hint": "Kranich im Plan nur abgebildet, Artname aus OSM"
+  },
+  {
+   "name": "Weitere Hirschart (Waldgehege)",
+   "zone": "Afrika",
+   "plan_no": 41,
+   "source": "image",
+   "match": "structure",
+   "osm": [
+    "way/35680859"
+   ],
+   "status": "rebuilding",
+   "hint": "Im Plan das nördlichste Waldgehege, passt zum namenlosen Gehege in OSM. Art unklar, der Abbildung nach vielleicht Schopfhirsch",
+   "placement": "neighbour"
+  },
+  {
+   "name": "Okapi",
+   "zone": "Afrika",
+   "plan_no": 42,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/35164022"
+   ],
+   "status": "winter",
+   "lookouts": [
+    "node/5974954085"
+   ]
+  },
+  {
+   "name": "Giraffe",
+   "zone": "Afrika",
+   "plan_no": 43,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/22471837",
+    "node/5974837585"
+   ],
+   "lookouts": [
+    "node/414731528",
+    "node/5974902385",
+    "node/3684207390",
+    "node/5974822685"
+   ]
+  },
+  {
+   "name": "Flamingo (Afrika)",
+   "zone": "Afrika",
+   "plan_no": 43,
+   "source": "image",
+   "match": "animal",
+   "osm": [
+    "node/4988782425"
+   ],
+   "hint": "In OSM als Zwergflamingo"
+  },
+  {
+   "name": "Zebra",
+   "zone": "Afrika",
+   "plan_no": 44,
+   "source": "image",
+   "match": "animal",
+   "osm": [
+    "node/5974769290"
+   ],
+   "status": "winter",
+   "hint": "In OSM als Grevy-Zebra",
+   "lookouts": [
+    "node/5974902385",
+    "node/3684207390",
+    "node/5974822685"
+   ]
+  },
+  {
+   "name": "Säbelantilope",
+   "zone": "Afrika",
+   "plan_no": 44,
+   "source": "image",
+   "match": "animal",
+   "osm": [
+    "node/13821063349"
+   ],
+   "status": "winter",
+   "hint": "Artname aus OSM",
+   "lookouts": [
+    "node/5974902385",
+    "node/3684207390",
+    "node/5974822685"
+   ]
+  },
+  {
+   "name": "Löwe",
+   "zone": "Afrika",
+   "plan_no": 45,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/22471850"
+   ],
+   "lookouts": [
+    "node/414731534"
+   ]
+  },
+  {
+   "name": "Erdmännchen",
+   "zone": "Afrika",
+   "plan_no": 46,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/22471847"
+   ]
+  },
+  {
+   "name": "Hyäne",
+   "zone": "Afrika",
+   "plan_no": 47,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/22471844"
+   ]
+  },
+  {
+   "name": "Ziegen (Streichelkral Kiwara-Dorf)",
+   "zone": "Afrika",
+   "plan_no": 48,
+   "source": "image",
+   "match": "structure",
+   "osm": [
+    "node/5974713289"
+   ],
+   "hint": "OSM kennt nur ein \"Streichelgehege\" ohne Tierart"
+  },
+  {
+   "name": "Thomsongazelle",
+   "zone": "Afrika",
+   "plan_no": 50,
+   "source": "image",
+   "match": "animal",
+   "osm": [
+    "node/13823198951"
+   ],
+   "status": "winter",
+   "hint": "Gazelle im Plan nur abgebildet, Artname aus OSM",
+   "lookouts": [
+    "node/5974902385",
+    "node/3684207390",
+    "node/5974822685"
+   ]
+  },
+  {
+   "name": "Spitzmaulnashorn",
+   "zone": "Afrika",
+   "plan_no": 50,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/503762056",
+    "way/1512377219"
+   ],
+   "status": "winter"
+  },
+  {
+   "name": "Gepard",
+   "zone": "Afrika",
+   "plan_no": 50,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/503762056"
+   ],
+   "status": "winter",
+   "hint": "OSM: gemeinsames Gehege mit dem Nashorn"
+  },
+  {
+   "name": "Husarenaffe",
+   "zone": "Afrika",
+   "plan_no": 50,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "status": "winter",
+   "placement": "neighbour",
+   "lookouts": [
+    "node/5010064596"
+   ],
+   "hint": "Im Plan am Ostende der Kiwara-Kopje zwischen Stachelschwein und Lama. Verankert am Weg dort"
+  },
+  {
+   "name": "Stachelschwein",
+   "zone": "Afrika",
+   "plan_no": 51,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/503762057"
+   ],
+   "status": "winter"
+  },
+  {
+   "name": "Lama",
+   "zone": "Südamerika",
+   "plan_no": 52,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/558800979"
+   ]
+  },
+  {
+   "name": "Aras (Amazonien)",
+   "zone": "Südamerika",
+   "plan_no": 53,
+   "source": "image",
+   "match": "structure",
+   "osm": [
+    "way/1360589172"
+   ],
+   "status": "winter",
+   "hint": "OSM nennt die Voliere, keine Arten",
+   "lookouts": [
+    "node/12595363976"
+   ]
+  },
+  {
+   "name": "Meerschweinchen",
+   "zone": "Südamerika",
+   "plan_no": 55,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "status": "winter",
+   "placement": "neighbour",
+   "lookouts": [
+    "node/414751669"
+   ],
+   "hint": "Im Plan zwischen Hacienda Las Casas und Pantanal. Verankert am Wegende bei der Hacienda"
+  },
+  {
+   "name": "Capybara",
+   "zone": "Südamerika",
+   "plan_no": 56,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/1056923373"
+   ]
+  },
+  {
+   "name": "Chaco-Pekari",
+   "zone": "Südamerika",
+   "plan_no": 56,
+   "source": "image",
+   "match": "animal",
+   "osm": [
+    "way/1056923374"
+   ],
+   "hint": "Pekari im Plan nur abgebildet, Artname aus OSM"
+  },
+  {
+   "name": "Mähnenwolf",
+   "zone": "Südamerika",
+   "plan_no": 57,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/1056923372"
+   ]
+  },
+  {
+   "name": "Großer Ameisenbär",
+   "zone": "Südamerika",
+   "plan_no": 57,
+   "source": "image",
+   "match": "animal",
+   "osm": [
+    "way/1056923372"
+   ]
+  },
+  {
+   "name": "Guanako",
+   "zone": "Südamerika",
+   "plan_no": 57,
+   "source": "image",
+   "match": "animal",
+   "osm": [
+    "way/1056923371"
+   ]
+  },
+  {
+   "name": "Nandu",
+   "zone": "Südamerika",
+   "plan_no": 57,
+   "source": "image",
+   "match": "animal",
+   "osm": [
+    "way/1056923371"
+   ],
+   "hint": "In OSM als Darwin-Nandu"
+  },
+  {
+   "name": "Humboldtpinguin",
+   "zone": "Südamerika",
+   "plan_no": 59,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/1558483502"
+   ]
+  },
+  {
+   "name": "Seevögel/Pelikan (Feuerland)",
+   "zone": "Südamerika",
+   "plan_no": 59,
+   "source": "text",
+   "match": "structure",
+   "osm": [
+    "way/1376676856"
+   ],
+   "hint": "OSM kennt die Küstenvoliere ohne Arten"
+  },
+  {
+   "name": "Pudu",
+   "zone": "Südamerika",
+   "plan_no": 61,
+   "source": "text",
+   "match": "structure",
+   "osm": [
+    "way/1376676854"
+   ],
+   "status": "rebuilding",
+   "placement": "neighbour",
+   "hint": "Im Plan an der Südspitze von Feuerland, passt zu einem Gehege, das in OSM widersprüchlich als Papagei/Mähnenrobbe erfasst ist"
+  },
+  {
+   "name": "Kalifornischer Seelöwe",
+   "zone": "Südamerika",
+   "plan_no": 62,
+   "source": "text",
+   "match": "animal",
+   "osm": [
+    "way/1376676855"
+   ]
+  },
+  {
+   "name": "Ziegen (El Ranchito)",
+   "zone": "Südamerika",
+   "plan_no": 65,
+   "source": "image",
+   "match": "structure",
+   "osm": [
+    "way/35680286"
+   ],
+   "hint": "Streichelzoo ohne Tierart"
+  },
+  {
+   "name": "Flamingo (Südamerika)",
+   "zone": "Südamerika",
+   "plan_no": 66,
+   "source": "text",
+   "match": "structure",
+   "osm": [
+    "way/957082048",
+    "way/305198649"
+   ],
+   "hint": "Lagune erfasst, Art nicht"
+  },
+  {
+   "name": "Nachtaktive Tiere (Vulkanstollen)",
+   "zone": "Gondwanaland",
+   "plan_no": 11,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hint": "Laut Plan lebende Fossilien und nachtaktive Tiere, Arten nicht genannt",
+   "hall": "node/7105055251"
+  },
+  {
+   "name": "Faultier",
+   "zone": "Gondwanaland",
+   "plan_no": 16,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/7105055224"
+  },
+  {
+   "name": "Riesenotter",
+   "zone": "Gondwanaland",
+   "plan_no": 17,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/7105055229"
+  },
+  {
+   "name": "Ozelot",
+   "zone": "Gondwanaland",
+   "plan_no": 18,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/12901837965"
+  },
+  {
+   "name": "Kronenmaki",
+   "zone": "Gondwanaland",
+   "plan_no": 19,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/7105055204"
+  },
+  {
+   "name": "Strahlenschildkröte",
+   "zone": "Gondwanaland",
+   "plan_no": 19,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/7105055243"
+  },
+  {
+   "name": "Kirk-Dikdik",
+   "zone": "Gondwanaland",
+   "plan_no": 21,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/7105055245"
+  },
+  {
+   "name": "Eulenkopfmeerkatze",
+   "zone": "Gondwanaland",
+   "plan_no": 21,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/3654719667"
+  },
+  {
+   "name": "Zwergflusspferd",
+   "zone": "Gondwanaland",
+   "plan_no": 22,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/7105055249"
+  },
+  {
+   "name": "Dianameerkatze",
+   "zone": "Gondwanaland",
+   "plan_no": 22,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/7105055188"
+  },
+  {
+   "name": "Fischkatze",
+   "zone": "Gondwanaland",
+   "plan_no": 23,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/7105055185"
+  },
+  {
+   "name": "Hornvogel",
+   "zone": "Gondwanaland",
+   "plan_no": 24,
+   "source": "image",
+   "match": "missing",
+   "osm": [],
+   "hint": "Nur abgebildet, Art unklar",
+   "hall": "node/3654719672"
+  },
+  {
+   "name": "Zwergotter",
+   "zone": "Gondwanaland",
+   "plan_no": 24,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/7105055176"
+  },
+  {
+   "name": "Braune Landschildkröte",
+   "zone": "Gondwanaland",
+   "plan_no": 24,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/7105055177"
+  },
+  {
+   "name": "Sunda-Gavial",
+   "zone": "Gondwanaland",
+   "plan_no": 26,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/7105055172"
+  },
+  {
+   "name": "Komodowaran",
+   "zone": "Gondwanaland",
+   "plan_no": 27,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/3654719680"
+  },
+  {
+   "name": "Schabrackentapir",
+   "zone": "Gondwanaland",
+   "plan_no": 28,
+   "source": "text",
+   "match": "missing",
+   "osm": [],
+   "hall": "node/7105055147"
+  },
+  {
+   "name": "Affen der Tropischen Affeninsel",
+   "zone": "Gondwanaland",
+   "plan_no": 14,
+   "source": "text",
+   "match": "structure",
+   "osm": [
+    "way/760560323"
+   ],
+   "hint": "OSM: \"Totenkopfaffeninsel\". Abgebildete Art unklar",
+   "hall": "node/7105055208"
+  }
+ ],
+ "facilities": [
+  {
+   "name": "Restaurant Palmensaal",
+   "kind": "food",
+   "osm": "node/3682895800",
+   "plan": "I"
+  },
+  {
+   "name": "Grillpavillon im Konzertgarten",
+   "kind": "food",
+   "osm": "node/4249290234",
+   "plan": "II"
+  },
+  {
+   "name": "Restaurant Patakan",
+   "kind": "food",
+   "osm": "way/760720677",
+   "plan": "III",
+   "hall": true
+  },
+  {
+   "name": "Bambusbar",
+   "kind": "food",
+   "osm": "node/1826305580",
+   "plan": "IV",
+   "hall": true
+  },
+  {
+   "name": "Happiness Station",
+   "kind": "food",
+   "osm": "node/9920484371",
+   "plan": "V"
+  },
+  {
+   "name": "Bärenburg-Café",
+   "kind": "food",
+   "osm": "node/3682895795",
+   "plan": "VII"
+  },
+  {
+   "name": "Kiwara-Lodge",
+   "kind": "food",
+   "osm": "way/35164020",
+   "plan": "IX"
+  },
+  {
+   "name": "Hacienda Las Casas",
+   "kind": "food",
+   "osm": "way/35376407",
+   "plan": "XI"
+  },
+  {
+   "name": "Toilette Urwalddorf",
+   "kind": "wc",
+   "osm": "way/35372922",
+   "text": "Rollstuhlgerecht. Mit Wickelraum."
+  },
+  {
+   "name": "Toilette Kiwara-Lodge",
+   "kind": "wc",
+   "osm": "node/416049911",
+   "text": "Rollstuhlgerecht. Mit Wickelraum."
+  },
+  {
+   "name": "Toilette Bärenburg",
+   "kind": "wc",
+   "osm": "node/416049909",
+   "text": "Rollstuhlgerecht. Mit Wickelraum."
+  },
+  {
+   "name": "Toilette Happiness Station",
+   "kind": "wc",
+   "osm": "node/12318612564",
+   "text": "Mit Wickelraum."
+  },
+  {
+   "name": "Toilette Restaurant Patakan",
+   "kind": "wc",
+   "osm": "node/10821841781",
+   "text": "Rollstuhlgerecht. Mit Wickelraum.",
+   "hall": true
+  },
+  {
+   "name": "Toilette Hacienda",
+   "kind": "wc",
+   "osm": "node/417778399",
+   "text": "Rollstuhlgerecht. Mit Wickelraum."
+  },
+  {
+   "name": "Toilette Palmensaal",
+   "kind": "wc",
+   "osm": "node/3682895800",
+   "text": "Rollstuhlgerecht. Mit Wickelraum.",
+   "shift": [
+    -9,
+    3
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Toilette am Eingang",
+   "kind": "wc",
+   "osm": "way/35372908",
+   "shift": [
+    8,
+    14
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Toilette am Ausgang",
+   "kind": "wc",
+   "osm": "node/3097879319",
+   "text": "Rollstuhlgerecht. Mit Wickelraum."
+  },
+  {
+   "name": "Toilette Feuerland",
+   "kind": "wc",
+   "osm": "node/14139949417",
+   "text": "Rollstuhlgerecht."
+  },
+  {
+   "name": "Spielplatz Urwalddorf",
+   "kind": "playground",
+   "osm": "way/35372922",
+   "shift": [
+    -14,
+    10
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Spielplatz am Waldgehege",
+   "kind": "playground",
+   "osm": "node/938294871"
+  },
+  {
+   "name": "Bärenburg-Spielplatz",
+   "kind": "playground",
+   "osm": "way/364231151",
+   "plan": 35,
+   "text": "Im Winter eventuell nur eingeschränkt nutzbar."
+  },
+  {
+   "name": "Spielplatz El Dorado",
+   "kind": "playground",
+   "osm": "way/35376414",
+   "plan": 54,
+   "text": "Goldwaschanlage kostenpflichtig und nur vom 21. März bis 31. Oktober."
+  },
+  {
+   "name": "Entdeckerhaus Arche",
+   "kind": "attraction",
+   "osm": "way/22471834",
+   "plan": 6
+  },
+  {
+   "name": "Tammis Garten",
+   "kind": "attraction",
+   "osm": "way/364385862",
+   "plan": 8,
+   "text": "Anlage wird laut Zooplan noch umgestaltet.",
+   "placement": "neighbour"
+  },
+  {
+   "name": "Gorilla Trek",
+   "kind": "attraction",
+   "osm": "way/35769433",
+   "plan": 38,
+   "text": "Virtual Reality. Kostenpflichtig. Im Winter eventuell nur eingeschränkt nutzbar.",
+   "placement": "neighbour"
+  },
+  {
+   "name": "Safari-Train",
+   "kind": "attraction",
+   "osm": "node/417785989",
+   "plan": 49,
+   "text": "Kostenpflichtig. Im Winter eventuell nur eingeschränkt nutzbar.",
+   "shift": [
+    32,
+    4
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Unterwassertunnel",
+   "kind": "attraction",
+   "osm": "way/1554219189",
+   "plan": 60
+  },
+  {
+   "name": "Felsentribüne",
+   "kind": "attraction",
+   "osm": "way/1559165703",
+   "plan": 63
+  },
+  {
+   "name": "Expeditionswrack",
+   "kind": "attraction",
+   "osm": "node/5655827392",
+   "plan": 64,
+   "shift": [
+    -22,
+    -12
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Asiatisches Dorf Mubaan",
+   "kind": "attraction",
+   "osm": "node/3654719652",
+   "plan": 12,
+   "hall": true,
+   "placement": "neighbour"
+  },
+  {
+   "name": "Bootsfahrt durch die Erdgeschichte",
+   "kind": "attraction",
+   "osm": "node/7105055089",
+   "plan": 13,
+   "text": "Kostenpflichtig.",
+   "hall": true,
+   "placement": "neighbour"
+  },
+  {
+   "name": "Amazonasgrotte",
+   "kind": "attraction",
+   "osm": "node/7105055219",
+   "plan": 15,
+   "hall": true,
+   "placement": "neighbour"
+  },
+  {
+   "name": "Baumwipfelpfad",
+   "kind": "attraction",
+   "osm": "way/760560289",
+   "plan": 20,
+   "hall": true
+  },
+  {
+   "name": "Nutzpflanzengarten",
+   "kind": "attraction",
+   "osm": "node/3654719676",
+   "plan": 25,
+   "hall": true,
+   "placement": "neighbour"
+  },
+  {
+   "name": "Artenschutzhütte Tabin",
+   "kind": "attraction",
+   "osm": "node/12458638196",
+   "plan": 29,
+   "hall": true,
+   "placement": "neighbour"
+  },
+  {
+   "name": "Kasse",
+   "kind": "tickets",
+   "osm": "way/35372908"
+  },
+  {
+   "name": "Safari-Büro",
+   "kind": "info",
+   "osm": "node/9710873224",
+   "text": "Mit Wickelraum.",
+   "shift": [
+    4,
+    6
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Infopunkt an den Affeninseln",
+   "kind": "info",
+   "osm": "way/335082482",
+   "shift": [
+    14,
+    -2
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Infopunkt Gondwanaland",
+   "kind": "info",
+   "osm": "node/3654728508",
+   "shift": [
+    4,
+    3
+   ],
+   "hall": true,
+   "placement": "neighbour"
+  },
+  {
+   "name": "Zooshop am Ausgang",
+   "kind": "shop",
+   "osm": "node/3659745007"
+  },
+  {
+   "name": "Zooshop Gondwanaland",
+   "kind": "shop",
+   "osm": "way/760720677",
+   "shift": [
+    9,
+    -3
+   ],
+   "hall": true,
+   "placement": "neighbour"
+  },
+  {
+   "name": "Zooshop Feuerland",
+   "kind": "shop",
+   "osm": "way/1559165721",
+   "placement": "neighbour"
+  },
+  {
+   "name": "Erste Hilfe Kiwara-Lodge",
+   "kind": "aid",
+   "osm": "way/35164020",
+   "shift": [
+    9,
+    -4
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Erste Hilfe Bärenburg",
+   "kind": "aid",
+   "osm": "node/416049909",
+   "shift": [
+    5,
+    -5
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Erste Hilfe Hacienda",
+   "kind": "aid",
+   "osm": "node/417778399",
+   "shift": [
+    -6,
+    3
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Erste Hilfe am Ausgang",
+   "kind": "aid",
+   "osm": "node/9710873224",
+   "shift": [
+    9,
+    0
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Erste Hilfe Dorf Mubaan",
+   "kind": "aid",
+   "osm": "node/7105055086",
+   "hall": true,
+   "placement": "neighbour"
+  },
+  {
+   "name": "Erste Hilfe Gondwanaland Süd",
+   "kind": "aid",
+   "osm": "node/7105055089",
+   "shift": [
+    4,
+    -14
+   ],
+   "hall": true,
+   "placement": "neighbour"
+  },
+  {
+   "name": "Aufzug Felsentribüne",
+   "kind": "lift",
+   "osm": "node/14183611803"
+  },
+  {
+   "name": "Aufzug Unterwassertunnel",
+   "kind": "lift",
+   "osm": "node/14183611804"
+  },
+  {
+   "name": "Aufzug Elefantentempel",
+   "kind": "lift",
+   "osm": "way/22471872",
+   "placement": "neighbour"
+  },
+  {
+   "name": "Aufzug Palmensaal",
+   "kind": "lift",
+   "osm": "node/3682895800",
+   "shift": [
+    -9,
+    -4
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Aufzug Restaurant Patakan",
+   "kind": "lift",
+   "osm": "node/10821841781",
+   "shift": [
+    -7,
+    2
+   ],
+   "hall": true,
+   "placement": "neighbour"
+  },
+  {
+   "name": "Schließfächer am Ausgang",
+   "kind": "lockers",
+   "osm": "node/9721195274"
+  },
+  {
+   "name": "Schließfächer Gondwanaland",
+   "kind": "lockers",
+   "osm": "way/760720677",
+   "shift": [
+    -9,
+    -3
+   ],
+   "hall": true,
+   "placement": "neighbour"
+  },
+  {
+   "name": "Bollerwagen- und Rollstuhlverleih",
+   "kind": "cart",
+   "osm": "node/9721195274",
+   "shift": [
+    -3,
+    8
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Wagenparkplatz Aquarium",
+   "kind": "cartPark",
+   "osm": "node/11607464577"
+  },
+  {
+   "name": "Wagenparkplatz Gondwanaland",
+   "kind": "cartPark",
+   "osm": "node/4975526650",
+   "shift": [
+    6,
+    -10
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Wagenparkplatz Feuerland",
+   "kind": "cartPark",
+   "osm": "way/1559165705",
+   "shift": [
+    4,
+    -8
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "Fotoservice",
+   "kind": "photo",
+   "osm": "node/9721195274",
+   "shift": [
+    -8,
+    1
+   ],
+   "placement": "neighbour"
+  },
+  {
+   "name": "E-Bike-Ladestation",
+   "kind": "ebike",
+   "osm": "node/9710873224"
+  }
+ ]
+}

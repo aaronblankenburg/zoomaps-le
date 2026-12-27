@@ -1,0 +1,27 @@
+{
+"source": "https://www.zoo-leipzig.de/zoobesuch-planen/fuetterungen-kommentierungen/",
+"asOf": "2026-12-26",
+"sessions": [
+ { "time": "10:00", "name": "Pinguine", "kind": ["K"], "target": "humboldtpinguin", "where": "Pinguinküste" },
+ { "time": "10:15", "name": "Elefantenbaden", "kind": ["K"], "target": "asiatischer-elefant", "where": "Elefantentempel, Unterwassereinblick" },
+ { "time": "10:15", "name": "Amurtiger, danach Amurleoparden", "kind": ["K"], "target": "amurtiger", "where": "Tiger-Taiga, dann Leoparden-Tal" },
+ { "time": "10:30", "name": "Panoramabecken", "kind": ["F", "K"], "target": "fische-aquarium", "where": "Aquarium" },
+ { "time": "10:30", "name": "Robben", "kind": ["K"], "target": "felsentribuene", "animal": "kalifornischer-seeloewe", "where": "Felsentribüne" },
+ { "time": "11:00", "name": "Riesenotter", "kind": ["F", "K"], "target": "riesenotter", "where": "Gondwanaland" },
+ { "time": "11:30", "name": "Ringbecken", "kind": ["F", "K"], "target": "fische-aquarium", "where": "Aquarium, Obergeschoss" },
+ { "time": "12:00", "name": "Schneeleoparden", "kind": ["K"], "target": "schneeleopard", "where": "Hochgebirgslandschaft Himalaya" },
+ { "time": "13:15", "name": "Afrikanische Savannentiere", "kind": ["K"], "target": "kiwara-lodge", "animal": "zebra", "where": "Kiwara-Lodge" },
+ { "time": "13:15", "name": "Schuppentiere", "kind": ["F"], "target": "schuppentier", "where": "Elefantentempel, Untergeschoss" },
+ { "time": "13:30", "name": "Menschenaffen", "kind": ["F", "K"], "target": "gorilla", "where": "Pongoland, Außenanlage (genaue Stelle unbekannt), nur bei passendem Wetter" },
+ { "time": "13:30", "name": "Tiere im Terrarium", "kind": ["K"], "target": "krokodile-reptilien-terrarium", "where": "Terrarium" },
+ { "time": "13:30", "name": "Robben", "kind": ["K"], "target": "felsentribuene", "animal": "kalifornischer-seeloewe", "where": "Felsentribüne" },
+ { "time": "14:00", "name": "Afrikanische Raubtiere", "kind": ["K"], "target": "loewe", "where": "Löwensavanne" },
+ { "time": "14:00", "name": "Riesenotter", "kind": ["F", "K"], "target": "riesenotter", "where": "Gondwanaland" },
+ { "time": "14:30", "name": "Schabrackentapir", "kind": ["K"], "target": "schabrackentapir", "where": "Gondwanaland" },
+ { "time": "14:30", "name": "Pinguine", "kind": ["K"], "target": "humboldtpinguin", "where": "Pinguinküste" },
+ { "time": "15:00", "name": "Elefanten", "kind": ["K"], "target": "asiatischer-elefant", "where": "Elefantentempel" },
+ { "time": "15:30", "name": "Menschenaffen", "kind": ["F", "K"], "target": "gorilla", "where": "Pongoland, Außenanlage (genaue Stelle unbekannt), nur bei passendem Wetter" },
+ { "time": "15:30", "name": "Quallen", "kind": ["K"], "target": "quallen", "where": "Aquarium" },
+ { "time": "15:30", "name": "Robben", "kind": ["K"], "target": "felsentribuene", "animal": "kalifornischer-seeloewe", "where": "Felsentribüne" }
+]
+}

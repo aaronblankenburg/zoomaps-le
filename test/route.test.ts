@@ -1,137 +1,137 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { haversine, type Punkt } from '../src/lib/geo.ts';
-import { aufKante, finde, gehminuten, type Graph, type Kante, type Lage } from '../src/lib/route.ts';
+import { haversine, type Point } from '../src/lib/geo.ts';
+import { snapToEdge, findRoute, walkMinutes, type Graph, type Edge, type Snap } from '../src/lib/route.ts';
 
-const P = (x: number, y: number): Punkt => [12.37 + x / 69450, 51.35 + y / 111195];
-const laenge = (g: Punkt[]) => g.reduce((x, p, i) => (i ? x + haversine(g[i - 1], p) : 0), 0);
-function graph(kanten: [string, string, Punkt[], Partial<Kante>?][]): Graph {
-  const knoten: Record<string, Punkt> = {};
+const P = (x: number, y: number): Point => [12.37 + x / 69450, 51.35 + y / 111195];
+const length = (g: Point[]) => g.reduce((x, p, i) => (i ? x + haversine(g[i - 1], p) : 0), 0);
+function graph(edges: [string, string, Point[], Partial<Edge>?][]): Graph {
+  const vertices: Record<string, Point> = {};
   return {
-    knoten,
-    kanten: kanten.map(([von, nach, geometrie, mehr], i) => {
-      knoten[von] = geometrie[0]; knoten[nach] = geometrie.at(-1)!;
-      return { id: `${i}`, von, nach, geometrie, laenge: laenge(geometrie), treppe: false, innen: false, einbahn: 0, gesperrt: false, saisonal: false, ...mehr };
+    vertices,
+    edges: edges.map(([from, to, geometry, more], i) => {
+      vertices[from] = geometry[0]; vertices[to] = geometry.at(-1)!;
+      return { id: `${i}`, from, to, geometry, length: length(geometry), stairs: false, indoor: false, oneWay: 0, blocked: false, seasonal: false, ...more };
     }),
   };
 }
-const auf = (g: Graph, p: Punkt, max = 30): Lage => { const l = aufKante(g, p, { max }); assert.ok(l); return l; };
-const nah = (a: number, b: number, tol = 0.5) => assert.ok(Math.abs(a - b) <= tol, `${a} statt ${b}`);
-// Quadrat 100 m: a unten links, b unten rechts, c oben rechts, d oben links
+const snapAt = (g: Graph, p: Point, max = 30): Snap => { const l = snapToEdge(g, p, { max }); assert.ok(l); return l; };
+const near = (a: number, b: number, tol = 0.5) => assert.ok(Math.abs(a - b) <= tol, `${a} instead of ${b}`);
+// Square of 100 m: a bottom left, b bottom right, c top right, d top left
 const [a, b, c, d] = [P(0, 0), P(100, 0), P(100, 100), P(0, 100)];
-const quadrat = (ab: Partial<Kante> = {}) => graph([['a', 'b', [a, b], ab], ['b', 'c', [b, c]], ['c', 'd', [c, d]], ['d', 'a', [d, a]]]);
+const square = (attrs: Partial<Edge> = {}) => graph([['a', 'b', [a, b], attrs], ['b', 'c', [b, c]], ['c', 'd', [c, d]], ['d', 'a', [d, a]]]);
 
-test('Dijkstra nimmt den kürzeren Weg und liefert passende Geometrie', () => {
-  const g = quadrat();
-  const r = finde(g, [auf(g, P(10, 0))], [auf(g, P(100, 40))])!;
-  nah(r.meter, 130);
-  nah(laenge(r.geometrie), 130);
-  assert.equal(r.geometrie.length, 3);
+test('Dijkstra takes the shorter path and returns matching geometry', () => {
+  const g = square();
+  const r = findRoute(g, [snapAt(g, P(10, 0))], [snapAt(g, P(100, 40))])!;
+  near(r.metres, 130);
+  near(length(r.geometry), 130);
+  assert.equal(r.geometry.length, 3);
 });
 
-test('Projektion teilt die Kante, springt nicht auf den Knoten; Abstand zählt mit', () => {
-  const g = quadrat();
-  const l = auf(g, P(30, 8));
-  nah(l.m, 30); nah(l.abstand, 8);
-  nah(finde(g, [l], [auf(g, P(60, 0))])!.meter, 38);
-  assert.equal(aufKante(g, P(50, 50), { max: 30 }), null);
+test('Projection splits the edge, does not jump to the vertex; the offset counts', () => {
+  const g = square();
+  const l = snapAt(g, P(30, 8));
+  near(l.m, 30); near(l.offset, 8);
+  near(findRoute(g, [l], [snapAt(g, P(60, 0))])!.metres, 38);
+  assert.equal(snapToEdge(g, P(50, 50), { max: 30 }), null);
 });
 
-test('Gleiche Kante in beide Richtungen, mit Knick', () => {
+test('Same edge in both directions, with a bend', () => {
   const g = graph([['x', 'y', [P(0, 0), P(50, 0), P(50, 50)]]]);
-  const [s, z] = [auf(g, P(20, 0)), auf(g, P(50, 30))];
-  for (const r of [finde(g, [s], [z])!, finde(g, [z], [s])!]) { nah(r.meter, 60); nah(laenge(r.geometrie), 60); assert.equal(r.geometrie.length, 3); }
-  nah(finde(g, [s], [s])!.meter, 0);
+  const [s, z] = [snapAt(g, P(20, 0)), snapAt(g, P(50, 30))];
+  for (const r of [findRoute(g, [s], [z])!, findRoute(g, [z], [s])!]) { near(r.metres, 60); near(length(r.geometry), 60); assert.equal(r.geometry.length, 3); }
+  near(findRoute(g, [s], [s])!.metres, 0);
 });
 
-test('Gleiche Kante gegen die Einbahn: einmal außen herum', () => {
-  const g = quadrat({ einbahn: 1 });
-  const [s, z] = [auf(g, P(70, 0)), auf(g, P(20, 0))];
-  nah(finde(g, [z], [s])!.meter, 50);
-  nah(finde(g, [s], [z])!.meter, 350);
-  const h = quadrat({ einbahn: -1 });
-  nah(finde(h, [auf(h, P(20, 0))], [auf(h, P(70, 0))])!.meter, 350);
+test('Same edge against the one-way: once around the outside', () => {
+  const g = square({ oneWay: 1 });
+  const [s, z] = [snapAt(g, P(70, 0)), snapAt(g, P(20, 0))];
+  near(findRoute(g, [z], [s])!.metres, 50);
+  near(findRoute(g, [s], [z])!.metres, 350);
+  const h = square({ oneWay: -1 });
+  near(findRoute(h, [snapAt(h, P(20, 0))], [snapAt(h, P(70, 0))])!.metres, 350);
 });
 
-test('Gleiche Kante: Umweg über andere Wege kann kürzer sein', () => {
+test('Same edge: a detour over other paths can be shorter', () => {
   const g = graph([['x', 'y', [P(0, 0), P(0, 100), P(5, 100), P(5, 0)]], ['x', 'y', [P(0, 0), P(5, 0)]]]);
-  const r = finde(g, [{ ...auf(g, P(0, 10)) }], [{ ...auf(g, P(5, 10)) }])!;
-  nah(r.meter, 25);
+  const r = findRoute(g, [{ ...snapAt(g, P(0, 10)) }], [{ ...snapAt(g, P(5, 10)) }])!;
+  near(r.metres, 25);
 });
 
-test('Gesperrte Kanten, keine Route, Treppen', () => {
-  const g = quadrat({ gesperrt: true });
-  nah(auf(g, P(10, 1)).abstand, 10, 0.1);
-  nah(finde(g, [auf(g, P(0, 10))], [auf(g, P(100, 10))])!.meter, 280);
-  const zwei = graph([['a', 'b', [a, b]], ['c', 'd', [c, d]]]);
-  assert.equal(finde(zwei, [auf(zwei, a)], [auf(zwei, c)]), null);
-  assert.equal(finde(zwei, [], [auf(zwei, c)]), null);
-  const t = quadrat({ treppe: true });
-  const [s, z] = [aufKante(t, P(0, 10), { max: 5 })!, aufKante(t, P(100, 10), { max: 5 })!];
-  const mit = finde(t, [s], [z])!, ohne = finde(t, [s], [z], { rollen: true })!;
-  nah(mit.meter, 120); assert.equal(mit.treppen, 1);
-  nah(ohne.meter, 280); assert.equal(ohne.treppen, 0);
+test('Blocked edges, no route, stairs', () => {
+  const g = square({ blocked: true });
+  near(snapAt(g, P(10, 1)).offset, 10, 0.1);
+  near(findRoute(g, [snapAt(g, P(0, 10))], [snapAt(g, P(100, 10))])!.metres, 280);
+  const two = graph([['a', 'b', [a, b]], ['c', 'd', [c, d]]]);
+  assert.equal(findRoute(two, [snapAt(two, a)], [snapAt(two, c)]), null);
+  assert.equal(findRoute(two, [], [snapAt(two, c)]), null);
+  const t = square({ stairs: true });
+  const [s, z] = [snapToEdge(t, P(0, 10), { max: 5 })!, snapToEdge(t, P(100, 10), { max: 5 })!];
+  const normal = findRoute(t, [s], [z])!, without = findRoute(t, [s], [z], { stepFree: true })!;
+  near(normal.metres, 120); assert.equal(normal.stairways, 1);
+  near(without.metres, 280); assert.equal(without.stairways, 0);
 });
 
-test('Rollstuhl: rauer Weg nur ohne vernünftigen Umweg, Hängebrücke nie, Meter bleiben echt', () => {
-  const lauf = (belag: 'rau' | 'ungeeignet', von: number) => {
-    const g = quadrat({ belag });
-    const [s, z] = [aufKante(g, P(0, von), { max: 5 })!, aufKante(g, P(100, von), { max: 5 })!];
-    return finde(g, [s], [z], { rollen: true })!;
+test('Wheelchair: rough path only without a sensible detour, never a suspension bridge, metres stay real', () => {
+  const runWith = (surfaceGrade: 'rough' | 'unsuitable', from: number) => {
+    const g = square({ surfaceGrade });
+    const [s, z] = [snapToEdge(g, P(0, from), { max: 5 })!, snapToEdge(g, P(100, from), { max: 5 })!];
+    return findRoute(g, [s], [z], { stepFree: true })!;
   };
-  nah(lauf('rau', 10).meter, 280); // Umweg 280 statt 20 + 4 x 100
-  assert.equal(lauf('rau', 10).rau, 0);
-  nah(lauf('ungeeignet', 10).meter, 280);
+  near(runWith('rough', 10).metres, 280); // Detour of 280 instead of 20 + 4 x 100
+  assert.equal(runWith('rough', 10).rough, 0);
+  near(runWith('unsuitable', 10).metres, 280);
 });
 
-test('Mehrere Starts und Ziele: das günstigste Paar gewinnt', () => {
-  const g = quadrat();
-  const r = finde(g, [auf(g, P(0, 90)), auf(g, P(40, 0))], [auf(g, P(100, 80)), auf(g, P(70, 0))])!;
-  nah(r.meter, 30);
-  assert.deepEqual([r.start, r.ziel], [1, 1]);
+test('Several starts and targets: the cheapest pair wins', () => {
+  const g = square();
+  const r = findRoute(g, [snapAt(g, P(0, 90)), snapAt(g, P(40, 0))], [snapAt(g, P(100, 80)), snapAt(g, P(70, 0))])!;
+  near(r.metres, 30);
+  assert.deepEqual([r.start, r.target], [1, 1]);
 });
 
-test('GPS zieht im Zweifel den Weg im Freien vor', () => {
-  const g = graph([['t', 'u', [P(0, 0), P(100, 0)], { innen: true }], ['v', 'w', [P(0, 6), P(100, 6)]]]);
-  assert.equal(aufKante(g, P(50, 1), { max: 30 })!.kante.von, 't');
-  assert.equal(aufKante(g, P(50, 1), { max: 30, innenAufschlag: 10 })!.kante.von, 'v');
+test('In doubt GPS prefers the outdoor path', () => {
+  const g = graph([['t', 'u', [P(0, 0), P(100, 0)], { indoor: true }], ['v', 'w', [P(0, 6), P(100, 6)]]]);
+  assert.equal(snapToEdge(g, P(50, 1), { max: 30 })!.edge.from, 't');
+  assert.equal(snapToEdge(g, P(50, 1), { max: 30, indoorPenalty: 10 })!.edge.from, 'v');
 });
 
-test('Gehzeit', () => {
-  assert.equal(gehminuten(400, 4), 6);
-  assert.equal(gehminuten(401, 4), 7);
-  assert.equal(gehminuten(0, 4), 1);
+test('Walking time', () => {
+  assert.equal(walkMinutes(400, 4), 6);
+  assert.equal(walkMinutes(401, 4), 7);
+  assert.equal(walkMinutes(0, 4), 1);
 });
 
-test('Echte Daten: Dijkstra stimmt mit Floyd-Warshall überein', async () => {
+test('Real data: Dijkstra agrees with Floyd-Warshall', async () => {
   const g = JSON.parse(await readFile(new URL('../data/graph.json', import.meta.url), 'utf8')) as Graph;
-  const ids = Object.keys(g.knoten), nr = new Map(ids.map((k, i) => [k, i])), n = ids.length;
+  const ids = Object.keys(g.vertices), index = new Map(ids.map((k, i) => [k, i])), n = ids.length;
   const m = new Float64Array(n * n).fill(Infinity);
   for (let i = 0; i < n; i++) m[i * n + i] = 0;
-  for (const k of g.kanten) if (!k.gesperrt) {
-    const [x, y] = [nr.get(k.von)!, nr.get(k.nach)!];
-    if (k.einbahn !== -1) m[x * n + y] = Math.min(m[x * n + y], k.laenge);
-    if (k.einbahn !== 1) m[y * n + x] = Math.min(m[y * n + x], k.laenge);
+  for (const k of g.edges) if (!k.blocked) {
+    const [x, y] = [index.get(k.from)!, index.get(k.to)!];
+    if (k.oneWay !== -1) m[x * n + y] = Math.min(m[x * n + y], k.length);
+    if (k.oneWay !== 1) m[y * n + x] = Math.min(m[y * n + x], k.length);
   }
   for (let k = 0; k < n; k++) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
     const x = m[i * n + k] + m[k * n + j];
     if (x < m[i * n + j]) m[i * n + j] = x;
   }
-  const offen = g.kanten.filter((k) => !k.gesperrt);
-  let geprueft = 0;
+  const openEdges = g.edges.filter((k) => !k.blocked);
+  let verified = 0;
   for (let i = 0; i < 300; i++) {
-    const [s, z] = [offen[(i * 37) % offen.length], offen[(i * 101 + 13) % offen.length]];
+    const [s, z] = [openEdges[(i * 37) % openEdges.length], openEdges[(i * 101 + 13) % openEdges.length]];
     if (s === z) continue;
-    const lage = (kante: Kante, teil: number): Lage => ({ kante, m: kante.laenge * teil, punkt: kante.geometrie[0], abstand: 0 });
-    const [ls, lz] = [lage(s, 0.3), lage(z, 0.6)];
-    let soll = Infinity;
-    for (const [x, dx] of [[s.nach, s.einbahn !== -1 ? 0.7 : Infinity], [s.von, s.einbahn !== 1 ? 0.3 : Infinity]] as const)
-      for (const [y, dy] of [[z.von, z.einbahn !== -1 ? 0.6 : Infinity], [z.nach, z.einbahn !== 1 ? 0.4 : Infinity]] as const)
-        soll = Math.min(soll, dx * s.laenge + m[nr.get(x)! * n + nr.get(y)!] + dy * z.laenge);
-    const r = finde(g, [ls], [lz]);
-    if (soll === Infinity) assert.equal(r, null);
-    else { nah(r!.meter, soll, 0.01); nah(laenge(r!.geometrie), soll, 0.6); geprueft++; }
+    const snap = (edge: Edge, part: number): Snap => ({ edge, m: edge.length * part, point: edge.geometry[0], offset: 0 });
+    const [ls, lz] = [snap(s, 0.3), snap(z, 0.6)];
+    let expected = Infinity;
+    for (const [x, dx] of [[s.to, s.oneWay !== -1 ? 0.7 : Infinity], [s.from, s.oneWay !== 1 ? 0.3 : Infinity]] as const)
+      for (const [y, dy] of [[z.from, z.oneWay !== -1 ? 0.6 : Infinity], [z.to, z.oneWay !== 1 ? 0.4 : Infinity]] as const)
+        expected = Math.min(expected, dx * s.length + m[index.get(x)! * n + index.get(y)!] + dy * z.length);
+    const r = findRoute(g, [ls], [lz]);
+    if (expected === Infinity) assert.equal(r, null);
+    else { near(r!.metres, expected, 0.01); near(length(r!.geometry), expected, 0.6); verified++; }
   }
-  assert.ok(geprueft > 250);
+  assert.ok(verified > 250);
 });

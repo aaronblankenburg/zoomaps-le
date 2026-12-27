@@ -10,17 +10,17 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/graph.mjs && node scripts/karte.mjs && tsc && vite build",
+    "build": "node scripts/graph.mjs && node scripts/map.mjs && tsc && vite build",
     "preview": "vite preview",
-    "osm:holen": "node scripts/fetch-osm.mjs",
+    "osm:fetch": "node scripts/fetch-osm.mjs",
     "graph": "node scripts/graph.mjs",
-    "sichtpunkte": "node scripts/sichtpunkte.mjs",
-    "korrektur": "node scripts/korrektur.mjs",
-    "bericht": "node scripts/analyse.mjs",
-    "karte": "node scripts/karte.mjs",
-    "daten": "node scripts/graph.mjs && node scripts/sichtpunkte.mjs && node scripts/analyse.mjs && node scripts/karte.mjs",
+    "viewpoints": "node scripts/viewpoints.mjs",
+    "correction": "node scripts/correction.mjs",
+    "report": "node scripts/analyze.mjs",
+    "map": "node scripts/map.mjs",
+    "data": "node scripts/graph.mjs && node scripts/viewpoints.mjs && node scripts/analyze.mjs && node scripts/map.mjs",
     "test": "node --test",
-    "test:app": "node --test e2e/bedienung.mjs e2e/funktionen.mjs e2e/offline.mjs e2e/bearbeiten.mjs"
+    "test:app": "node --test e2e/controls.mjs e2e/features.mjs e2e/offline.mjs e2e/editing.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^6.23.1"

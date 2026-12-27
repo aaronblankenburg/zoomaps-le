@@ -1,0 +1,924 @@
+{
+"animals": [
+ {
+  "id": "gondwanaland",
+  "name": "Gondwanaland",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "Ziel ist der Eingang der Halle.",
+  "viewpoints": [
+   {"lat":51.350392,"lon":12.370061,"verified":false}
+  ]
+ },
+ {
+  "id": "krallenaffen",
+  "name": "Krallenaffen",
+  "zone": "Gründer-Garten",
+  "status": "winter",
+  "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "places": [
+   {"lat":51.348682,"lon":12.370208,"verified":false,"hand":true},
+   {"lat":51.348741,"lon":12.370103,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.348729,"lon":12.370364,"verified":false}
+  ]
+ },
+ {
+  "id": "quallen",
+  "name": "Quallen",
+  "zone": "Gründer-Garten",
+  "status": "active",
+  "hint": "",
+  "places": [
+   {"lat":51.348865,"lon":12.369561,"verified":false,"hand":true}
+  ],
+  "viewpoints": [
+   {"lat":51.348946,"lon":12.369456,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "fische-aquarium",
+  "name": "Fische (Aquarium)",
+  "zone": "Gründer-Garten",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.348949,"lon":12.369794,"verified":false}
+  ]
+ },
+ {
+  "id": "krokodile-reptilien-terrarium",
+  "name": "Krokodile/Reptilien (Terrarium)",
+  "zone": "Gründer-Garten",
+  "status": "active",
+  "hint": "",
+  "places": [
+   {"lat":51.349155,"lon":12.368919,"verified":false,"hand":true}
+  ],
+  "viewpoints": [
+   {"lat":51.34915,"lon":12.369162,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "koala",
+  "name": "Koala",
+  "zone": "Gründer-Garten",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.349506,"lon":12.369906,"verified":false}
+  ]
+ },
+ {
+  "id": "wellensittich",
+  "name": "Wellensittich",
+  "zone": "Gründer-Garten",
+  "status": "active",
+  "hint": "",
+  "places": [
+   {"lat":51.349653,"lon":12.36952,"verified":false,"hand":true}
+  ],
+  "viewpoints": [
+   {"lat":51.349603,"lon":12.36956,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "lippenbaer",
+  "name": "Lippenbär",
+  "zone": "Asien",
+  "status": "winter",
+  "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "viewpoints": [
+   {"lat":51.349435,"lon":12.36935,"verified":false},
+   {"lat":51.349473,"lon":12.368904,"verified":false},
+   {"lat":51.349802,"lon":12.369467,"verified":false}
+  ]
+ },
+ {
+  "id": "rhesusaffe",
+  "name": "Rhesusaffe",
+  "zone": "Asien",
+  "status": "winter",
+  "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "viewpoints": [
+   {"lat":51.349435,"lon":12.36935,"verified":false},
+   {"lat":51.349802,"lon":12.369467,"verified":false}
+  ]
+ },
+ {
+  "id": "loris",
+  "name": "Loris",
+  "zone": "Asien",
+  "status": "winter",
+  "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "viewpoints": [
+   {"lat":51.350111,"lon":12.368571,"verified":false},
+   {"lat":51.350388,"lon":12.3679,"verified":false},
+   {"lat":51.350496,"lon":12.368322,"verified":false}
+  ]
+ },
+ {
+  "id": "schneeleopard",
+  "name": "Schneeleopard",
+  "zone": "Asien",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.350673,"lon":12.369634,"verified":false,"hand":true},
+   {"lat":51.350753,"lon":12.369852,"verified":false,"hand":true},
+   {"lat":51.35099,"lon":12.369708,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "roter-panda",
+  "name": "Roter Panda",
+  "zone": "Asien",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.35053,"lon":12.369392,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "gaensegeier",
+  "name": "Gänsegeier",
+  "zone": "Asien",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.350967,"lon":12.369618,"verified":false},
+   {"lat":51.351248,"lon":12.36961,"verified":false}
+  ]
+ },
+ {
+  "id": "pfau",
+  "name": "Pfau",
+  "zone": "Asien",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.351127,"lon":12.369287,"verified":false}
+  ]
+ },
+ {
+  "id": "asiatischer-elefant",
+  "name": "Asiatischer Elefant",
+  "zone": "Asien",
+  "status": "active",
+  "hint": "",
+  "places": [
+   {"lat":51.351666,"lon":12.370152,"verified":false,"hand":true}
+  ],
+  "viewpoints": [
+   {"lat":51.351471,"lon":12.370035,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "schuppentier",
+  "name": "Schuppentier",
+  "zone": "Asien",
+  "status": "active",
+  "hint": "",
+  "places": [
+   {"lat":51.351938,"lon":12.369988,"verified":false,"hand":true}
+  ],
+  "viewpoints": [
+   {"lat":51.35192,"lon":12.369873,"verified":false}
+  ]
+ },
+ {
+  "id": "anoa",
+  "name": "Anoa",
+  "zone": "Asien",
+  "status": "rebuilding",
+  "hint": "Anlage wird laut Zooplan noch umgestaltet.",
+  "viewpoints": [
+   {"lat":51.351791,"lon":12.367787,"verified":false},
+   {"lat":51.351513,"lon":12.367586,"verified":false}
+  ]
+ },
+ {
+  "id": "pustelschwein",
+  "name": "Pustelschwein",
+  "zone": "Asien",
+  "status": "rebuilding",
+  "hint": "Anlage wird laut Zooplan noch umgestaltet.",
+  "viewpoints": [
+   {"lat":51.351749,"lon":12.368174,"verified":false}
+  ]
+ },
+ {
+  "id": "wildpferd",
+  "name": "Wildpferd",
+  "zone": "Asien",
+  "status": "rebuilding",
+  "hint": "Anlage wird laut Zooplan noch umgestaltet.",
+  "viewpoints": [
+   {"lat":51.3509,"lon":12.368455,"verified":false},
+   {"lat":51.351006,"lon":12.367748,"verified":false}
+  ]
+ },
+ {
+  "id": "amurtiger",
+  "name": "Amurtiger",
+  "zone": "Asien",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.352026,"lon":12.368118,"verified":false,"hand":true},
+   {"lat":51.352052,"lon":12.368001,"verified":false,"hand":true},
+   {"lat":51.352007,"lon":12.367909,"verified":false,"hand":true},
+   {"lat":51.35196,"lon":12.367645,"verified":false,"hand":true},
+   {"lat":51.351984,"lon":12.367558,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "amurleopard",
+  "name": "Amurleopard",
+  "zone": "Asien",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.352215,"lon":12.367361,"verified":false}
+  ]
+ },
+ {
+  "id": "gorilla",
+  "name": "Gorilla",
+  "zone": "Pongoland",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.352555,"lon":12.365313,"verified":false},
+   {"lat":51.352769,"lon":12.366023,"verified":false},
+   {"lat":51.352464,"lon":12.366402,"verified":false,"hand":true},
+   {"lat":51.353157,"lon":12.365707,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "schimpanse",
+  "name": "Schimpanse",
+  "zone": "Pongoland",
+  "status": "active",
+  "hint": "",
+  "places": [
+   {"lat":51.353009,"lon":12.366484,"verified":false,"hand":true},
+   {"lat":51.35365,"lon":12.365161,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.352746,"lon":12.366101,"verified":false},
+   {"lat":51.35307,"lon":12.365915,"verified":false},
+   {"lat":51.353466,"lon":12.365018,"verified":false,"hand":true},
+   {"lat":51.352608,"lon":12.36689,"verified":false},
+   {"lat":51.353141,"lon":12.365764,"verified":false,"hand":true},
+   {"lat":51.35324,"lon":12.3656,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "bonobo",
+  "name": "Bonobo",
+  "zone": "Pongoland",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.352639,"lon":12.364481,"verified":false},
+   {"lat":51.353234,"lon":12.365604,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "orang-utan",
+  "name": "Orang-Utan",
+  "zone": "Pongoland",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.353179,"lon":12.364228,"verified":false},
+   {"lat":51.353384,"lon":12.365448,"verified":false,"hand":true},
+   {"lat":51.35348,"lon":12.364891,"verified":false}
+  ]
+ },
+ {
+  "id": "tiere-im-streichelkral-pongoland",
+  "name": "Tiere im Streichelkral Pongoland",
+  "zone": "Pongoland",
+  "status": "active",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "viewpoints": [
+   {"lat":51.353761,"lon":12.364154,"verified":false}
+  ]
+ },
+ {
+  "id": "leierhirsch",
+  "name": "Leierhirsch",
+  "zone": "Afrika",
+  "status": "rebuilding",
+  "hint": "Anlage wird laut Zooplan noch umgestaltet.",
+  "viewpoints": [
+   {"lat":51.353473,"lon":12.363414,"verified":false},
+   {"lat":51.353201,"lon":12.363291,"verified":false}
+  ]
+ },
+ {
+  "id": "weissnackenkranich",
+  "name": "Weißnackenkranich",
+  "zone": "Afrika",
+  "status": "rebuilding",
+  "hint": "Anlage wird laut Zooplan noch umgestaltet.",
+  "viewpoints": [
+   {"lat":51.353186,"lon":12.363285,"verified":false}
+  ]
+ },
+ {
+  "id": "weitere-hirschart-waldgehege",
+  "name": "Weitere Hirschart (Waldgehege)",
+  "zone": "Afrika",
+  "status": "rebuilding",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet. Anlage wird laut Zooplan noch umgestaltet.",
+  "viewpoints": [
+   {"lat":51.353708,"lon":12.363732,"verified":false}
+  ]
+ },
+ {
+  "id": "okapi",
+  "name": "Okapi",
+  "zone": "Afrika",
+  "status": "winter",
+  "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "viewpoints": [
+   {"lat":51.352872,"lon":12.364034,"verified":false},
+   {"lat":51.353308,"lon":12.363701,"verified":false},
+   {"lat":51.35317,"lon":12.363282,"verified":false}
+  ]
+ },
+ {
+  "id": "giraffe",
+  "name": "Giraffe",
+  "zone": "Afrika",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.352584,"lon":12.363592,"verified":false},
+   {"lat":51.352315,"lon":12.364323,"verified":false},
+   {"lat":51.35183,"lon":12.364319,"verified":false}
+  ]
+ },
+ {
+  "id": "flamingo-afrika",
+  "name": "Flamingo (Afrika)",
+  "zone": "Afrika",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.352421,"lon":12.363992,"verified":false}
+  ]
+ },
+ {
+  "id": "zebra",
+  "name": "Zebra",
+  "zone": "Afrika",
+  "status": "winter",
+  "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "viewpoints": [
+   {"lat":51.352315,"lon":12.364323,"verified":false},
+   {"lat":51.35183,"lon":12.364319,"verified":false},
+   {"lat":51.351698,"lon":12.365094,"verified":false}
+  ]
+ },
+ {
+  "id": "saebelantilope",
+  "name": "Säbelantilope",
+  "zone": "Afrika",
+  "status": "winter",
+  "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "viewpoints": [
+   {"lat":51.352315,"lon":12.364323,"verified":false},
+   {"lat":51.35183,"lon":12.364319,"verified":false},
+   {"lat":51.351698,"lon":12.365094,"verified":false}
+  ]
+ },
+ {
+  "id": "loewe",
+  "name": "Löwe",
+  "zone": "Afrika",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.351961,"lon":12.365241,"verified":false},
+   {"lat":51.351875,"lon":12.365536,"verified":false,"hand":true},
+   {"lat":51.351945,"lon":12.365768,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "erdmaennchen",
+  "name": "Erdmännchen",
+  "zone": "Afrika",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.351721,"lon":12.366024,"verified":false}
+  ]
+ },
+ {
+  "id": "hyaene",
+  "name": "Hyäne",
+  "zone": "Afrika",
+  "status": "active",
+  "hint": "",
+  "places": [
+   {"lat":51.351509,"lon":12.365891,"verified":false,"hand":true}
+  ],
+  "viewpoints": [
+   {"lat":51.351576,"lon":12.36608,"verified":false,"hand":true},
+   {"lat":51.351235,"lon":12.366247,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "ziegen-streichelkral-kiwara-dorf",
+  "name": "Ziegen (Streichelkral Kiwara-Dorf)",
+  "zone": "Afrika",
+  "status": "active",
+  "hint": "",
+  "places": [
+   {"lat":51.351519,"lon":12.366383,"verified":false,"hand":true}
+  ],
+  "viewpoints": [
+   {"lat":51.351361,"lon":12.366516,"verified":false,"hand":true},
+   {"lat":51.351477,"lon":12.366246,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "thomsongazelle",
+  "name": "Thomsongazelle",
+  "zone": "Afrika",
+  "status": "winter",
+  "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "viewpoints": [
+   {"lat":51.352315,"lon":12.364323,"verified":false},
+   {"lat":51.35183,"lon":12.364319,"verified":false},
+   {"lat":51.351698,"lon":12.365094,"verified":false}
+  ]
+ },
+ {
+  "id": "spitzmaulnashorn",
+  "name": "Spitzmaulnashorn",
+  "zone": "Afrika",
+  "status": "winter",
+  "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "viewpoints": [
+   {"lat":51.350483,"lon":12.367196,"verified":false,"hand":true},
+   {"lat":51.350412,"lon":12.367596,"verified":false},
+   {"lat":51.349944,"lon":12.367243,"verified":false,"hand":true},
+   {"lat":51.350055,"lon":12.366657,"verified":false,"hand":true},
+   {"lat":51.350652,"lon":12.366963,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "gepard",
+  "name": "Gepard",
+  "zone": "Afrika",
+  "status": "winter",
+  "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "places": [
+   {"lat":51.350145,"lon":12.367475,"verified":false,"hand":true}
+  ],
+  "viewpoints": [
+   {"lat":51.349945,"lon":12.36723,"verified":false,"hand":true},
+   {"lat":51.350135,"lon":12.36781,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "husarenaffe",
+  "name": "Husarenaffe",
+  "zone": "Afrika",
+  "status": "winter",
+  "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "places": [
+   {"lat":51.350281,"lon":12.367641,"verified":false,"hand":true}
+  ],
+  "viewpoints": [
+   {"lat":51.350324,"lon":12.367747,"verified":false}
+  ]
+ },
+ {
+  "id": "stachelschwein",
+  "name": "Stachelschwein",
+  "zone": "Afrika",
+  "status": "winter",
+  "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "places": [
+   {"lat":51.350479,"lon":12.36769,"verified":false,"hand":true}
+  ],
+  "viewpoints": [
+   {"lat":51.350398,"lon":12.367693,"verified":false}
+  ]
+ },
+ {
+  "id": "lama",
+  "name": "Lama",
+  "zone": "Südamerika",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.349771,"lon":12.367616,"verified":false}
+  ]
+ },
+ {
+  "id": "aras-amazonien",
+  "name": "Aras (Amazonien)",
+  "zone": "Südamerika",
+  "status": "winter",
+  "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "viewpoints": [
+   {"lat":51.349675,"lon":12.36808,"verified":false},
+   {"lat":51.349877,"lon":12.368383,"verified":false}
+  ]
+ },
+ {
+  "id": "meerschweinchen",
+  "name": "Meerschweinchen",
+  "zone": "Südamerika",
+  "status": "winter",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet. Im Winter eventuell nur eingeschränkt zu sehen.",
+  "viewpoints": [
+   {"lat":51.349235,"lon":12.367565,"verified":false}
+  ]
+ },
+ {
+  "id": "capybara",
+  "name": "Capybara",
+  "zone": "Südamerika",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.349008,"lon":12.368289,"verified":false},
+   {"lat":51.349283,"lon":12.368203,"verified":false}
+  ]
+ },
+ {
+  "id": "chaco-pekari",
+  "name": "Chaco-Pekari",
+  "zone": "Südamerika",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.348868,"lon":12.368035,"verified":false}
+  ]
+ },
+ {
+  "id": "maehnenwolf",
+  "name": "Mähnenwolf",
+  "zone": "Südamerika",
+  "status": "active",
+  "hint": "",
+  "places": [
+   {"lat":51.348612,"lon":12.368146,"verified":false,"hand":true}
+  ],
+  "viewpoints": [
+   {"lat":51.348824,"lon":12.367994,"verified":false},
+   {"lat":51.348544,"lon":12.367959,"verified":false}
+  ]
+ },
+ {
+  "id": "grosser-ameisenbaer",
+  "name": "Großer Ameisenbär",
+  "zone": "Südamerika",
+  "status": "active",
+  "hint": "",
+  "places": [
+   {"lat":51.348695,"lon":12.368161,"verified":false,"hand":true}
+  ],
+  "viewpoints": [
+   {"lat":51.348824,"lon":12.367994,"verified":false},
+   {"lat":51.348544,"lon":12.367959,"verified":false}
+  ]
+ },
+ {
+  "id": "guanako",
+  "name": "Guanako",
+  "zone": "Südamerika",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.348265,"lon":12.368884,"verified":false},
+   {"lat":51.34817,"lon":12.368474,"verified":false}
+  ]
+ },
+ {
+  "id": "nandu",
+  "name": "Nandu",
+  "zone": "Südamerika",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.348265,"lon":12.368884,"verified":false},
+   {"lat":51.34817,"lon":12.368474,"verified":false}
+  ]
+ },
+ {
+  "id": "humboldtpinguin",
+  "name": "Humboldtpinguin",
+  "zone": "Südamerika",
+  "status": "active",
+  "hint": "",
+  "places": [
+   {"lat":51.348031,"lon":12.368982,"verified":false,"hand":true}
+  ],
+  "viewpoints": [
+   {"lat":51.348059,"lon":12.368631,"verified":false,"hand":true},
+   {"lat":51.348224,"lon":12.369163,"verified":false,"hand":true},
+   {"lat":51.347957,"lon":12.368966,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "seevoegel-pelikan-feuerland",
+  "name": "Seevögel/Pelikan (Feuerland)",
+  "zone": "Südamerika",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.347909,"lon":12.368662,"verified":false},
+   {"lat":51.348007,"lon":12.368258,"verified":false},
+   {"lat":51.348242,"lon":12.368707,"verified":false}
+  ]
+ },
+ {
+  "id": "pudu",
+  "name": "Pudu",
+  "zone": "Südamerika",
+  "status": "rebuilding",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet. Anlage wird laut Zooplan noch umgestaltet.",
+  "viewpoints": [
+   {"lat":51.34729,"lon":12.368685,"verified":false}
+  ]
+ },
+ {
+  "id": "kalifornischer-seeloewe",
+  "name": "Kalifornischer Seelöwe",
+  "zone": "Südamerika",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.347839,"lon":12.368984,"verified":false},
+   {"lat":51.34756,"lon":12.368952,"verified":false},
+   {"lat":51.347705,"lon":12.368578,"verified":false}
+  ]
+ },
+ {
+  "id": "ziegen-el-ranchito",
+  "name": "Ziegen (El Ranchito)",
+  "zone": "Südamerika",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.348183,"lon":12.369692,"verified":false},
+   {"lat":51.348274,"lon":12.370116,"verified":false}
+  ]
+ },
+ {
+  "id": "flamingo-suedamerika",
+  "name": "Flamingo (Südamerika)",
+  "zone": "Südamerika",
+  "status": "active",
+  "hint": "",
+  "viewpoints": [
+   {"lat":51.348044,"lon":12.37016,"verified":false,"hand":true},
+   {"lat":51.348098,"lon":12.369919,"verified":false,"hand":true}
+  ]
+ },
+ {
+  "id": "faultier",
+  "name": "Faultier",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350215,"lon":12.371715,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350215,"lon":12.371715,"verified":false}
+  ]
+ },
+ {
+  "id": "riesenotter",
+  "name": "Riesenotter",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350003,"lon":12.372051,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350003,"lon":12.372051,"verified":false}
+  ]
+ },
+ {
+  "id": "ozelot",
+  "name": "Ozelot",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350257,"lon":12.371984,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350257,"lon":12.371984,"verified":false}
+  ]
+ },
+ {
+  "id": "kronenmaki",
+  "name": "Kronenmaki",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350833,"lon":12.372035,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350833,"lon":12.372035,"verified":false}
+  ]
+ },
+ {
+  "id": "strahlenschildkroete",
+  "name": "Strahlenschildkröte",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350841,"lon":12.371988,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350841,"lon":12.371988,"verified":false}
+  ]
+ },
+ {
+  "id": "kirk-dikdik",
+  "name": "Kirk-Dikdik",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350915,"lon":12.371919,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350915,"lon":12.371919,"verified":false}
+  ]
+ },
+ {
+  "id": "eulenkopfmeerkatze",
+  "name": "Eulenkopfmeerkatze",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350981,"lon":12.371972,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350981,"lon":12.371972,"verified":false}
+  ]
+ },
+ {
+  "id": "zwergflusspferd",
+  "name": "Zwergflusspferd",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.351044,"lon":12.371843,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.351044,"lon":12.371843,"verified":false}
+  ]
+ },
+ {
+  "id": "dianameerkatze",
+  "name": "Dianameerkatze",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350971,"lon":12.371722,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350971,"lon":12.371722,"verified":false}
+  ]
+ },
+ {
+  "id": "fischkatze",
+  "name": "Fischkatze",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350983,"lon":12.371355,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350983,"lon":12.371355,"verified":false}
+  ]
+ },
+ {
+  "id": "zwergotter",
+  "name": "Zwergotter",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350661,"lon":12.370736,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350661,"lon":12.370736,"verified":false}
+  ]
+ },
+ {
+  "id": "braune-landschildkroete",
+  "name": "Braune Landschildkröte",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350667,"lon":12.370668,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350667,"lon":12.370668,"verified":false}
+  ]
+ },
+ {
+  "id": "sunda-gavial",
+  "name": "Sunda-Gavial",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350481,"lon":12.370812,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350481,"lon":12.370812,"verified":false}
+  ]
+ },
+ {
+  "id": "komodowaran",
+  "name": "Komodowaran",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350478,"lon":12.370928,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350478,"lon":12.370928,"verified":false}
+  ]
+ },
+ {
+  "id": "schabrackentapir",
+  "name": "Schabrackentapir",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350673,"lon":12.371174,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350673,"lon":12.371174,"verified":false}
+  ]
+ },
+ {
+  "id": "affen-der-tropischen-affeninsel",
+  "name": "Affen der Tropischen Affeninsel",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.35044,"lon":12.371693,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.35044,"lon":12.371693,"verified":false}
+  ]
+ },
+ {
+  "id": "hornvogel",
+  "name": "Hornvogel",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.35073,"lon":12.37082,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.35073,"lon":12.37082,"verified":false}
+  ]
+ },
+ {
+  "id": "nachtaktive-tiere-vulkanstollen",
+  "name": "Nachtaktive Tiere (Vulkanstollen)",
+  "zone": "Gondwanaland",
+  "status": "active",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.35031,"lon":12.370705,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350348,"lon":12.370727,"verified":false}
+  ]
+ }
+]
+}

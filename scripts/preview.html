@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zoopfad LE – Datenvorschau</title>
+<style>
+  :root { color-scheme: light; font: 15px/1.4 system-ui, sans-serif; color: #1c2420; }
+  body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: #f4f3ee; }
+  header { padding: .6rem 1rem; background: #fff; border-bottom: 1px solid #cfd3cc; }
+  h1 { font-size: 1.05rem; margin: 0 0 .3rem; }
+  #filter { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+  #filter label { white-space: nowrap; }
+  i { display: inline-block; width: 1.4em; height: .35em; vertical-align: middle; margin-right: .3em; border-radius: 2px; }
+  main { flex: 1; min-height: 0; position: relative; }
+  svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  #info { position: absolute; left: .7rem; top: .7rem; max-width: min(24rem, 85vw); max-height: 55%; overflow: auto; background: #fff; border: 1px solid #aeb5ac; border-radius: 6px; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  #info:empty { display: none; }
+  footer { padding: .4rem 1rem; background: #fff; border-top: 1px solid #cfd3cc; font-size: .85rem; }
+  path, circle, line { vector-effect: non-scaling-stroke; }
+  .boundary { fill: #fff; stroke: #1c2420; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .enclosure { fill: #d9e6c4; stroke: #6d8a45; }
+  .water { fill: #c5dcec; stroke: none; }
+  .building { fill: #dcd6cf; stroke: #a59c92; }
+  .construction { fill: #f3d9a8; stroke: #b7791f; }
+  .path { fill: none; stroke-width: 3; stroke-linecap: round; }
+  .path.surface { stroke-width: 1.5; }
+  .path.doubtful { stroke: #b7791f; stroke-dasharray: 5 5; stroke-width: 2.5; }
+  .path.blocked { stroke: #8b8f8a; stroke-dasharray: 1 5; stroke-width: 2; }
+  .point { stroke: #fff; stroke-width: 1; }
+  .gap { stroke: #d0006f; stroke-width: 2; fill: none; }
+  .active { stroke: #000 !important; stroke-width: 5 !important; }
+  text { font-size: 11px; fill: #33421f; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 3px; pointer-events: none; }
+</style>
+<header>
+  <h1>Datenvorschau</h1>
+  <div id="filter"></div>
+</header>
+<main><svg id="map" role="img" aria-label="Wege und Gehege im Zoo Leipzig"></svg><div id="info" aria-live="polite"></div></main>
+<footer><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a> · Inoffizielles Projekt, nicht mit der Zoo Leipzig GmbH verbunden · <span id="as-of"></span></footer>
+<script>
+const D = /*DATA*/null;
+const COLOURS = ['#0b5fa5', '#c2410c', '#7c3aed', '#0f766e', '#be123c', '#4d7c0f', '#a21caf', '#92400e', '#0e7490', '#57534e'];
+const color = (n) => COLOURS[(n - 1) % COLOURS.length];
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('map'), info = document.getElementById('info');
+document.getElementById('as-of').textContent = 'OSM-Stand ' + D.asOf.slice(0, 10);
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e; };
+const line = (c) => 'M' + c.map((p) => p.join(' ')).join('L');
+
+const LAYERS = [
+  ['boundary', 'Zoogrenze', null], ['water', 'Wasser', '#c5dcec'], ['construction', 'Baustelle', '#f3d9a8'], ['enclosure', 'Gehege', '#a9c37d'],
+  ['building', 'Gebäude', '#dcd6cf'], ['blocked', 'Gesperrte Wege', '#8b8f8a'], ['doubtful', 'Zweifelsfälle', '#b7791f'],
+  ['visitor', 'Besucherwege (Farbe = Komponente)', COLOURS[0]], ['points', 'Tiere/WC als Punkt', '#6d8a45'], ['gaps', 'Lücken', '#d0006f'], ['view', 'Sichtpunkte (hohl = ungeprüft)', '#c2410c'], ['names', 'Namen', null],
+];
+const G = {};
+for (const [id, title, f] of LAYERS) {
+  G[id] = el('g', { id }, svg);
+  if (id === 'boundary') continue;
+  const l = document.createElement('label'), c = document.createElement('input');
+  c.type = 'checkbox'; c.checked = true;
+  c.onchange = () => { G[id].style.display = c.checked ? '' : 'none'; };
+  l.append(c, ' ');
+  if (f) { const i = document.createElement('i'); i.style.background = f; l.append(i); }
+  l.append(title);
+  document.getElementById('filter').append(l);
+}
+let active;
+const show = (e, title, tags) => {
+  e.addEventListener('click', () => {
+    if (dragged) return;
+    active?.classList.remove('active'); active = e; e.classList.add('active');
+    info.replaceChildren();
+    const b = document.createElement('strong'); b.textContent = title; info.append(b);
+    for (const [k, v] of Object.entries(tags ?? {})) { const d = document.createElement('div'); d.textContent = k + ' = ' + v; info.append(d); }
+  });
+};
+const texts = [];
+for (const f of D.features) {
+  let e;
+  if (f.type === 'Point') {
+    e = el('circle', { class: 'point', cx: f.c[0], cy: f.c[1], r: 3, fill: f.kind === 'wc' ? '#0e7490' : '#6d8a45' }, G.points);
+  } else {
+    const d = f.type === 'Polygon' ? f.c.map((r) => line(r) + 'Z').join('') : line(f.c);
+    const target = f.kind === 'path' ? f.accessClass : f.kind === 'wc' ? 'building' : f.kind;
+    e = el('path', { d, class: f.kind + ' ' + (f.accessClass ?? '') + (f.areaFeature ? ' surface' : ''), 'fill-rule': 'evenodd' }, G[target]);
+    if (f.type === 'LineString' && f.kind !== 'path') e.style.fill = 'none';
+    if (f.component) e.style.stroke = color(f.component);
+  }
+  show(e, f.osm + (f.component ? ' · Komponente ' + f.component : f.accessClass ? ' · ' + f.accessClass : ''), f.tags);
+  if (f.kind === 'enclosure' && f.tags.name) {
+    const p = f.type === 'Point' ? [f.c[0], f.c[1] - 4] : f.type === 'Polygon' ? centre(f.c[0]) : f.c[0];
+    const t = el('text', {}, G.names); t.textContent = f.tags.name; texts.push([t, p]);
+  }
+}
+function centre(r) { const x = r.map((p) => p[0]), y = r.map((p) => p[1]); return [(Math.min(...x) + Math.max(...x)) / 2, (Math.min(...y) + Math.max(...y)) / 2]; }
+for (const l of D.gaps) {
+  el('line', { class: 'gap', x1: l.a[0], y1: l.a[1], x2: l.b[0], y2: l.b[1] }, G.gaps);
+  show(el('circle', { class: 'gap', cx: l.a[0], cy: l.a[1], r: 6, 'pointer-events': 'all' }, G.gaps), l.text);
+}
+for (const k of D.crossings) show(el('circle', { class: 'gap', cx: k.a[0], cy: k.a[1], r: 4, 'pointer-events': 'all' }, G.gaps), k.text);
+for (const s of D.viewpoints) {
+  show(el('circle', { cx: s.a[0], cy: s.a[1], r: 2.5, fill: s.tags.verified ? '#c2410c' : '#fff', stroke: '#c2410c', 'stroke-width': 2 }, G.view), s.name, s.tags);
+}
+const start = el('circle', { cx: D.entranceId[0], cy: D.entranceId[1], r: 5, fill: '#111', stroke: '#fff' }, svg);
+show(start, 'Haupteingang');
+
+const gr = D.features.find((f) => f.kind === 'boundary').c[0];
+const xs = gr.map((p) => p[0]), ys = gr.map((p) => p[1]);
+let v = [Math.min(...xs) - 15, Math.min(...ys) - 15, Math.max(...xs) - Math.min(...xs) + 30, Math.max(...ys) - Math.min(...ys) + 30];
+const scale = () => Math.max(v[2] / svg.clientWidth, v[3] / svg.clientHeight);
+function draw() {
+  svg.setAttribute('viewBox', v.join(' '));
+  const m = scale();
+  for (const [t, p] of texts) t.setAttribute('transform', `translate(${p[0]} ${p[1]}) scale(${m})`);
+}
+const zoom = (f, cx, cy) => {
+  const r = svg.getBoundingClientRect(), m = scale();
+  const x = v[0] + v[2] / 2 + (cx - r.left - r.width / 2) * m, y = v[1] + v[3] / 2 + (cy - r.top - r.height / 2) * m;
+  v = [x - (x - v[0]) * f, y - (y - v[1]) * f, v[2] * f, v[3] * f]; draw();
+};
+svg.addEventListener('wheel', (e) => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.2 : 1 / 1.2, e.clientX, e.clientY); }, { passive: false });
+const pointers = new Map();
+let dragged = false, path = 0;
+svg.addEventListener('pointerdown', (e) => { if (!pointers.size) { dragged = false; path = 0; } pointers.set(e.pointerId, [e.clientX, e.clientY]); });
+window.addEventListener('pointermove', (e) => {
+  const old = pointers.get(e.pointerId); if (!old) return;
+  const fresh = [e.clientX, e.clientY], m = scale();
+  path += Math.hypot(fresh[0] - old[0], fresh[1] - old[1]); if (path > 5) dragged = true;
+  if (pointers.size === 1) { v[0] -= (fresh[0] - old[0]) * m; v[1] -= (fresh[1] - old[1]) * m; draw(); }
+  else {
+    const [o] = [...pointers].filter(([id]) => id !== e.pointerId).map(([, p]) => p);
+    const d = (p) => Math.hypot(p[0] - o[0], p[1] - o[1]);
+    if (d(fresh) > 0) zoom(d(old) / d(fresh), (fresh[0] + o[0]) / 2, (fresh[1] + o[1]) / 2);
+  }
+  pointers.set(e.pointerId, fresh);
+});
+for (const t of ['pointerup', 'pointercancel']) window.addEventListener(t, (e) => pointers.delete(e.pointerId));
+window.addEventListener('resize', draw);
+draw();
+</script>
+</html>

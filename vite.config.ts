@@ -5,63 +5,63 @@ import { join, relative } from 'node:path';
 import { text } from 'node:stream/consumers';
 import { defineConfig, type Plugin } from 'vite';
 
-/** Schreibt sw.js mit der vollständigen Dateiliste; die Version ist der Hash aller Inhalte. */
+/** Writes sw.js with the complete file list; the version is the hash of all contents. */
 function offline(): Plugin {
-  let ziel = 'dist';
+  let target = 'dist';
   return {
     name: 'zoopfad-offline',
     apply: 'build',
-    configResolved(c) { ziel = c.build.outDir; },
+    configResolved(c) { target = c.build.outDir; },
     async closeBundle() {
-      await copyFile('node_modules/maplibre-gl/LICENSE.txt', join(ziel, 'lizenz-maplibre.txt'));
-      await copyFile('node_modules/@fontsource/chelsea-market/LICENSE', join(ziel, 'lizenz-schrift.txt'));
-      const alle = (await readdir(ziel, { recursive: true, withFileTypes: true })).filter((d) => d.isFile())
-        .map((d) => relative(ziel, join(d.parentPath, d.name))).filter((d) => d !== 'sw.js' && !d.endsWith('.map')).sort();
-      const vorlage = await readFile('src/sw.js', 'utf8');
-      const hash = createHash('sha256').update(vorlage);
-      for (const d of alle) hash.update(d).update(await readFile(join(ziel, d)));
-      const liste = alle.map((d) => (d === 'index.html' ? './' : `./${d}`));
-      await writeFile(join(ziel, 'sw.js'), vorlage
-        .replace('/*DATEIEN*/[]', JSON.stringify(liste)).replace("/*VERSION*/''", `'${hash.digest('hex').slice(0, 12)}'`));
+      await copyFile('node_modules/maplibre-gl/LICENSE.txt', join(target, 'license-maplibre.txt'));
+      await copyFile('node_modules/@fontsource/chelsea-market/LICENSE', join(target, 'license-font.txt'));
+      const all = (await readdir(target, { recursive: true, withFileTypes: true })).filter((d) => d.isFile())
+        .map((d) => relative(target, join(d.parentPath, d.name))).filter((d) => d !== 'sw.js' && !d.endsWith('.map')).sort();
+      const template = await readFile('src/sw.js', 'utf8');
+      const hash = createHash('sha256').update(template);
+      for (const d of all) hash.update(d).update(await readFile(join(target, d)));
+      const list = all.map((d) => (d === 'index.html' ? './' : `./${d}`));
+      await writeFile(join(target, 'sw.js'), template
+        .replace('/*FILES*/[]', JSON.stringify(list)).replace("/*VERSION*/''", `'${hash.digest('hex').slice(0, 12)}'`));
     },
   };
 }
 
-/** Nimmt im Entwicklungsserver verschobene Orte an und schreibt sie nach data/tiere.json oder data/einrichtungen.json. */
-function bearbeiten(): Plugin {
-  let ruheBis = 0;
-  let kette: Promise<unknown> = Promise.resolve();
+/** Accepts moved places in the dev server and writes them to data/animals.json or data/facilities.json. */
+function editing(): Plugin {
+  let quietUntil = 0;
+  let queue: Promise<unknown> = Promise.resolve();
   return {
-    name: 'zoopfad-bearbeiten',
+    name: 'zoopfad-editing',
     apply: 'serve',
     configureServer(server) {
-      const setze = async (eingabe: string) => {
-        ruheBis = Infinity;
+      const applyEdit = async (input: string) => {
+        quietUntil = Infinity;
         try {
-          const p = spawn(process.execPath, ['scripts/ort-setzen.mjs'], { cwd: server.config.root });
-          p.stdin.end(eingabe);
-          const [aus, fehler, code] = await Promise.all([text(p.stdout), text(p.stderr), new Promise((ok) => p.on('close', ok))]);
-          if (code !== 0) throw new Error(fehler.trim());
-          return aus.trim().split('\n').at(-1)!;
-        } finally { ruheBis = Date.now() + 1500; }
+          const p = spawn(process.execPath, ['scripts/set-place.mjs'], { cwd: server.config.root });
+          p.stdin.end(input);
+          const [out, error, code] = await Promise.all([text(p.stdout), text(p.stderr), new Promise((ok) => p.on('close', ok))]);
+          if (code !== 0) throw new Error(error.trim());
+          return out.trim().split('\n').at(-1)!;
+        } finally { quietUntil = Date.now() + 1500; }
       };
-      server.middlewares.use('/__ort', (q, r) => {
-        // JSON als Typ zu verlangen, sperrt einfache Formulare fremder Seiten aus.
+      server.middlewares.use('/__place', (q, r) => {
+        // Demanding JSON as the type locks out plain forms on foreign pages.
         if (q.method !== 'POST' || q.headers['content-type'] !== 'application/json') { r.writeHead(405).end(); return; }
-        // Nacheinander, damit sich zwei Änderungen nicht gegenseitig überschreiben.
-        kette = kette.then(() => text(q)).then(setze)
+        // One after the other, so that two changes do not overwrite each other.
+        queue = queue.then(() => text(q)).then(applyEdit)
           .then((a) => r.writeHead(200, { 'content-type': 'application/json' }).end(a), (f: Error) => r.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' }).end(f.message));
       });
     },
-    // Eigene Änderungen sollen die Seite nicht mitten im Bearbeiten neu laden.
-    hotUpdate({ file }) { if (Date.now() < ruheBis && /\/data\/(tiere|einrichtungen|karte)\.json$/.test(file)) return []; },
+    // Our own changes should not reload the page in the middle of editing.
+    hotUpdate({ file }) { if (Date.now() < quietUntil && /\/data\/(animals|facilities|map)\.json$/.test(file)) return []; },
   };
 }
 
 export default defineConfig({
-  // Relativ, damit die App unter jedem Unterpfad (https://name.github.io/repo/) läuft.
+  // Relative, so that the app runs under any subpath (https://name.github.io/repo/).
   base: './',
-  plugins: [offline(), bearbeiten()],
+  plugins: [offline(), editing()],
   worker: { format: 'es' },
   build: { target: 'es2022', chunkSizeWarningLimit: 1500 },
 });

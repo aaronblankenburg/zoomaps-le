@@ -1,6 +1,6 @@
 # Datencheck Zoo Leipzig (Phase 1)
 
-Erzeugt von `npm run bericht`, nicht von Hand ändern. Der Abschnitt Bewertung kommt aus `data/BEWERTUNG.md`.
+Erzeugt von `npm run report`, nicht von Hand ändern. Der Abschnitt Bewertung kommt aus `data/ASSESSMENT.md`.
 OSM-Stand: 2026-12-26T20:17:21Z. Zooplan-Stand: 2026-10.
 Daten: © OpenStreetMap-Mitwirkende, ODbL.
 
@@ -14,7 +14,7 @@ Schwach sind nicht die Wege, sondern drei andere Dinge:
 2. **Aktueller Zustand.** Ob Tore offen sind und wo die Baustelle gerade sperrt, steht nicht verlässlich in OSM. Drei Besucherwege berühren die Baustelle. Fallen sie weg, bleiben trotzdem alle verorteten Tiere erreichbar.
 3. **Plätze.** Sechs Flächen haben nur einen Umriss. Der Graph (Phase 2) ergänzt berechnete Querverbindungen. Bänke, Beete und Absperrungen, die nicht in OSM stehen, kennt er nicht.
 
-Gondwanaland ist innen überraschend gut erfasst (rund 1 km Wege), aber ohne Tierstandorte. Ein einzelnes Ziel am Eingang ist deshalb für das MVP richtig.
+Gondwanaland ist innen überraschend gut erfasst (rund 1 km Wege), aber ohne Tierstandorte. Ein einzelnes Ziel am Eingang war deshalb der erste Schritt. Inzwischen haben die Tiere dort ungefähre Plätze, und die Navigation führt bis zu ihnen.
 
 Nicht geprüft: ob die OSM-Lage mit der Wirklichkeit übereinstimmt. Das geht nur vor Ort.
 
@@ -44,9 +44,9 @@ Zugeschnitten auf Relation [9721039](https://www.openstreetmap.org/relation/9721
 
 | Einstufung | Wege | Meter |
 | --- | --- | --- |
-| besucher | 215 | 6.922 |
-| zweifel | 10 | 203 |
-| gesperrt | 29 | 2.096 |
+| visitor | 215 | 6.922 |
+| doubtful | 10 | 203 |
+| blocked | 29 | 2.096 |
 
 - **besucher**: Fußweg, Pfad oder Treppe ohne Sperrung
 - **zweifel**: `service`/`track` ohne `access`, oder gesperrt mit Ausnahme für Fußgänger
@@ -94,9 +94,9 @@ Zugeschnitten auf Relation [9721039](https://www.openstreetmap.org/relation/9721
 
 | Netz | Komponenten | größte (m) | Anteil |
 | --- | --- | --- | --- |
-| besucher | 3 | 6.881 | 99,4 % |
-| mitZweifel | 5 | 7.022 | 98,6 % |
-| alle | 5 | 9.069 | 98,4 % |
+| visitor | 3 | 6.881 | 99,4 % |
+| withDoubtful | 5 | 7.022 | 98,6 % |
+| all | 5 | 9.069 | 98,4 % |
 
 Der Haupteingang (Node [2419480991](https://www.openstreetmap.org/node/2419480991)) liegt in Komponente 1 des Besuchernetzes.
 
@@ -152,7 +152,7 @@ Knoten der Hauptkomponente: 919. Mit Einbahnregeln vom Eingang nicht erreichbar:
 
 | Baustelle | Name | berührte Wege |
 | --- | --- | --- |
-| [1580079447](https://www.openstreetmap.org/way/1580079447) | Baustelle Baufeld 2 Asiatische Inselwelten | [36328225](https://www.openstreetmap.org/way/36328225) (besucher), [36328226](https://www.openstreetmap.org/way/36328226) (besucher), [643105876](https://www.openstreetmap.org/way/643105876) (besucher) |
+| [1580079447](https://www.openstreetmap.org/way/1580079447) | Baustelle Baufeld 2 Asiatische Inselwelten | [36328225](https://www.openstreetmap.org/way/36328225) (visitor), [36328226](https://www.openstreetmap.org/way/36328226) (visitor), [643105876](https://www.openstreetmap.org/way/643105876) (visitor) |
 
 ### Notausgänge, die als Besucherweg zählen würden
 
@@ -164,67 +164,67 @@ Knoten der Hauptkomponente: 919. Mit Einbahnregeln vom Eingang nicht erreichbar:
 
 ## 3. Tiere: Zooplan gegen OSM
 
-Zuordnung von Hand in `data/zooplan-abgleich.json`. Ohne Gondwanaland 57 Einträge: **40 als Tier benannt, 13 nur als Anlage, 4 fehlen**. „Bild“ heißt: im Plan nur abgebildet, die Bestimmung ist unsicher. Abstand: Gehegerand oder Punkt bis zum nächsten Besucherweg.
+Zuordnung von Hand in `data/zoo-map-comparison.json`. Ohne Gondwanaland 57 Einträge: **40 als Tier benannt, 13 nur als Anlage, 4 fehlen**. „Bild“ heißt: im Plan nur abgebildet, die Bestimmung ist unsicher. Abstand: Gehegerand oder Punkt bis zum nächsten Besucherweg.
 
 | Tier | Bereich | Plan | Quelle | in OSM | Objekte | Abstand | Status | Hinweis |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Krallenaffen | Gründer-Garten | 1 | bild | tier | [13814312](https://www.openstreetmap.org/relation/13814312), [35680289](https://www.openstreetmap.org/way/35680289) | 4 m | winter | Art im Plan nicht benannt, nur Abbildung |
-| Quallen | Gründer-Garten | 2 | text | anlage | [22376948](https://www.openstreetmap.org/way/22376948) | 0 m | – | Nur das Aquariumsgebäude ist erfasst |
-| Fische (Aquarium) | Gründer-Garten | 2 | bild | anlage | [22376948](https://www.openstreetmap.org/way/22376948), [49423490](https://www.openstreetmap.org/way/49423490), [1072927395](https://www.openstreetmap.org/way/1072927395) | 0 m | – | Gebäude, Ringbecken und Panoramabecken erfasst, keine Arten |
-| Krokodile/Reptilien (Terrarium) | Gründer-Garten | 3 | bild | anlage | [22376948](https://www.openstreetmap.org/way/22376948) | 0 m | – | Art vor Ort bestimmen |
-| Koala | Gründer-Garten | 4 | text | tier | [22471868](https://www.openstreetmap.org/way/22471868) | 2 m | – | – |
-| Wellensittich | Gründer-Garten | 5 | text | fehlt | – | – | – | Im Plan zwischen Entdeckerhaus Arche und Koala-Haus am Nordende der Lippenbären-Schlucht. Verankert am Wegknick dort |
-| Lippenbär | Asien | 7 | text | tier | [35376437](https://www.openstreetmap.org/way/35376437), [35376438](https://www.openstreetmap.org/way/35376438) | 3 m | winter | – |
-| Rhesusaffe | Asien | 7 | bild | tier | [35376438](https://www.openstreetmap.org/way/35376438) | 3 m | winter | – |
-| Loris | Asien | 9 | text | anlage | [1498577952](https://www.openstreetmap.org/way/1498577952) | 3 m | winter | OSM nennt die Anlage, keine Arten |
-| Schneeleopard | Asien | 30 | text | tier | [361511168](https://www.openstreetmap.org/way/361511168) | 0 m | – | – |
-| Roter Panda | Asien | 30 | text | tier | [558800980](https://www.openstreetmap.org/way/558800980) | 1 m | – | – |
-| Gänsegeier | Asien | 31 | bild | tier | [35769983](https://www.openstreetmap.org/way/35769983) | 1 m | – | Geier im Plan nur abgebildet, Artname aus OSM |
-| Pfau | Asien | 31 | bild | anlage | [35769982](https://www.openstreetmap.org/way/35769982) | 0 m | – | Im Plan nur abgebildet, in der Voliere neben den Geiern. OSM kennt die Voliere ohne Arten |
-| Asiatischer Elefant | Asien | 32 | text | tier | [22471874](https://www.openstreetmap.org/way/22471874) | 0 m | – | – |
-| Schuppentier | Asien | 32 | text | anlage | [22471872](https://www.openstreetmap.org/way/22471872) | 0 m | – | Lebt im Elefantentempel, nur das Gebäude ist erfasst |
-| Anoa | Asien | 33 | text | tier | [35398299](https://www.openstreetmap.org/way/35398299) | 6 m | umbau | – |
-| Pustelschwein | Asien | 33 | text | tier | [35398290](https://www.openstreetmap.org/way/35398290) | 7 m | umbau | – |
-| Wildpferd | Asien | 34 | text | tier | [35398311](https://www.openstreetmap.org/way/35398311) | 3 m | umbau | – |
-| Amurtiger | Asien | 36 | text | tier | [35372916](https://www.openstreetmap.org/way/35372916), [1512377221](https://www.openstreetmap.org/way/1512377221) | 0 m | – | – |
-| Amurleopard | Asien | 37 | text | tier | [295570551](https://www.openstreetmap.org/way/295570551), [295570552](https://www.openstreetmap.org/way/295570552) | 1 m | – | – |
-| Gorilla | Pongoland | 39 | text | tier | [22471859](https://www.openstreetmap.org/way/22471859) | 2 m | – | – |
-| Schimpanse | Pongoland | 39 | text | tier | [22471852](https://www.openstreetmap.org/way/22471852), [22471862](https://www.openstreetmap.org/way/22471862) | 2 m | – | – |
-| Bonobo | Pongoland | 39 | text | tier | [22471857](https://www.openstreetmap.org/way/22471857) | 5 m | – | – |
-| Orang-Utan | Pongoland | 39 | text | tier | [22471855](https://www.openstreetmap.org/way/22471855) | 2 m | – | – |
-| Tiere im Streichelkral Pongoland | Pongoland | 40 | text | fehlt | – | – | – | Im Plan Teil des Urwalddorfs. Verankert am Weg durch das Dorf |
-| Leierhirsch | Afrika | 41 | bild | tier | [35680864](https://www.openstreetmap.org/way/35680864) | 4 m | umbau | Hirsch im Plan nur abgebildet, Artname aus OSM |
-| Weißnackenkranich | Afrika | 41 | bild | tier | [35680865](https://www.openstreetmap.org/way/35680865) | 4 m | umbau | Kranich im Plan nur abgebildet, Artname aus OSM |
-| Weitere Hirschart (Waldgehege) | Afrika | 41 | bild | anlage | [35680859](https://www.openstreetmap.org/way/35680859) | 3 m | umbau | Im Plan das nördlichste Waldgehege, passt zum namenlosen Gehege in OSM. Art unklar, der Abbildung nach vielleicht Schopfhirsch |
-| Okapi | Afrika | 42 | text | tier | [35164022](https://www.openstreetmap.org/way/35164022) | 2 m | winter | – |
-| Giraffe | Afrika | 43 | text | tier | [22471837](https://www.openstreetmap.org/way/22471837), [5974837585](https://www.openstreetmap.org/node/5974837585) | 0 m | – | – |
-| Flamingo (Afrika) | Afrika | 43 | bild | tier | [4988782425](https://www.openstreetmap.org/node/4988782425) | 12 m | – | In OSM als Zwergflamingo |
-| Zebra | Afrika | 44 | bild | tier | [5974769290](https://www.openstreetmap.org/node/5974769290) | 35 m | winter | In OSM als Grevy-Zebra |
-| Säbelantilope | Afrika | 44 | bild | tier | [13821063349](https://www.openstreetmap.org/node/13821063349) | 55 m | winter | Artname aus OSM |
-| Löwe | Afrika | 45 | text | tier | [22471850](https://www.openstreetmap.org/way/22471850) | 2 m | – | – |
-| Erdmännchen | Afrika | 46 | text | tier | [22471847](https://www.openstreetmap.org/way/22471847) | 4 m | – | – |
-| Hyäne | Afrika | 47 | text | tier | [22471844](https://www.openstreetmap.org/way/22471844) | 3 m | – | – |
-| Ziegen (Streichelkral Kiwara-Dorf) | Afrika | 48 | bild | anlage | [5974713289](https://www.openstreetmap.org/node/5974713289) | 6 m | – | OSM kennt nur ein "Streichelgehege" ohne Tierart |
-| Thomsongazelle | Afrika | 50 | bild | tier | [13823198951](https://www.openstreetmap.org/node/13823198951) | 61 m | winter | Gazelle im Plan nur abgebildet, Artname aus OSM |
-| Spitzmaulnashorn | Afrika | 50 | text | tier | [503762056](https://www.openstreetmap.org/way/503762056), [1512377219](https://www.openstreetmap.org/way/1512377219) | 1 m | winter | – |
-| Gepard | Afrika | 50 | text | tier | [503762056](https://www.openstreetmap.org/way/503762056) | 2 m | winter | OSM: gemeinsames Gehege mit dem Nashorn |
-| Husarenaffe | Afrika | 50 | text | fehlt | – | – | winter | Im Plan am Ostende der Kiwara-Kopje zwischen Stachelschwein und Lama. Verankert am Weg dort |
-| Stachelschwein | Afrika | 51 | text | tier | [503762057](https://www.openstreetmap.org/way/503762057) | 2 m | winter | – |
-| Lama | Südamerika | 52 | text | tier | [558800979](https://www.openstreetmap.org/way/558800979) | 5 m | – | – |
-| Aras (Amazonien) | Südamerika | 53 | bild | anlage | [1360589172](https://www.openstreetmap.org/way/1360589172) | 0 m | winter | OSM nennt die Voliere, keine Arten |
-| Meerschweinchen | Südamerika | 55 | text | fehlt | – | – | winter | Im Plan zwischen Hacienda Las Casas und Pantanal. Verankert am Wegende bei der Hacienda |
-| Capybara | Südamerika | 56 | text | tier | [1056923373](https://www.openstreetmap.org/way/1056923373) | 1 m | – | – |
-| Chaco-Pekari | Südamerika | 56 | bild | tier | [1056923374](https://www.openstreetmap.org/way/1056923374) | 2 m | – | Pekari im Plan nur abgebildet, Artname aus OSM |
-| Mähnenwolf | Südamerika | 57 | text | tier | [1056923372](https://www.openstreetmap.org/way/1056923372) | 1 m | – | – |
-| Großer Ameisenbär | Südamerika | 57 | bild | tier | [1056923372](https://www.openstreetmap.org/way/1056923372) | 1 m | – | – |
-| Guanako | Südamerika | 57 | bild | tier | [1056923371](https://www.openstreetmap.org/way/1056923371) | 3 m | – | – |
-| Nandu | Südamerika | 57 | bild | tier | [1056923371](https://www.openstreetmap.org/way/1056923371) | 3 m | – | In OSM als Darwin-Nandu |
-| Humboldtpinguin | Südamerika | 59 | text | tier | [1558483502](https://www.openstreetmap.org/way/1558483502) | 0 m | – | – |
-| Seevögel/Pelikan (Feuerland) | Südamerika | 59 | text | anlage | [1376676856](https://www.openstreetmap.org/way/1376676856) | 0 m | – | OSM kennt die Küstenvoliere ohne Arten |
-| Pudu | Südamerika | 61 | text | anlage | [1376676854](https://www.openstreetmap.org/way/1376676854) | 1 m | umbau | Im Plan an der Südspitze von Feuerland, passt zu einem Gehege, das in OSM widersprüchlich als Papagei/Mähnenrobbe erfasst ist |
-| Kalifornischer Seelöwe | Südamerika | 62 | text | tier | [1376676855](https://www.openstreetmap.org/way/1376676855) | 0 m | – | – |
-| Ziegen (El Ranchito) | Südamerika | 65 | bild | anlage | [35680286](https://www.openstreetmap.org/way/35680286) | 5 m | – | Streichelzoo ohne Tierart |
-| Flamingo (Südamerika) | Südamerika | 66 | text | anlage | [957082048](https://www.openstreetmap.org/way/957082048), [305198649](https://www.openstreetmap.org/way/305198649) | 0 m | – | Lagune erfasst, Art nicht |
+| Krallenaffen | Gründer-Garten | 1 | image | animal | [13814312](https://www.openstreetmap.org/relation/13814312), [35680289](https://www.openstreetmap.org/way/35680289) | 4 m | winter | Art im Plan nicht benannt, nur Abbildung |
+| Quallen | Gründer-Garten | 2 | text | structure | [22376948](https://www.openstreetmap.org/way/22376948) | 0 m | – | Nur das Aquariumsgebäude ist erfasst |
+| Fische (Aquarium) | Gründer-Garten | 2 | image | structure | [22376948](https://www.openstreetmap.org/way/22376948), [49423490](https://www.openstreetmap.org/way/49423490), [1072927395](https://www.openstreetmap.org/way/1072927395) | 0 m | – | Gebäude, Ringbecken und Panoramabecken erfasst, keine Arten |
+| Krokodile/Reptilien (Terrarium) | Gründer-Garten | 3 | image | structure | [22376948](https://www.openstreetmap.org/way/22376948) | 0 m | – | Art vor Ort bestimmen |
+| Koala | Gründer-Garten | 4 | text | animal | [22471868](https://www.openstreetmap.org/way/22471868) | 2 m | – | – |
+| Wellensittich | Gründer-Garten | 5 | text | missing | – | – | – | Im Plan zwischen Entdeckerhaus Arche und Koala-Haus am Nordende der Lippenbären-Schlucht. Verankert am Wegknick dort |
+| Lippenbär | Asien | 7 | text | animal | [35376437](https://www.openstreetmap.org/way/35376437), [35376438](https://www.openstreetmap.org/way/35376438) | 3 m | winter | – |
+| Rhesusaffe | Asien | 7 | image | animal | [35376438](https://www.openstreetmap.org/way/35376438) | 3 m | winter | – |
+| Loris | Asien | 9 | text | structure | [1498577952](https://www.openstreetmap.org/way/1498577952) | 3 m | winter | OSM nennt die Anlage, keine Arten |
+| Schneeleopard | Asien | 30 | text | animal | [361511168](https://www.openstreetmap.org/way/361511168) | 0 m | – | – |
+| Roter Panda | Asien | 30 | text | animal | [558800980](https://www.openstreetmap.org/way/558800980) | 1 m | – | – |
+| Gänsegeier | Asien | 31 | image | animal | [35769983](https://www.openstreetmap.org/way/35769983) | 1 m | – | Geier im Plan nur abgebildet, Artname aus OSM |
+| Pfau | Asien | 31 | image | structure | [35769982](https://www.openstreetmap.org/way/35769982) | 0 m | – | Im Plan nur abgebildet, in der Voliere neben den Geiern. OSM kennt die Voliere ohne Arten |
+| Asiatischer Elefant | Asien | 32 | text | animal | [22471874](https://www.openstreetmap.org/way/22471874) | 0 m | – | – |
+| Schuppentier | Asien | 32 | text | structure | [22471872](https://www.openstreetmap.org/way/22471872) | 0 m | – | Lebt im Elefantentempel, nur das Gebäude ist erfasst |
+| Anoa | Asien | 33 | text | animal | [35398299](https://www.openstreetmap.org/way/35398299) | 6 m | rebuilding | – |
+| Pustelschwein | Asien | 33 | text | animal | [35398290](https://www.openstreetmap.org/way/35398290) | 7 m | rebuilding | – |
+| Wildpferd | Asien | 34 | text | animal | [35398311](https://www.openstreetmap.org/way/35398311) | 3 m | rebuilding | – |
+| Amurtiger | Asien | 36 | text | animal | [35372916](https://www.openstreetmap.org/way/35372916), [1512377221](https://www.openstreetmap.org/way/1512377221) | 0 m | – | – |
+| Amurleopard | Asien | 37 | text | animal | [295570551](https://www.openstreetmap.org/way/295570551), [295570552](https://www.openstreetmap.org/way/295570552) | 1 m | – | – |
+| Gorilla | Pongoland | 39 | text | animal | [22471859](https://www.openstreetmap.org/way/22471859) | 2 m | – | – |
+| Schimpanse | Pongoland | 39 | text | animal | [22471852](https://www.openstreetmap.org/way/22471852), [22471862](https://www.openstreetmap.org/way/22471862) | 2 m | – | – |
+| Bonobo | Pongoland | 39 | text | animal | [22471857](https://www.openstreetmap.org/way/22471857) | 5 m | – | – |
+| Orang-Utan | Pongoland | 39 | text | animal | [22471855](https://www.openstreetmap.org/way/22471855) | 2 m | – | – |
+| Tiere im Streichelkral Pongoland | Pongoland | 40 | text | missing | – | – | – | Im Plan Teil des Urwalddorfs. Verankert am Weg durch das Dorf |
+| Leierhirsch | Afrika | 41 | image | animal | [35680864](https://www.openstreetmap.org/way/35680864) | 4 m | rebuilding | Hirsch im Plan nur abgebildet, Artname aus OSM |
+| Weißnackenkranich | Afrika | 41 | image | animal | [35680865](https://www.openstreetmap.org/way/35680865) | 4 m | rebuilding | Kranich im Plan nur abgebildet, Artname aus OSM |
+| Weitere Hirschart (Waldgehege) | Afrika | 41 | image | structure | [35680859](https://www.openstreetmap.org/way/35680859) | 3 m | rebuilding | Im Plan das nördlichste Waldgehege, passt zum namenlosen Gehege in OSM. Art unklar, der Abbildung nach vielleicht Schopfhirsch |
+| Okapi | Afrika | 42 | text | animal | [35164022](https://www.openstreetmap.org/way/35164022) | 2 m | winter | – |
+| Giraffe | Afrika | 43 | text | animal | [22471837](https://www.openstreetmap.org/way/22471837), [5974837585](https://www.openstreetmap.org/node/5974837585) | 0 m | – | – |
+| Flamingo (Afrika) | Afrika | 43 | image | animal | [4988782425](https://www.openstreetmap.org/node/4988782425) | 12 m | – | In OSM als Zwergflamingo |
+| Zebra | Afrika | 44 | image | animal | [5974769290](https://www.openstreetmap.org/node/5974769290) | 35 m | winter | In OSM als Grevy-Zebra |
+| Säbelantilope | Afrika | 44 | image | animal | [13821063349](https://www.openstreetmap.org/node/13821063349) | 55 m | winter | Artname aus OSM |
+| Löwe | Afrika | 45 | text | animal | [22471850](https://www.openstreetmap.org/way/22471850) | 2 m | – | – |
+| Erdmännchen | Afrika | 46 | text | animal | [22471847](https://www.openstreetmap.org/way/22471847) | 4 m | – | – |
+| Hyäne | Afrika | 47 | text | animal | [22471844](https://www.openstreetmap.org/way/22471844) | 3 m | – | – |
+| Ziegen (Streichelkral Kiwara-Dorf) | Afrika | 48 | image | structure | [5974713289](https://www.openstreetmap.org/node/5974713289) | 6 m | – | OSM kennt nur ein "Streichelgehege" ohne Tierart |
+| Thomsongazelle | Afrika | 50 | image | animal | [13823198951](https://www.openstreetmap.org/node/13823198951) | 61 m | winter | Gazelle im Plan nur abgebildet, Artname aus OSM |
+| Spitzmaulnashorn | Afrika | 50 | text | animal | [503762056](https://www.openstreetmap.org/way/503762056), [1512377219](https://www.openstreetmap.org/way/1512377219) | 1 m | winter | – |
+| Gepard | Afrika | 50 | text | animal | [503762056](https://www.openstreetmap.org/way/503762056) | 2 m | winter | OSM: gemeinsames Gehege mit dem Nashorn |
+| Husarenaffe | Afrika | 50 | text | missing | – | – | winter | Im Plan am Ostende der Kiwara-Kopje zwischen Stachelschwein und Lama. Verankert am Weg dort |
+| Stachelschwein | Afrika | 51 | text | animal | [503762057](https://www.openstreetmap.org/way/503762057) | 2 m | winter | – |
+| Lama | Südamerika | 52 | text | animal | [558800979](https://www.openstreetmap.org/way/558800979) | 5 m | – | – |
+| Aras (Amazonien) | Südamerika | 53 | image | structure | [1360589172](https://www.openstreetmap.org/way/1360589172) | 0 m | winter | OSM nennt die Voliere, keine Arten |
+| Meerschweinchen | Südamerika | 55 | text | missing | – | – | winter | Im Plan zwischen Hacienda Las Casas und Pantanal. Verankert am Wegende bei der Hacienda |
+| Capybara | Südamerika | 56 | text | animal | [1056923373](https://www.openstreetmap.org/way/1056923373) | 1 m | – | – |
+| Chaco-Pekari | Südamerika | 56 | image | animal | [1056923374](https://www.openstreetmap.org/way/1056923374) | 2 m | – | Pekari im Plan nur abgebildet, Artname aus OSM |
+| Mähnenwolf | Südamerika | 57 | text | animal | [1056923372](https://www.openstreetmap.org/way/1056923372) | 1 m | – | – |
+| Großer Ameisenbär | Südamerika | 57 | image | animal | [1056923372](https://www.openstreetmap.org/way/1056923372) | 1 m | – | – |
+| Guanako | Südamerika | 57 | image | animal | [1056923371](https://www.openstreetmap.org/way/1056923371) | 3 m | – | – |
+| Nandu | Südamerika | 57 | image | animal | [1056923371](https://www.openstreetmap.org/way/1056923371) | 3 m | – | In OSM als Darwin-Nandu |
+| Humboldtpinguin | Südamerika | 59 | text | animal | [1558483502](https://www.openstreetmap.org/way/1558483502) | 0 m | – | – |
+| Seevögel/Pelikan (Feuerland) | Südamerika | 59 | text | structure | [1376676856](https://www.openstreetmap.org/way/1376676856) | 0 m | – | OSM kennt die Küstenvoliere ohne Arten |
+| Pudu | Südamerika | 61 | text | structure | [1376676854](https://www.openstreetmap.org/way/1376676854) | 1 m | rebuilding | Im Plan an der Südspitze von Feuerland, passt zu einem Gehege, das in OSM widersprüchlich als Papagei/Mähnenrobbe erfasst ist |
+| Kalifornischer Seelöwe | Südamerika | 62 | text | animal | [1376676855](https://www.openstreetmap.org/way/1376676855) | 0 m | – | – |
+| Ziegen (El Ranchito) | Südamerika | 65 | image | structure | [35680286](https://www.openstreetmap.org/way/35680286) | 5 m | – | Streichelzoo ohne Tierart |
+| Flamingo (Südamerika) | Südamerika | 66 | text | structure | [957082048](https://www.openstreetmap.org/way/957082048), [305198649](https://www.openstreetmap.org/way/305198649) | 0 m | – | Lagune erfasst, Art nicht |
 
 ### In OSM, aber nicht im Abgleich
 
@@ -253,42 +253,42 @@ Halle: [760560327](https://www.openstreetmap.org/way/760560327). Darin 35 Wege (
 
 | Weg | Einstufung | Merkmale | Einbahn | Meter |
 | --- | --- | --- | --- | --- |
-| [360931737](https://www.openstreetmap.org/way/360931737) | besucher | footway, covered=yes | – | 19 |
-| [360932225](https://www.openstreetmap.org/way/360932225) | besucher | footway, covered=yes | – | 13 |
-| [360932431](https://www.openstreetmap.org/way/360932431) | besucher | steps, level=0;0.5, indoor=yes | – | 2 |
-| [663451497](https://www.openstreetmap.org/way/663451497) | besucher | footway, – | yes | 72 |
-| [663451498](https://www.openstreetmap.org/way/663451498) | besucher | footway, name=Rundweg Gondwanaland, tunnel=building_passage, level=0 | yes | 86 |
-| [663451499](https://www.openstreetmap.org/way/663451499) | besucher | footway, – | – | 50 |
-| [760560285](https://www.openstreetmap.org/way/760560285) | besucher | footway, bridge=yes, layer=2 | – | Fläche |
-| [760560286](https://www.openstreetmap.org/way/760560286) | besucher | footway, bridge=yes, layer=1, indoor=yes | – | Fläche |
-| [760560287](https://www.openstreetmap.org/way/760560287) | besucher | footway, name=Baumwipfelpfad mit Hängebrücken, bridge=yes, layer=1 | yes | 10 |
-| [760560288](https://www.openstreetmap.org/way/760560288) | besucher | footway, name=Baumwipfelpfad mit Hängebrücken, bridge=yes, layer=1 | yes | 26 |
-| [760560289](https://www.openstreetmap.org/way/760560289) | besucher | footway, name=Baumwipfelpfad mit Hängebrücken, bridge=yes, layer=1 | – | 12 |
-| [760560290](https://www.openstreetmap.org/way/760560290) | besucher | footway, – | – | 17 |
-| [760560291](https://www.openstreetmap.org/way/760560291) | besucher | footway, name=Rundweg Gondwanaland, covered=yes | yes | 86 |
-| [760560292](https://www.openstreetmap.org/way/760560292) | besucher | footway, name=Rundweg Gondwanaland, bridge=yes, layer=1, covered=yes | yes | 10 |
-| [760560307](https://www.openstreetmap.org/way/760560307) | besucher | footway, – | – | 22 |
-| [760560309](https://www.openstreetmap.org/way/760560309) | besucher | footway, – | – | 15 |
-| [760560311](https://www.openstreetmap.org/way/760560311) | besucher | footway, bridge=yes, layer=1, covered=yes | – | 5 |
-| [760560312](https://www.openstreetmap.org/way/760560312) | besucher | footway, covered=yes | – | 1 |
-| [760560313](https://www.openstreetmap.org/way/760560313) | besucher | footway, covered=yes | – | 44 |
-| [760560325](https://www.openstreetmap.org/way/760560325) | besucher | footway, name=Rundweg Gondwanaland, covered=yes | yes | 32 |
-| [760560326](https://www.openstreetmap.org/way/760560326) | besucher | steps, – | yes | 4 |
-| [760720678](https://www.openstreetmap.org/way/760720678) | besucher | steps, level=0.5;1, indoor=yes | – | 3 |
-| [760720679](https://www.openstreetmap.org/way/760720679) | besucher | footway, level=0.5 | – | 2 |
-| [1346857284](https://www.openstreetmap.org/way/1346857284) | besucher | footway, – | – | 16 |
-| [1393820842](https://www.openstreetmap.org/way/1393820842) | besucher | footway, name=Rundweg Gondwanaland, covered=yes | yes | 54 |
-| [1393820846](https://www.openstreetmap.org/way/1393820846) | besucher | footway, name=Rundweg Gondwanaland, covered=yes | yes | 29 |
-| [1393820847](https://www.openstreetmap.org/way/1393820847) | besucher | footway, name=Rundweg Gondwanaland, covered=yes | yes | 5 |
-| [360931469](https://www.openstreetmap.org/way/360931469) | besucher | footway, name=Rundweg Gondwanaland, covered=yes | yes | 331 |
-| [360931650](https://www.openstreetmap.org/way/360931650) | besucher | footway, name=Baumwipfelweg, bridge=yes, layer=1 | yes | 28 |
-| [760560303](https://www.openstreetmap.org/way/760560303) | besucher | footway, – | – | 10 |
-| [760560308](https://www.openstreetmap.org/way/760560308) | besucher | footway, – | – | 9 |
-| [760560282](https://www.openstreetmap.org/way/760560282) | besucher | footway, – | – | 10 |
-| [760560294](https://www.openstreetmap.org/way/760560294) | besucher | footway, level=-1, indoor=yes | – | 15 |
-| [760560302](https://www.openstreetmap.org/way/760560302) | besucher | footway, – | – | 6 |
-| [760560310](https://www.openstreetmap.org/way/760560310) | besucher | footway, – | – | 4 |
+| [360931737](https://www.openstreetmap.org/way/360931737) | visitor | footway, covered=yes | – | 19 |
+| [360932225](https://www.openstreetmap.org/way/360932225) | visitor | footway, covered=yes | – | 13 |
+| [360932431](https://www.openstreetmap.org/way/360932431) | visitor | steps, level=0;0.5, indoor=yes | – | 2 |
+| [663451497](https://www.openstreetmap.org/way/663451497) | visitor | footway, – | yes | 72 |
+| [663451498](https://www.openstreetmap.org/way/663451498) | visitor | footway, name=Rundweg Gondwanaland, tunnel=building_passage, level=0 | yes | 86 |
+| [663451499](https://www.openstreetmap.org/way/663451499) | visitor | footway, – | – | 50 |
+| [760560285](https://www.openstreetmap.org/way/760560285) | visitor | footway, bridge=yes, layer=2 | – | Fläche |
+| [760560286](https://www.openstreetmap.org/way/760560286) | visitor | footway, bridge=yes, layer=1, indoor=yes | – | Fläche |
+| [760560287](https://www.openstreetmap.org/way/760560287) | visitor | footway, name=Baumwipfelpfad mit Hängebrücken, bridge=yes, layer=1 | yes | 10 |
+| [760560288](https://www.openstreetmap.org/way/760560288) | visitor | footway, name=Baumwipfelpfad mit Hängebrücken, bridge=yes, layer=1 | yes | 26 |
+| [760560289](https://www.openstreetmap.org/way/760560289) | visitor | footway, name=Baumwipfelpfad mit Hängebrücken, bridge=yes, layer=1 | – | 12 |
+| [760560290](https://www.openstreetmap.org/way/760560290) | visitor | footway, – | – | 17 |
+| [760560291](https://www.openstreetmap.org/way/760560291) | visitor | footway, name=Rundweg Gondwanaland, covered=yes | yes | 86 |
+| [760560292](https://www.openstreetmap.org/way/760560292) | visitor | footway, name=Rundweg Gondwanaland, bridge=yes, layer=1, covered=yes | yes | 10 |
+| [760560307](https://www.openstreetmap.org/way/760560307) | visitor | footway, – | – | 22 |
+| [760560309](https://www.openstreetmap.org/way/760560309) | visitor | footway, – | – | 15 |
+| [760560311](https://www.openstreetmap.org/way/760560311) | visitor | footway, bridge=yes, layer=1, covered=yes | – | 5 |
+| [760560312](https://www.openstreetmap.org/way/760560312) | visitor | footway, covered=yes | – | 1 |
+| [760560313](https://www.openstreetmap.org/way/760560313) | visitor | footway, covered=yes | – | 44 |
+| [760560325](https://www.openstreetmap.org/way/760560325) | visitor | footway, name=Rundweg Gondwanaland, covered=yes | yes | 32 |
+| [760560326](https://www.openstreetmap.org/way/760560326) | visitor | steps, – | yes | 4 |
+| [760720678](https://www.openstreetmap.org/way/760720678) | visitor | steps, level=0.5;1, indoor=yes | – | 3 |
+| [760720679](https://www.openstreetmap.org/way/760720679) | visitor | footway, level=0.5 | – | 2 |
+| [1346857284](https://www.openstreetmap.org/way/1346857284) | visitor | footway, – | – | 16 |
+| [1393820842](https://www.openstreetmap.org/way/1393820842) | visitor | footway, name=Rundweg Gondwanaland, covered=yes | yes | 54 |
+| [1393820846](https://www.openstreetmap.org/way/1393820846) | visitor | footway, name=Rundweg Gondwanaland, covered=yes | yes | 29 |
+| [1393820847](https://www.openstreetmap.org/way/1393820847) | visitor | footway, name=Rundweg Gondwanaland, covered=yes | yes | 5 |
+| [360931469](https://www.openstreetmap.org/way/360931469) | visitor | footway, name=Rundweg Gondwanaland, covered=yes | yes | 331 |
+| [360931650](https://www.openstreetmap.org/way/360931650) | visitor | footway, name=Baumwipfelweg, bridge=yes, layer=1 | yes | 28 |
+| [760560303](https://www.openstreetmap.org/way/760560303) | visitor | footway, – | – | 10 |
+| [760560308](https://www.openstreetmap.org/way/760560308) | visitor | footway, – | – | 9 |
+| [760560282](https://www.openstreetmap.org/way/760560282) | visitor | footway, – | – | 10 |
+| [760560294](https://www.openstreetmap.org/way/760560294) | visitor | footway, level=-1, indoor=yes | – | 15 |
+| [760560302](https://www.openstreetmap.org/way/760560302) | visitor | footway, – | – | 6 |
+| [760560310](https://www.openstreetmap.org/way/760560310) | visitor | footway, – | – | 4 |
 
 Benannte Objekte in der Halle: Marché Bambus-Bar ([1826305580](https://www.openstreetmap.org/node/1826305580)), Gondwanaland ([13821063348](https://www.openstreetmap.org/node/13821063348)), Totenkopfaffeninsel ([760560323](https://www.openstreetmap.org/way/760560323)), Vulkanstollen ([760720674](https://www.openstreetmap.org/way/760720674)), Afrikanische Rundhütten ([760560283](https://www.openstreetmap.org/way/760560283)), Gamanil ([10533595](https://www.openstreetmap.org/relation/10533595)).
 
-Tiere laut Plan in der Halle: Nachtaktive Tiere (Vulkanstollen) (fehlt), Faultier (fehlt), Riesenotter (fehlt), Ozelot (fehlt), Kronenmaki (fehlt), Strahlenschildkröte (fehlt), Kirk-Dikdik (fehlt), Eulenkopfmeerkatze (fehlt), Zwergflusspferd (fehlt), Dianameerkatze (fehlt), Fischkatze (fehlt), Hornvogel (fehlt), Zwergotter (fehlt), Braune Landschildkröte (fehlt), Sunda-Gavial (fehlt), Komodowaran (fehlt), Schabrackentapir (fehlt), Affen der Tropischen Affeninsel (anlage).
+Tiere laut Plan in der Halle: Nachtaktive Tiere (Vulkanstollen) (missing), Faultier (missing), Riesenotter (missing), Ozelot (missing), Kronenmaki (missing), Strahlenschildkröte (missing), Kirk-Dikdik (missing), Eulenkopfmeerkatze (missing), Zwergflusspferd (missing), Dianameerkatze (missing), Fischkatze (missing), Hornvogel (missing), Zwergotter (missing), Braune Landschildkröte (missing), Sunda-Gavial (missing), Komodowaran (missing), Schabrackentapir (missing), Affen der Tropischen Affeninsel (structure).

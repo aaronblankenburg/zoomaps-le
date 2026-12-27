@@ -1,4 +1,4 @@
-name: Tests und Veröffentlichung
+name: Tests and deployment
 
 on:
   push:
@@ -18,10 +18,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      # Diese Tests brauchen keine Pakete, nur Node.
+      # These tests need no packages, only Node.
       - run: npm test
 
-  seite:
+  site:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -32,18 +32,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Erzeugte Daten sind eingecheckt
+      - name: Generated data is checked in
         run: git diff --exit-code -- data
-      - name: App im Browser
+      - name: App in the browser
         run: npm run test:app
         env:
-          # Der Runner erlaubt die Chrome-Sandbox nicht überall; geladen wird nur die eigene Seite.
+          # The runner does not allow the Chrome sandbox everywhere; only our own page is loaded.
           CHROME_FLAGS: --no-sandbox
-      - name: Keine Platzhalter in Impressum und Datenschutzerklärung
+      - name: No placeholders in imprint and privacy policy
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
-          if grep -n '\[\[' dist/datenschutz.html dist/impressum.html; then
-            echo '::error::Impressum oder Datenschutzerklärung enthält noch Platzhalter. Erst ausfüllen, dann veröffentlichen.'
+          if grep -n '\[\[' dist/privacy.html dist/imprint.html; then
+            echo '::error::Imprint or privacy policy still contains placeholders. Fill them in before publishing.'
             exit 1
           fi
       - uses: actions/upload-pages-artifact@v5
@@ -51,9 +51,9 @@ jobs:
         with:
           path: dist
 
-  veroeffentlichen:
+  deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [tests, seite]
+    needs: [tests, site]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -1,41 +1,41 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { starte } from './browser.mjs';
+import { startBrowser } from './browser.mjs';
 
-test('Offline und neue Version', { timeout: 90_000 }, async (t) => {
-  const b = await starte();
-  t.after(b.beende);
-  await b.oeffne();
+test('Offline and new version', { timeout: 90_000 }, async (t) => {
+  const b = await startBrowser();
+  t.after(b.shutDown);
+  await b.openPage();
 
-  await t.test('Service Worker gilt genau für den Unterpfad', async () => {
+  await t.test('Service worker covers exactly the subpath', async () => {
     assert.equal(await b.js('navigator.serviceWorker.ready.then((r) => r.scope)'), b.url);
-    await b.bis('navigator.serviceWorker.ready.then((r) => r.active.state === "activated")');
+    await b.waitFor('navigator.serviceWorker.ready.then((r) => r.active.state === "activated")');
   });
 
-  await t.test('Bei abgeschaltetem Server', async () => {
-    await b.serverAus();
-    await b.sende('Network.clearBrowserCache');
-    await b.oeffne('?neu=1');
-    await b.waehle('start', 'eingang');
-    await b.waehle('ziel', 'okapi');
-    assert.match(await b.text('ergebnis'), /Min\./);
-    await b.klick('feld-auf');
-    for (const d of ['datenschutz', 'impressum']) {
+  await t.test('With the server switched off', async () => {
+    await b.stopServer();
+    await b.send('Network.clearBrowserCache');
+    await b.openPage('?fresh=1');
+    await b.choose('start', 'eingang');
+    await b.choose('target', 'okapi');
+    assert.match(await b.text('result'), /Min\./);
+    await b.click('panel-open');
+    for (const d of ['privacy', 'imprint']) {
       assert.equal(await b.js(`fetch('./${d}.html').then((r) => r.ok)`), true);
-      assert.ok(await b.js(`document.querySelector('#recht a[href="./${d}.html"]').offsetHeight > 0`));
+      assert.ok(await b.js(`document.querySelector('#legal a[href="./${d}.html"]').offsetHeight > 0`));
     }
   });
 
-  await t.test('Hinweis bei neuer Version, Wechsel erst nach Klick', async () => {
-    await b.serverAn();
-    await b.schreibe('index.html', (s) => s.replace('<title>', '<title>V2 '));
-    await b.schreibe('sw.js', (s) => s.replace(/VORSILBE \+ '.*?'/, "VORSILBE + 'v2'"));
-    await b.oeffne();
-    await b.bis("!document.getElementById('neu').hidden");
+  await t.test('Notice about a new version, switch only after a click', async () => {
+    await b.startServer();
+    await b.editFile('index.html', (s) => s.replace('<title>', '<title>V2 '));
+    await b.editFile('sw.js', (s) => s.replace(/PREFIX \+ '.*?'/, "PREFIX + 'v2'"));
+    await b.openPage();
+    await b.waitFor("!document.getElementById('update').hidden");
     assert.doesNotMatch(await b.js('document.title'), /^V2/);
-    await b.klick('neu-laden');
-    await b.bis("document.title.startsWith('V2')");
+    await b.click('update-load');
+    await b.waitFor("document.title.startsWith('V2')");
     assert.deepEqual(await b.js('caches.keys()'), ['zoopfad-v2']);
-    assert.deepEqual(b.fehler(), []);
+    assert.deepEqual(b.errors(), []);
   });
 });

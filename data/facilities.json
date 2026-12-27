@@ -1,0 +1,736 @@
+{
+"facilities": [
+ {
+  "id": "restaurant-palmensaal",
+  "name": "Restaurant Palmensaal",
+  "kind": "food",
+  "hint": "",
+  "places": [
+   {"lat":51.349282,"lon":12.370153,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.349204,"lon":12.370125,"verified":false}
+  ]
+ },
+ {
+  "id": "grillpavillon-im-konzertgarten",
+  "name": "Grillpavillon im Konzertgarten",
+  "kind": "food",
+  "hint": "",
+  "places": [
+   {"lat":51.349012,"lon":12.37062,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.349,"lon":12.370668,"verified":false}
+  ]
+ },
+ {
+  "id": "restaurant-patakan",
+  "name": "Restaurant Patakan",
+  "kind": "food",
+  "hint": "In der Halle Gondwanaland.",
+  "places": [
+   {"lat":51.349928,"lon":12.371019,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350109,"lon":12.37118,"verified":false}
+  ]
+ },
+ {
+  "id": "bambusbar",
+  "name": "Bambusbar",
+  "kind": "food",
+  "hint": "In der Halle Gondwanaland.",
+  "places": [
+   {"lat":51.350288,"lon":12.370765,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350288,"lon":12.370821,"verified":false}
+  ]
+ },
+ {
+  "id": "happiness-station",
+  "name": "Happiness Station",
+  "kind": "food",
+  "hint": "",
+  "places": [
+   {"lat":51.350428,"lon":12.370102,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350452,"lon":12.370084,"verified":false}
+  ]
+ },
+ {
+  "id": "baerenburg-caf",
+  "name": "Bärenburg-Café",
+  "kind": "food",
+  "hint": "",
+  "places": [
+   {"lat":51.351638,"lon":12.367308,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.351732,"lon":12.367281,"verified":false}
+  ]
+ },
+ {
+  "id": "kiwara-lodge",
+  "name": "Kiwara-Lodge",
+  "kind": "food",
+  "hint": "",
+  "places": [
+   {"lat":51.351712,"lon":12.364778,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.351793,"lon":12.364862,"verified":false}
+  ]
+ },
+ {
+  "id": "hacienda-las-casas",
+  "name": "Hacienda Las Casas",
+  "kind": "food",
+  "hint": "",
+  "places": [
+   {"lat":51.34935,"lon":12.367445,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.34935,"lon":12.367564,"verified":false}
+  ]
+ },
+ {
+  "id": "toilette-urwalddorf",
+  "name": "Toilette Urwalddorf",
+  "kind": "wc",
+  "hint": "Rollstuhlgerecht. Mit Wickelraum.",
+  "places": [
+   {"lat":51.353835,"lon":12.364594,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.353805,"lon":12.364675,"verified":false}
+  ]
+ },
+ {
+  "id": "toilette-kiwara-lodge",
+  "name": "Toilette Kiwara-Lodge",
+  "kind": "wc",
+  "hint": "Rollstuhlgerecht. Mit Wickelraum.",
+  "places": [
+   {"lat":51.351625,"lon":12.364971,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.351711,"lon":12.365061,"verified":false}
+  ]
+ },
+ {
+  "id": "toilette-baerenburg",
+  "name": "Toilette Bärenburg",
+  "kind": "wc",
+  "hint": "Rollstuhlgerecht. Mit Wickelraum.",
+  "places": [
+   {"lat":51.351828,"lon":12.367183,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.351725,"lon":12.367213,"verified":false}
+  ]
+ },
+ {
+  "id": "toilette-happiness-station",
+  "name": "Toilette Happiness Station",
+  "kind": "wc",
+  "hint": "Mit Wickelraum.",
+  "places": [
+   {"lat":51.350467,"lon":12.37018,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350452,"lon":12.370084,"verified":false}
+  ]
+ },
+ {
+  "id": "toilette-restaurant-patakan",
+  "name": "Toilette Restaurant Patakan",
+  "kind": "wc",
+  "hint": "In der Halle Gondwanaland. Rollstuhlgerecht. Mit Wickelraum.",
+  "places": [
+   {"lat":51.350251,"lon":12.370867,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350237,"lon":12.37085,"verified":false}
+  ]
+ },
+ {
+  "id": "toilette-hacienda",
+  "name": "Toilette Hacienda",
+  "kind": "wc",
+  "hint": "Rollstuhlgerecht. Mit Wickelraum.",
+  "places": [
+   {"lat":51.34943,"lon":12.367256,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.349452,"lon":12.367287,"verified":false}
+  ]
+ },
+ {
+  "id": "toilette-palmensaal",
+  "name": "Toilette Palmensaal",
+  "kind": "wc",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet. Rollstuhlgerecht. Mit Wickelraum.",
+  "places": [
+   {"lat":51.349309,"lon":12.370023,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.349222,"lon":12.369993,"verified":false}
+  ]
+ },
+ {
+  "id": "toilette-am-eingang",
+  "name": "Toilette am Eingang",
+  "kind": "wc",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.348532,"lon":12.370705,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.348529,"lon":12.370703,"verified":false}
+  ]
+ },
+ {
+  "id": "toilette-am-ausgang",
+  "name": "Toilette am Ausgang",
+  "kind": "wc",
+  "hint": "Rollstuhlgerecht. Mit Wickelraum.",
+  "places": [
+   {"lat":51.347881,"lon":12.370363,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.347998,"lon":12.370333,"verified":false}
+  ]
+ },
+ {
+  "id": "toilette-feuerland",
+  "name": "Toilette Feuerland",
+  "kind": "wc",
+  "hint": "Rollstuhlgerecht.",
+  "places": [
+   {"lat":51.347818,"lon":12.368562,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.347855,"lon":12.368554,"verified":false}
+  ]
+ },
+ {
+  "id": "spielplatz-urwalddorf",
+  "name": "Spielplatz Urwalddorf",
+  "kind": "playground",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.353925,"lon":12.364392,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.353817,"lon":12.364687,"verified":false}
+  ]
+ },
+ {
+  "id": "spielplatz-am-waldgehege",
+  "name": "Spielplatz am Waldgehege",
+  "kind": "playground",
+  "hint": "",
+  "places": [
+   {"lat":51.353694,"lon":12.363911,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.353711,"lon":12.36391,"verified":false}
+  ]
+ },
+ {
+  "id": "baerenburg-spielplatz",
+  "name": "Bärenburg-Spielplatz",
+  "kind": "playground",
+  "hint": "Im Winter eventuell nur eingeschränkt nutzbar.",
+  "places": [
+   {"lat":51.35168,"lon":12.366759,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.351698,"lon":12.366912,"verified":false}
+  ]
+ },
+ {
+  "id": "spielplatz-el-dorado",
+  "name": "Spielplatz El Dorado",
+  "kind": "playground",
+  "hint": "Goldwaschanlage kostenpflichtig und nur vom 21. März bis 31. Oktober.",
+  "places": [
+   {"lat":51.349583,"lon":12.367789,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.349683,"lon":12.367875,"verified":false}
+  ]
+ },
+ {
+  "id": "entdeckerhaus-arche",
+  "name": "Entdeckerhaus Arche",
+  "kind": "attraction",
+  "hint": "",
+  "places": [
+   {"lat":51.349922,"lon":12.369526,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.349804,"lon":12.369455,"verified":false}
+  ]
+ },
+ {
+  "id": "tammis-garten",
+  "name": "Tammis Garten",
+  "kind": "attraction",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet. Anlage wird laut Zooplan noch umgestaltet.",
+  "places": [
+   {"lat":51.349987,"lon":12.36855,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350017,"lon":12.368475,"verified":false}
+  ]
+ },
+ {
+  "id": "gorilla-trek",
+  "name": "Gorilla Trek",
+  "kind": "attraction",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet. Virtual Reality. Kostenpflichtig. Im Winter eventuell nur eingeschränkt nutzbar.",
+  "places": [
+   {"lat":51.352534,"lon":12.366821,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.352516,"lon":12.366799,"verified":false}
+  ]
+ },
+ {
+  "id": "safari-train",
+  "name": "Safari-Train",
+  "kind": "attraction",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet. Kostenpflichtig. Im Winter eventuell nur eingeschränkt nutzbar.",
+  "places": [
+   {"lat":51.351315,"lon":12.366983,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.351398,"lon":12.366962,"verified":false}
+  ]
+ },
+ {
+  "id": "unterwassertunnel",
+  "name": "Unterwassertunnel",
+  "kind": "attraction",
+  "hint": "",
+  "places": [
+   {"lat":51.34768,"lon":12.368829,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.347669,"lon":12.368929,"verified":false}
+  ]
+ },
+ {
+  "id": "felsentribuene",
+  "name": "Felsentribüne",
+  "kind": "attraction",
+  "hint": "",
+  "places": [
+   {"lat":51.347766,"lon":12.36861,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.347736,"lon":12.368646,"verified":false}
+  ]
+ },
+ {
+  "id": "expeditionswrack",
+  "name": "Expeditionswrack",
+  "kind": "attraction",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.348185,"lon":12.36914,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.348225,"lon":12.369159,"verified":false}
+  ]
+ },
+ {
+  "id": "asiatisches-dorf-mubaan",
+  "name": "Asiatisches Dorf Mubaan",
+  "kind": "attraction",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350108,"lon":12.371273,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350108,"lon":12.371273,"verified":false}
+  ]
+ },
+ {
+  "id": "bootsfahrt-durch-die-erdgeschichte",
+  "name": "Bootsfahrt durch die Erdgeschichte",
+  "kind": "attraction",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr. Kostenpflichtig.",
+  "places": [
+   {"lat":51.35007,"lon":12.371697,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.35007,"lon":12.371697,"verified":false}
+  ]
+ },
+ {
+  "id": "amazonasgrotte",
+  "name": "Amazonasgrotte",
+  "kind": "attraction",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350194,"lon":12.372029,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350194,"lon":12.372029,"verified":false}
+  ]
+ },
+ {
+  "id": "baumwipfelpfad",
+  "name": "Baumwipfelpfad",
+  "kind": "attraction",
+  "hint": "In der Halle Gondwanaland.",
+  "places": [
+   {"lat":51.350566,"lon":12.371675,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350558,"lon":12.371697,"verified":false}
+  ]
+ },
+ {
+  "id": "nutzpflanzengarten",
+  "name": "Nutzpflanzengarten",
+  "kind": "attraction",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350632,"lon":12.370475,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350632,"lon":12.370475,"verified":false}
+  ]
+ },
+ {
+  "id": "artenschutzhuette-tabin",
+  "name": "Artenschutzhütte Tabin",
+  "kind": "attraction",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.35047,"lon":12.37062,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.35047,"lon":12.37062,"verified":false}
+  ]
+ },
+ {
+  "id": "kasse",
+  "name": "Kasse",
+  "kind": "tickets",
+  "hint": "",
+  "places": [
+   {"lat":51.348406,"lon":12.37059,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.348534,"lon":12.370685,"verified":false}
+  ]
+ },
+ {
+  "id": "safari-buero",
+  "name": "Safari-Büro",
+  "kind": "info",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet. Mit Wickelraum.",
+  "places": [
+   {"lat":51.348217,"lon":12.370624,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.348172,"lon":12.370601,"verified":false}
+  ]
+ },
+ {
+  "id": "infopunkt-an-den-affeninseln",
+  "name": "Infopunkt an den Affeninseln",
+  "kind": "info",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.348651,"lon":12.37015,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.348746,"lon":12.370343,"verified":false}
+  ]
+ },
+ {
+  "id": "infopunkt-gondwanaland",
+  "name": "Infopunkt Gondwanaland",
+  "kind": "info",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350151,"lon":12.371423,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350116,"lon":12.371405,"verified":false}
+  ]
+ },
+ {
+  "id": "zooshop-am-ausgang",
+  "name": "Zooshop am Ausgang",
+  "kind": "shop",
+  "hint": "",
+  "places": [
+   {"lat":51.348018,"lon":12.370695,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.348014,"lon":12.370698,"verified":false}
+  ]
+ },
+ {
+  "id": "zooshop-gondwanaland",
+  "name": "Zooshop Gondwanaland",
+  "kind": "shop",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.349901,"lon":12.371148,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350109,"lon":12.37118,"verified":false}
+  ]
+ },
+ {
+  "id": "zooshop-feuerland",
+  "name": "Zooshop Feuerland",
+  "kind": "shop",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.348007,"lon":12.368258,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.348007,"lon":12.368258,"verified":false}
+  ]
+ },
+ {
+  "id": "erste-hilfe-kiwara-lodge",
+  "name": "Erste Hilfe Kiwara-Lodge",
+  "kind": "aid",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.351676,"lon":12.364908,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.351745,"lon":12.364979,"verified":false}
+  ]
+ },
+ {
+  "id": "erste-hilfe-baerenburg",
+  "name": "Erste Hilfe Bärenburg",
+  "kind": "aid",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.351783,"lon":12.367255,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.351731,"lon":12.36727,"verified":false}
+  ]
+ },
+ {
+  "id": "erste-hilfe-hacienda",
+  "name": "Erste Hilfe Hacienda",
+  "kind": "aid",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.349457,"lon":12.36717,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.34946,"lon":12.367287,"verified":false}
+  ]
+ },
+ {
+  "id": "erste-hilfe-am-ausgang",
+  "name": "Erste Hilfe am Ausgang",
+  "kind": "aid",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.348163,"lon":12.370696,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.348144,"lon":12.370678,"verified":false}
+  ]
+ },
+ {
+  "id": "erste-hilfe-dorf-mubaan",
+  "name": "Erste Hilfe Dorf Mubaan",
+  "kind": "aid",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350062,"lon":12.371579,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350062,"lon":12.371579,"verified":false}
+  ]
+ },
+ {
+  "id": "erste-hilfe-gondwanaland-sued",
+  "name": "Erste Hilfe Gondwanaland Süd",
+  "kind": "aid",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.349945,"lon":12.371755,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350032,"lon":12.371893,"verified":false}
+  ]
+ },
+ {
+  "id": "aufzug-felsentribuene",
+  "name": "Aufzug Felsentribüne",
+  "kind": "lift",
+  "hint": "",
+  "places": [
+   {"lat":51.347884,"lon":12.368695,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.347884,"lon":12.368695,"verified":false}
+  ]
+ },
+ {
+  "id": "aufzug-unterwassertunnel",
+  "name": "Aufzug Unterwassertunnel",
+  "kind": "lift",
+  "hint": "",
+  "places": [
+   {"lat":51.34733,"lon":12.368932,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.34733,"lon":12.368932,"verified":false}
+  ]
+ },
+ {
+  "id": "aufzug-elefantentempel",
+  "name": "Aufzug Elefantentempel",
+  "kind": "lift",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.351827,"lon":12.3703,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.351895,"lon":12.369881,"verified":false}
+  ]
+ },
+ {
+  "id": "aufzug-palmensaal",
+  "name": "Aufzug Palmensaal",
+  "kind": "lift",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.349246,"lon":12.370023,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.349219,"lon":12.370014,"verified":false}
+  ]
+ },
+ {
+  "id": "aufzug-restaurant-patakan",
+  "name": "Aufzug Restaurant Patakan",
+  "kind": "lift",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.350269,"lon":12.370766,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350275,"lon":12.370821,"verified":false}
+  ]
+ },
+ {
+  "id": "schliessfaecher-am-ausgang",
+  "name": "Schließfächer am Ausgang",
+  "kind": "lockers",
+  "hint": "",
+  "places": [
+   {"lat":51.348141,"lon":12.370588,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.348146,"lon":12.370576,"verified":false}
+  ]
+ },
+ {
+  "id": "schliessfaecher-gondwanaland",
+  "name": "Schließfächer Gondwanaland",
+  "kind": "lockers",
+  "hint": "In der Halle Gondwanaland. Platz in der Halle nur ungefähr.",
+  "places": [
+   {"lat":51.349901,"lon":12.370889,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350109,"lon":12.37118,"verified":false}
+  ]
+ },
+ {
+  "id": "bollerwagen-und-rollstuhlverleih",
+  "name": "Bollerwagen- und Rollstuhlverleih",
+  "kind": "cart",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.348213,"lon":12.370545,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.348172,"lon":12.370601,"verified":false}
+  ]
+ },
+ {
+  "id": "wagenparkplatz-aquarium",
+  "name": "Wagenparkplatz Aquarium",
+  "kind": "cartPark",
+  "hint": "",
+  "places": [
+   {"lat":51.349012,"lon":12.369469,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.349022,"lon":12.369421,"verified":false}
+  ]
+ },
+ {
+  "id": "wagenparkplatz-gondwanaland",
+  "name": "Wagenparkplatz Gondwanaland",
+  "kind": "cartPark",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.350545,"lon":12.36924,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.350501,"lon":12.369257,"verified":false}
+  ]
+ },
+ {
+  "id": "wagenparkplatz-feuerland",
+  "name": "Wagenparkplatz Feuerland",
+  "kind": "cartPark",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.347882,"lon":12.368284,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.347876,"lon":12.368261,"verified":false}
+  ]
+ },
+ {
+  "id": "fotoservice",
+  "name": "Fotoservice",
+  "kind": "photo",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
+  "places": [
+   {"lat":51.34815,"lon":12.370473,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.348139,"lon":12.370471,"verified":false}
+  ]
+ },
+ {
+  "id": "e-bike-ladestation",
+  "name": "E-Bike-Ladestation",
+  "kind": "ebike",
+  "hint": "",
+  "places": [
+   {"lat":51.348163,"lon":12.370566,"verified":false}
+  ],
+  "viewpoints": [
+   {"lat":51.348156,"lon":12.370585,"verified":false}
+  ]
+ }
+]
+}

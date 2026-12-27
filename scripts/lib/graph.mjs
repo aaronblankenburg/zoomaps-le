@@ -1,291 +1,291 @@
-import { haversine, imRing, projiziere, schnitt, zuMeter } from '../../src/lib/geo.ts';
-import { aufPlatz, sichtfrei } from '../../src/lib/platz.ts';
+import { haversine, inRing, projectPoint, intersection, toMetres } from '../../src/lib/geo.ts';
+import { onPlaza, hasLineOfSight } from '../../src/lib/plaza.ts';
 
-export const EINGANG = 2419480991; // entrance=main am Haupteingang
-export const AUSGANG = 3983731742; // Drehkreuz exit=yes
+export const ENTRANCE = 2419480991; // entrance=main at the main entrance
+export const EXIT = 3983731742; // turnstile exit=yes
 export const GONDWANALAND = 760560327;
 
-const KORREKTUR_TOLERANZ_M = 2;
-const ANSCHLUSS_M = 5;
-const FELDER = ['treppe', 'innen', 'einbahn', 'gesperrt', 'saisonal', 'belag'];
-const BELAEGE = ['fest', 'kies', 'rau', 'ungeeignet', 'unbekannt'];
+const CORRECTION_TOLERANCE_M = 2;
+const JOIN_M = 5;
+const FIELDS = ['stairs', 'indoor', 'oneWay', 'blocked', 'seasonal', 'surfaceGrade'];
+const SURFACES = ['firm', 'gravel', 'rough', 'unsuitable', 'unknown'];
 
-/** Wie gut ein Weg mit Rollstuhl oder Kinderwagen rollt, nur nach OSM. Steigungen sind dort kaum erfasst. */
-export function belag(t) {
-  if (t['bridge:structure'] === 'simple-suspension' || t.wheelchair === 'no') return 'ungeeignet';
-  if (/^(woodchips|sett|cobblestone|unhewn_cobblestone|grass|grass_paver|sand|earth|dirt|ground|mud|pebblestone)$/.test(t.surface) || /^(bad|very_bad|horrible)$/.test(t.smoothness)) return 'rau';
-  if (/^(gravel|fine_gravel|unpaved)$/.test(t.surface)) return 'kies';
-  return t.surface ? 'fest' : 'unbekannt';
+/** How well a path rolls with a wheelchair or pushchair, judged by OSM only. Slopes are hardly recorded there. */
+export function surfaceGrade(t) {
+  if (t['bridge:structure'] === 'simple-suspension' || t.wheelchair === 'no') return 'unsuitable';
+  if (/^(woodchips|sett|cobblestone|unhewn_cobblestone|grass|grass_paver|sand|earth|dirt|ground|mud|pebblestone)$/.test(t.surface) || /^(bad|very_bad|horrible)$/.test(t.smoothness)) return 'rough';
+  if (/^(gravel|fine_gravel|unpaved)$/.test(t.surface)) return 'gravel';
+  return t.surface ? 'firm' : 'unknown';
 }
 
-/** Kantenattribute eines Wegs aus seinen OSM-Tags. einbahn: 0 = beide, 1 = in Zeichenrichtung, -1 = dagegen. */
-export function attribute(w, { notausgaenge = new Set() } = {}) {
+/** Edge attributes of a path from its OSM tags. oneWay: 0 = both, 1 = in drawing direction, -1 = against it. */
+export function attribute(w, { emergencyExits = new Set() } = {}) {
   const t = w.tags;
-  let grund = null;
-  if (w.klasse === 'gesperrt') grund = 'laut OSM nicht für Besucher';
-  else if (w.klasse === 'zweifel') grund = 'Zugang für Besucher ungeklärt';
-  else if (w.teile.some((s) => notausgaenge.has(s.a) || notausgaenge.has(s.b))) grund = 'Notausgang';
-  const richtung = t['oneway:foot'] ?? t.oneway;
+  let reason = null;
+  if (w.accessClass === 'blocked') reason = 'closed to visitors according to OSM';
+  else if (w.accessClass === 'doubtful') reason = 'visitor access unclear';
+  else if (w.parts.some((s) => emergencyExits.has(s.a) || emergencyExits.has(s.b))) reason = 'emergency exit';
+  const direction = t['oneway:foot'] ?? t.oneway;
   return {
-    treppe: t.highway === 'steps',
-    innen: t.indoor === 'yes' || t.tunnel === 'building_passage' || (t.tunnel === 'yes' && t.level !== undefined),
-    einbahn: richtung === 'yes' ? 1 : richtung === '-1' ? -1 : 0,
-    gesperrt: grund !== null,
-    saisonal: false,
-    belag: belag(t),
-    ...(grund && { grund }),
+    stairs: t.highway === 'steps',
+    indoor: t.indoor === 'yes' || t.tunnel === 'building_passage' || (t.tunnel === 'yes' && t.level !== undefined),
+    oneWay: direction === 'yes' ? 1 : direction === '-1' ? -1 : 0,
+    blocked: reason !== null,
+    seasonal: false,
+    surfaceGrade: surfaceGrade(t),
+    ...(reason && { reason }),
   };
 }
 
-const mitte = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+const centre = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 
-/** Gibt zwei Wegen auf gleicher Ebene an jedem Schnitt ohne gemeinsamen Punkt einen Knoten. */
-function verknuepfe(v, w, name) {
+/** Gives two paths on the same level a vertex at every intersection without a shared point. */
+function connect(v, w, name) {
   if ((v.tags.layer ?? '0') !== (w.tags.layer ?? '0')) return;
   let n = 0;
-  for (let i = 0; i < w.teile.length; i++) for (let j = 0; j < v.teile.length; j++) {
-    const s = w.teile[i], r = v.teile[j];
+  for (let i = 0; i < w.parts.length; i++) for (let j = 0; j < v.parts.length; j++) {
+    const s = w.parts[i], r = v.parts[j];
     if ([r.a, r.b].includes(s.a) || [r.a, r.b].includes(s.b)) continue;
-    const t = schnitt(s.pa, s.pb, r.pa, r.pb);
+    const t = intersection(s.pa, s.pb, r.pa, r.pb);
     if (t === null) continue;
     const c = [s.pa[0] + t * (s.pb[0] - s.pa[0]), s.pa[1] + t * (s.pb[1] - s.pa[1])];
-    const nah = (x) => [[x.a, x.pa], [x.b, x.pb]].find(([, p]) => haversine(p, c) < 0.3);
-    const [ws, rs] = [nah(s), nah(r)];
+    const near = (x) => [[x.a, x.pa], [x.b, x.pb]].find(([, p]) => haversine(p, c) < 0.3);
+    const [ws, rs] = [near(s), near(r)];
     if (ws && rs) continue;
     const [id, p] = ws ?? rs ?? [`${name}-${n++}`, c];
-    const teile = (x) => [{ ...x, b: id, pb: p, m: haversine(x.pa, p) }, { ...x, a: id, pa: p, m: haversine(p, x.pb) }];
-    if (!rs) v.teile.splice(j, 1, ...teile(r));
-    if (!ws) { w.teile.splice(i, 1, ...teile(s)); j = -1; }
+    const parts = (x) => [{ ...x, b: id, pb: p, m: haversine(x.pa, p) }, { ...x, a: id, pa: p, m: haversine(p, x.pb) }];
+    if (!rs) v.parts.splice(j, 1, ...parts(r));
+    if (!ws) { w.parts.splice(i, 1, ...parts(s)); j = -1; }
   }
 }
 
-/** Einspringende Ecken eines Umrisses. Nur dort und an Zugängen kann ein kürzester Weg über den Platz abknicken. */
-export function einspringend(ring) {
-  const p = ring.slice(0, -1).map((r) => ({ id: r.id, m: zuMeter(r.c) })), n = p.length;
-  const kreuz = (a, b, c) => (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
-  const flaeche = p.reduce((x, { m }, i) => { const q = p[(i + 1) % n].m; return x + m[0] * q[1] - q[0] * m[1]; }, 0);
-  return p.filter(({ m }, i) => kreuz(p[(i + n - 1) % n].m, m, p[(i + 1) % n].m) * Math.sign(flaeche) < 0).map((x) => x.id);
+/** Reflex corners of an outline. Only there and at accesses can a shortest path across the plaza bend. */
+export function reflexCorners(ring) {
+  const p = ring.slice(0, -1).map((r) => ({ id: r.id, m: toMetres(r.c) })), n = p.length;
+  const turn = (a, b, c) => (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
+  const signedArea = p.reduce((x, { m }, i) => { const q = p[(i + 1) % n].m; return x + m[0] * q[1] - q[0] * m[1]; }, 0);
+  return p.filter(({ m }, i) => turn(p[(i + n - 1) % n].m, m, p[(i + 1) % n].m) * Math.sign(signedArea) < 0).map((x) => x.id);
 }
 
-/** Querkanten über einen Platz: gerade Linien zwischen allen Zugängen und Ecken, die sich sehen. */
-export function querverbindungen(ring, zugaenge, hindernisse = [], innen = []) {
-  const pos = new Map([...ring, ...innen].map((r) => [r.id, r.c])), ecken = [...new Set([...zugaenge, ...innen.map((r) => r.id), ...einspringend(ring)])];
-  const umriss = new Set(ring.flatMap((r, i) => (i ? [`${ring[i - 1].id}|${r.id}`, `${r.id}|${ring[i - 1].id}`] : [])));
-  const platz = { ring: ring.map((r) => r.c), hindernisse }, quer = [];
-  // An einer Ecke knickt ein kürzester Weg nur ab, wenn die Linie sie streift: Beide Nachbarn der Ecke liegen auf derselben Seite.
-  const nachbarn = new Map();
-  for (const r of [platz.ring, ...hindernisse]) r.slice(1).forEach((c, i) => nachbarn.set(c.join(), [r[i], r[i + 2] ?? r[1]].map(zuMeter)));
-  const frei = new Set([...zugaenge, ...innen.filter((r) => !r.ecke).map((r) => r.id)]);
-  const streift = (a, b) => {
-    const n = nachbarn.get(pos.get(a).join());
-    if (frei.has(a) || !n) return true;
-    const [p, q] = [a, b].map((x) => zuMeter(pos.get(x))), l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+/** Cross links over a plaza: straight lines between all accesses and corners that see each other. */
+export function crossLinks(ring, accesses, obstacles = [], inner = []) {
+  const pos = new Map([...ring, ...inner].map((r) => [r.id, r.c])), corners = [...new Set([...accesses, ...inner.map((r) => r.id), ...reflexCorners(ring)])];
+  const outline = new Set(ring.flatMap((r, i) => (i ? [`${ring[i - 1].id}|${r.id}`, `${r.id}|${ring[i - 1].id}`] : [])));
+  const plaza = { ring: ring.map((r) => r.c), obstacles }, across = [];
+  // A shortest path only bends at a corner if the line grazes it: both neighbours of the corner lie on the same side.
+  const neighbours = new Map();
+  for (const r of [plaza.ring, ...obstacles]) r.slice(1).forEach((c, i) => neighbours.set(c.join(), [r[i], r[i + 2] ?? r[1]].map(toMetres)));
+  const free = new Set([...accesses, ...inner.filter((r) => !r.corner).map((r) => r.id)]);
+  const grazes = (a, b) => {
+    const n = neighbours.get(pos.get(a).join());
+    if (free.has(a) || !n) return true;
+    const [p, q] = [a, b].map((x) => toMetres(pos.get(x))), l = Math.hypot(q[0] - p[0], q[1] - p[1]);
     const [s, t] = n.map((m) => ((q[0] - p[0]) * (m[1] - p[1]) - (q[1] - p[1]) * (m[0] - p[0])) / l);
     return s * t >= 0 || Math.min(Math.abs(s), Math.abs(t)) < 0.1;
   };
-  ecken.forEach((a, i) => ecken.slice(i + 1).forEach((b) => {
-    if (streift(a, b) && streift(b, a) && !umriss.has(`${a}|${b}`) && haversine(pos.get(a), pos.get(b)) > 0.01 && sichtfrei(pos.get(a), pos.get(b), platz)) quer.push([a, b]);
+  corners.forEach((a, i) => corners.slice(i + 1).forEach((b) => {
+    if (grazes(a, b) && grazes(b, a) && !outline.has(`${a}|${b}`) && haversine(pos.get(a), pos.get(b)) > 0.01 && hasLineOfSight(pos.get(a), pos.get(b), plaza)) across.push([a, b]);
   }));
-  return quer;
+  return across;
 }
 
-/** Fügt an der nächsten Stelle des Netzes einen Knoten ein und liefert ihn. */
-function schliesseAn(wege, p, name) {
-  let b = { abstand: Infinity };
-  for (const w of wege) w.teile.forEach((s, i) => {
-    const pr = projiziere(p, s.pa, s.pb);
-    if (pr.abstand < b.abstand) b = { ...pr, w, s, i };
+/** Inserts a vertex at the nearest spot of the network and returns it. */
+function joinToNetwork(paths, p, name) {
+  let b = { offset: Infinity };
+  for (const w of paths) w.parts.forEach((s, i) => {
+    const pr = projectPoint(p, s.pa, s.pb);
+    if (pr.offset < b.offset) b = { ...pr, w, s, i };
   });
-  if (b.abstand > ANSCHLUSS_M) return null;
-  if (haversine(b.punkt, b.s.pa) < 0.5) return { id: b.s.a, c: b.s.pa };
-  if (haversine(b.punkt, b.s.pb) < 0.5) return { id: b.s.b, c: b.s.pb };
-  const neu = { id: name, c: b.punkt };
+  if (b.offset > JOIN_M) return null;
+  if (haversine(b.point, b.s.pa) < 0.5) return { id: b.s.a, c: b.s.pa };
+  if (haversine(b.point, b.s.pb) < 0.5) return { id: b.s.b, c: b.s.pb };
+  const fresh = { id: name, c: b.point };
   const { s } = b;
-  b.w.teile.splice(b.i, 1,
-    { ...s, b: name, pb: b.punkt, m: haversine(s.pa, b.punkt) },
-    { ...s, a: name, pa: b.punkt, m: haversine(b.punkt, s.pb) });
-  return neu;
+  b.w.parts.splice(b.i, 1,
+    { ...s, b: name, pb: b.point, m: haversine(s.pa, b.point) },
+    { ...s, a: name, pa: b.point, m: haversine(b.point, s.pb) });
+  return fresh;
 }
 
 /**
- * Wendet data/korrekturen.geojson an. Zugeordnet wird über die Geometrie, nicht über
- * Way-IDs: OSM-Bearbeiter teilen Ways, und eine Sperrung darf dabei nicht still verschwinden.
+ * Applies data/corrections.geojson. Matching uses the geometry, not way ids:
+ * OSM editors split ways, and a closure must not vanish silently when they do.
  */
-export function korrigiere(wege, korrekturen) {
-  korrekturen.features.forEach((f, nr) => {
+export function applyCorrections(paths, corrections) {
+  corrections.features.forEach((f, index) => {
     const p = f.properties ?? {};
-    const wo = `Korrektur ${nr + 1} (${p.hinweis ?? 'ohne Hinweis'})`;
-    if (!p.hinweis) throw new Error(`${wo}: "hinweis" fehlt`);
-    if (f.geometry?.type !== 'LineString' || f.geometry.coordinates.length < 2) throw new Error(`${wo}: LineString erwartet`);
-    const werte = Object.fromEntries(FELDER.filter((k) => k in p).map((k) => [k, p[k]]));
-    for (const [k, v] of Object.entries(werte)) {
-      if (k === 'belag' ? !BELAEGE.includes(v) : k === 'einbahn' ? ![0, 1, -1].includes(v) : typeof v !== 'boolean') throw new Error(`${wo}: ungültiger Wert für ${k}`);
+    const where = `Correction ${index + 1} (${p.hint ?? 'without hint'})`;
+    if (!p.hint) throw new Error(`${where}: "hint" is missing`);
+    if (f.geometry?.type !== 'LineString' || f.geometry.coordinates.length < 2) throw new Error(`${where}: LineString expected`);
+    const values = Object.fromEntries(FIELDS.filter((k) => k in p).map((k) => [k, p[k]]));
+    for (const [k, v] of Object.entries(values)) {
+      if (k === 'surfaceGrade' ? !SURFACES.includes(v) : k === 'oneWay' ? ![0, 1, -1].includes(v) : typeof v !== 'boolean') throw new Error(`${where}: invalid value for ${k}`);
     }
     const c = f.geometry.coordinates;
-    if (p.aktion === 'neu') {
-      const enden = [c[0], c.at(-1)].map((q, i) => schliesseAn(wege, q, `k${nr + 1}:${i}`));
-      if (!enden[0] && !enden[1]) throw new Error(`${wo}: kein Ende liegt höchstens ${ANSCHLUSS_M} m vom Wegenetz entfernt`);
-      const punkte = c.map((q, i) => ({ id: `k${nr + 1}:p${i}`, c: q }));
-      if (enden[0]) punkte[0] = enden[0];
-      if (enden[1]) punkte[punkte.length - 1] = enden[1];
-      const w = { ref: `korrektur/${nr + 1}`, tags: {}, teile: [], attr: { treppe: false, innen: false, einbahn: 0, gesperrt: false, saisonal: false, belag: 'unbekannt', ...werte } };
-      for (let i = 1; i < punkte.length; i++) {
-        const [a, b] = [punkte[i - 1], punkte[i]];
+    if (p.action === 'new') {
+      const ends = [c[0], c.at(-1)].map((q, i) => joinToNetwork(paths, q, `k${index + 1}:${i}`));
+      if (!ends[0] && !ends[1]) throw new Error(`${where}: neither end lies within ${JOIN_M} m of the path network`);
+      const points = c.map((q, i) => ({ id: `k${index + 1}:p${i}`, c: q }));
+      if (ends[0]) points[0] = ends[0];
+      if (ends[1]) points[points.length - 1] = ends[1];
+      const w = { ref: `correction/${index + 1}`, tags: {}, parts: [], attr: { stairs: false, indoor: false, oneWay: 0, blocked: false, seasonal: false, surfaceGrade: 'unknown', ...values } };
+      for (let i = 1; i < points.length; i++) {
+        const [a, b] = [points[i - 1], points[i]];
         const m = haversine(a.c, b.c);
-        if (m > 0.01) w.teile.push({ a: a.id, b: b.id, pa: a.c, pb: b.c, m, attr: w.attr });
+        if (m > 0.01) w.parts.push({ a: a.id, b: b.id, pa: a.c, pb: b.c, m, attr: w.attr });
       }
-      wege.push(w);
-    } else if (p.aktion === 'aendern') {
-      if (!Object.keys(werte).length) throw new Error(`${wo}: keine Attribute angegeben`);
-      const nah = (q) => c.some((x, i) => i && projiziere(q, c[i - 1], x).abstand <= KORREKTUR_TOLERANZ_M);
-      let treffer = 0;
-      for (const w of wege) for (const s of w.teile) {
-        if (!nah(s.pa) || !nah(s.pb) || !nah(mitte(s.pa, s.pb))) continue;
-        // Einbahn gilt in Richtung der gezeichneten Korrektur, nicht des OSM-Wegs.
-        const eigene = { ...werte };
-        if (werte.einbahn) {
-          const lage = (q) => {
-            let weg = 0, best = { abstand: Infinity, m: 0 };
+      paths.push(w);
+    } else if (p.action === 'change') {
+      if (!Object.keys(values).length) throw new Error(`${where}: no attributes given`);
+      const near = (q) => c.some((x, i) => i && projectPoint(q, c[i - 1], x).offset <= CORRECTION_TOLERANCE_M);
+      let hits = 0;
+      for (const w of paths) for (const s of w.parts) {
+        if (!near(s.pa) || !near(s.pb) || !near(centre(s.pa, s.pb))) continue;
+        // One-way applies in the direction of the drawn correction, not of the OSM way.
+        const own = { ...values };
+        if (values.oneWay) {
+          const snap = (q) => {
+            let path = 0, best = { offset: Infinity, m: 0 };
             for (let i = 1; i < c.length; i++) {
-              const pr = projiziere(q, c[i - 1], c[i]), m = haversine(c[i - 1], c[i]);
-              if (pr.abstand < best.abstand) best = { abstand: pr.abstand, m: weg + pr.t * m };
-              weg += m;
+              const pr = projectPoint(q, c[i - 1], c[i]), m = haversine(c[i - 1], c[i]);
+              if (pr.offset < best.offset) best = { offset: pr.offset, m: path + pr.t * m };
+              path += m;
             }
             return best.m;
           };
-          if (lage(s.pb) < lage(s.pa)) eigene.einbahn = -werte.einbahn;
+          if (snap(s.pb) < snap(s.pa)) own.oneWay = -values.oneWay;
         }
-        s.attr = { ...s.attr, ...eigene };
-        if ('gesperrt' in werte) { if (werte.gesperrt) s.attr.grund = p.hinweis; else delete s.attr.grund; }
-        treffer++;
+        s.attr = { ...s.attr, ...own };
+        if ('blocked' in values) { if (values.blocked) s.attr.reason = p.hint; else delete s.attr.reason; }
+        hits++;
       }
-      if (!treffer) throw new Error(`${wo}: trifft keinen Weg. Hat sich die OSM-Geometrie geändert?`);
-    } else throw new Error(`${wo}: aktion muss "neu" oder "aendern" sein`);
+      if (!hits) throw new Error(`${where}: matches no path. Has the OSM geometry changed?`);
+    } else throw new Error(`${where}: action must be "new" or "change"`);
   });
 }
 
-/** Zugeschnittene Wege -> Knoten (Kreuzungen, Wegenden) und Kanten mit voller Geometrie. */
-export function baueGraph(wegeRoh, { korrekturen = { features: [] }, notausgaenge, hindernisse = [], hallen = [], eingang = EINGANG, ausgang = AUSGANG } = {}) {
-  const wege = wegeRoh.map((w) => {
-    const attr = attribute(w, { notausgaenge });
-    return { ...w, teile: w.teile.map((s) => ({ ...s, attr: { ...attr, innen: attr.innen || hallen.some((h) => imRing(mitte(s.pa, s.pb), h)) } })) };
+/** Clipped paths -> vertices (crossings, path ends) and edges with full geometry. */
+export function buildGraph(rawPaths, { corrections = { features: [] }, emergencyExits, obstacles = [], halls = [], entranceId = ENTRANCE, exit = EXIT } = {}) {
+  const paths = rawPaths.map((w) => {
+    const attr = attribute(w, { emergencyExits });
+    return { ...w, parts: w.parts.map((s) => ({ ...s, attr: { ...attr, indoor: attr.indoor || halls.some((h) => inRing(centre(s.pa, s.pb), h)) } })) };
   });
 
-  const plaetze = [];
-  for (const platz of wege.filter((w) => w.flaeche)) {
-    const zu = platz.teile.every((s, i) => !i || s.a === platz.teile[i - 1].b) && platz.teile.at(-1).b === platz.teile[0].a;
-    const begehbare = wege.filter((w) => !w.flaeche && !w.quer && w.klasse !== 'gesperrt');
-    begehbare.forEach((w) => verknuepfe(platz, w, `${platz.ref}/rand-${w.ref}`));
-    if (!zu) continue; // an der Zoogrenze angeschnitten, der Umriss genügt
-    const ring = [{ id: platz.teile[0].a, c: platz.teile[0].pa }, ...platz.teile.map((s) => ({ id: s.b, c: s.pb }))];
-    const andere = new Set(wege.filter((w) => w !== platz && !w.quer).flatMap((w) => w.teile.flatMap((s) => [s.a, s.b])));
-    const zugaenge = [...new Set(ring.map((r) => r.id))].filter((id) => andere.has(id));
-    const umriss = ring.map((r) => r.c);
-    const darauf = hindernisse.filter((h) => h.some((p) => imRing(p, umriss)) || h.some((p, i) => i && umriss.some((q, j) => j && schnitt(h[i - 1], p, umriss[j - 1], q) !== null)));
-    // Auch mitten auf dem Platz können Wege abzweigen.
-    const ebene = platz.tags.layer ?? '0', enden = new Set(wege.filter((w) => !w.flaeche && !w.quer).flatMap((w) => [w.teile[0].a, w.teile.at(-1).b]));
-    const innen = [...new Map(begehbare.filter((w) => (w.tags.layer ?? '0') === ebene).flatMap((w) => w.teile.flatMap((s) => [[s.a, s.pa], [s.b, s.pb]]))
-      // Um ein Beet oder Becken herum geht es über dessen Ecken.
-      .concat(darauf.flatMap((h, i) => h.slice(1).map((c, j) => [`${platz.ref}/ecke${i}-${j}`, c])).filter(([, c]) => umriss.every((q, i) => !i || projiziere(c, umriss[i - 1], q).abstand > 0.5)))
-      .filter(([id, c]) => (id.toString().includes('/ecke') ? imRing(c, umriss) : enden.has(id)) && !ring.some((r) => r.id === id) && (id.toString().includes('/ecke') || aufPlatz(c, { ring: umriss, hindernisse: darauf })))).entries()].map(([id, c]) => ({ id, c, ecke: String(id).includes('/ecke') }));
-    const pos = new Map([...ring, ...innen].map((r) => [r.id, r.c]));
-    if (platz.klasse !== 'gesperrt') plaetze.push({ layer: ebene, knoten: [...new Set([...zugaenge, ...innen.map((r) => r.id), ...einspringend(ring)])].map(String), ring: umriss, hindernisse: darauf });
-    const quer = querverbindungen(ring, zugaenge, darauf, innen).map(([a, b], i) => ({
-      ref: `${platz.ref}/quer${i}`, tags: platz.tags, quer: true,
-      teile: [{ a, b, pa: pos.get(a), pb: pos.get(b), m: haversine(pos.get(a), pos.get(b)), attr: { ...platz.teile[0].attr } }],
+  const plazas = [];
+  for (const plaza of paths.filter((w) => w.areaFeature)) {
+    const isClosed = plaza.parts.every((s, i) => !i || s.a === plaza.parts[i - 1].b) && plaza.parts.at(-1).b === plaza.parts[0].a;
+    const openPaths = paths.filter((w) => !w.areaFeature && !w.across && w.accessClass !== 'blocked');
+    openPaths.forEach((w) => connect(plaza, w, `${plaza.ref}/border-${w.ref}`));
+    if (!isClosed) continue; // cut off at the zoo boundary, the outline is enough
+    const ring = [{ id: plaza.parts[0].a, c: plaza.parts[0].pa }, ...plaza.parts.map((s) => ({ id: s.b, c: s.pb }))];
+    const others = new Set(paths.filter((w) => w !== plaza && !w.across).flatMap((w) => w.parts.flatMap((s) => [s.a, s.b])));
+    const accesses = [...new Set(ring.map((r) => r.id))].filter((id) => others.has(id));
+    const outline = ring.map((r) => r.c);
+    const plazaObstacles = obstacles.filter((h) => h.some((p) => inRing(p, outline)) || h.some((p, i) => i && outline.some((q, j) => j && intersection(h[i - 1], p, outline[j - 1], q) !== null)));
+    // Paths can also branch off in the middle of the plaza.
+    const level = plaza.tags.layer ?? '0', ends = new Set(paths.filter((w) => !w.areaFeature && !w.across).flatMap((w) => [w.parts[0].a, w.parts.at(-1).b]));
+    const inner = [...new Map(openPaths.filter((w) => (w.tags.layer ?? '0') === level).flatMap((w) => w.parts.flatMap((s) => [[s.a, s.pa], [s.b, s.pb]]))
+      // Around a flower bed or basin the way leads via its corners.
+      .concat(plazaObstacles.flatMap((h, i) => h.slice(1).map((c, j) => [`${plaza.ref}/corner${i}-${j}`, c])).filter(([, c]) => outline.every((q, i) => !i || projectPoint(c, outline[i - 1], q).offset > 0.5)))
+      .filter(([id, c]) => (id.toString().includes('/corner') ? inRing(c, outline) : ends.has(id)) && !ring.some((r) => r.id === id) && (id.toString().includes('/corner') || onPlaza(c, { ring: outline, obstacles: plazaObstacles })))).entries()].map(([id, c]) => ({ id, c, corner: String(id).includes('/corner') }));
+    const pos = new Map([...ring, ...inner].map((r) => [r.id, r.c]));
+    if (plaza.accessClass !== 'blocked') plazas.push({ layer: level, vertices: [...new Set([...accesses, ...inner.map((r) => r.id), ...reflexCorners(ring)])].map(String), ring: outline, obstacles: plazaObstacles });
+    const across = crossLinks(ring, accesses, plazaObstacles, inner).map(([a, b], i) => ({
+      ref: `${plaza.ref}/cross${i}`, tags: plaza.tags, across: true,
+      parts: [{ a, b, pa: pos.get(a), pb: pos.get(b), m: haversine(pos.get(a), pos.get(b)), attr: { ...plaza.parts[0].attr } }],
     }));
-    wege.push(...quer);
+    paths.push(...across);
   }
-  korrigiere(wege, korrekturen);
+  applyCorrections(paths, corrections);
 
-  // Knoten: Enden, Berührungen mehrerer Ways, Stellen mit Attributwechsel
-  const an = new Map();
-  const beruehre = (k, i, ende) => {
-    if (!an.has(k)) an.set(k, { wege: new Set(), ende: false, zahl: 0 });
-    const e = an.get(k); e.wege.add(i); e.zahl++; e.ende ||= ende;
+  // Vertices: ends, points shared by several ways, points where attributes change
+  const touches = new Map();
+  const touch = (k, i, end) => {
+    if (!touches.has(k)) touches.set(k, { paths: new Set(), end: false, count: 0 });
+    const e = touches.get(k); e.paths.add(i); e.count++; e.end ||= end;
   };
-  wege.forEach((w, i) => w.teile.forEach((s, j) => {
-    const vor = w.teile[j - 1], nach = w.teile[j + 1];
-    const gleich = (x) => x && JSON.stringify(x.attr) === JSON.stringify(s.attr);
-    beruehre(s.a, i, !(vor?.b === s.a && gleich(vor)));
-    beruehre(s.b, i, !(nach?.a === s.b && gleich(nach)));
+  paths.forEach((w, i) => w.parts.forEach((s, j) => {
+    const previous = w.parts[j - 1], next = w.parts[j + 1];
+    const sameAttributes = (x) => x && JSON.stringify(x.attr) === JSON.stringify(s.attr);
+    touch(s.a, i, !(previous?.b === s.a && sameAttributes(previous)));
+    touch(s.b, i, !(next?.a === s.b && sameAttributes(next)));
   }));
-  // Platzecken immer, auch ohne Querkante: Wer auf dem Platz steht, muss dort abbiegen können.
-  const platzecken = new Set(plaetze.flatMap((p) => p.knoten));
-  const istKnoten = (k) => k === eingang || k === ausgang || platzecken.has(String(k)) || an.get(k).ende || an.get(k).wege.size > 1 || an.get(k).zahl > 2;
+  // Always include plaza corners, even without a cross link: whoever stands on the plaza must be able to turn there.
+  const plazaCorners = new Set(plazas.flatMap((p) => p.vertices));
+  const isVertex = (k) => k === entranceId || k === exit || plazaCorners.has(String(k)) || touches.get(k).end || touches.get(k).paths.size > 1 || touches.get(k).count > 2;
 
-  const kanten = [];
-  for (const w of wege) {
-    let lauf = null, n = 0;
-    for (const s of w.teile) {
-      if (!lauf) lauf = { von: s.a, geometrie: [s.pa], m: 0, attr: s.attr };
-      lauf.geometrie.push(s.pb); lauf.m += s.m;
-      if (!istKnoten(s.b)) continue;
-      kanten.push({ id: `${w.ref}#${n++}`, von: String(lauf.von), nach: String(s.b), laenge: lauf.m, ...lauf.attr, geometrie: lauf.geometrie, layer: w.tags.layer ?? '0' });
-      lauf = null;
+  const edges = [];
+  for (const w of paths) {
+    let run = null, n = 0;
+    for (const s of w.parts) {
+      if (!run) run = { from: s.a, geometry: [s.pa], m: 0, attr: s.attr };
+      run.geometry.push(s.pb); run.m += s.m;
+      if (!isVertex(s.b)) continue;
+      edges.push({ id: `${w.ref}#${n++}`, from: String(run.from), to: String(s.b), length: run.m, ...run.attr, geometry: run.geometry, layer: w.tags.layer ?? '0' });
+      run = null;
     }
   }
 
-  // Nur was mit dem Eingang zusammenhängt; hinter Sperrungen liegende Wege gelten auch als gesperrt.
-  const erreichbar = (ks) => {
+  // Only what is connected to the entrance; paths behind closures count as blocked too.
+  const reachable = (ks) => {
     const g = new Map();
-    for (const k of ks) for (const [x, y] of [[k.von, k.nach], [k.nach, k.von]]) g.set(x, [...(g.get(x) ?? []), y]);
-    const da = new Set([String(eingang)]), stapel = [String(eingang)];
-    while (stapel.length) for (const y of g.get(stapel.pop()) ?? []) if (!da.has(y)) { da.add(y); stapel.push(y); }
-    return da;
+    for (const k of ks) for (const [x, y] of [[k.from, k.to], [k.to, k.from]]) g.set(x, [...(g.get(x) ?? []), y]);
+    const reached = new Set([String(entranceId)]), stack = [String(entranceId)];
+    while (stack.length) for (const y of g.get(stack.pop()) ?? []) if (!reached.has(y)) { reached.add(y); stack.push(y); }
+    return reached;
   };
-  const offen = erreichbar(kanten.filter((k) => !k.gesperrt));
-  const verworfen = [], behalten = [];
-  // Betriebswege (laut OSM gesperrt) bleiben ganz draußen, die übrigen Sperrungen bleiben als Kante sichtbar.
-  const ohneBetrieb = kanten.filter((k) => k.grund !== 'laut OSM nicht für Besucher');
-  const verbunden = erreichbar(ohneBetrieb);
-  for (const k of ohneBetrieb) {
-    if (!verbunden.has(k.von)) { verworfen.push(k); continue; }
-    if (!k.gesperrt && !offen.has(k.von)) { k.gesperrt = true; k.grund = 'nur über gesperrte Wege erreichbar'; }
-    behalten.push(k);
+  const isOpen = reachable(edges.filter((k) => !k.blocked));
+  const discarded = [], kept = [];
+  // Service paths (blocked according to OSM) are left out entirely, the other closures stay visible as edges.
+  const withoutService = edges.filter((k) => k.reason !== 'closed to visitors according to OSM');
+  const connected = reachable(withoutService);
+  for (const k of withoutService) {
+    if (!connected.has(k.from)) { discarded.push(k); continue; }
+    if (!k.blocked && !isOpen.has(k.from)) { k.blocked = true; k.reason = 'only reachable via blocked paths'; }
+    kept.push(k);
   }
-  const rund = (x) => +x.toFixed(7);
-  const knoten = {};
-  for (const k of behalten) {
-    k.geometrie = k.geometrie.map((p) => p.map(rund));
-    k.laenge = +k.geometrie.reduce((x, p, i) => (i ? x + haversine(k.geometrie[i - 1], p) : 0), 0).toFixed(2);
-    knoten[k.von] = k.geometrie[0];
-    knoten[k.nach] = k.geometrie.at(-1);
+  const rounded = (x) => +x.toFixed(7);
+  const vertices = {};
+  for (const k of kept) {
+    k.geometry = k.geometry.map((p) => p.map(rounded));
+    k.length = +k.geometry.reduce((x, p, i) => (i ? x + haversine(k.geometry[i - 1], p) : 0), 0).toFixed(2);
+    vertices[k.from] = k.geometry[0];
+    vertices[k.to] = k.geometry.at(-1);
   }
-  // Kanten auf einem Platz verweisen auf ihn: Von dort geht es zur Laufzeit geradeaus zu jeder sichtbaren Ecke.
-  const flach = plaetze.map(({ layer, ...p }) => ({ ...p, ring: p.ring.map((q) => q.map(rund)), hindernisse: p.hindernisse.map((h) => h.map((q) => q.map(rund))), knoten: p.knoten.filter((k) => knoten[k]) }));
-  for (const k of behalten) {
-    const { layer } = k, i = k.geometrie.length >> 1, m = mitte(k.geometrie[i - 1], k.geometrie[i]);
+  // Edges on a plaza refer to it: from there it is a straight line to every visible corner at runtime.
+  const flat = plazas.map(({ layer, ...p }) => ({ ...p, ring: p.ring.map((q) => q.map(rounded)), obstacles: p.obstacles.map((h) => h.map((q) => q.map(rounded))), vertices: p.vertices.filter((k) => vertices[k]) }));
+  for (const k of kept) {
+    const { layer } = k, i = k.geometry.length >> 1, m = centre(k.geometry[i - 1], k.geometry[i]);
     delete k.layer;
-    // Auch der Umriss gehört dazu, seine Mitte liegt genau auf dem Rand.
-    const nr = plaetze.findIndex((p, j) => p.layer === layer && (aufPlatz(m, flach[j]) || [flach[j].ring, ...flach[j].hindernisse].some((r) => r.some((q, l) => l && projiziere(m, r[l - 1], q).abstand < 0.1))));
-    if (nr >= 0 && !k.gesperrt) k.platz = nr;
+    // The outline belongs to it too, its midpoint lies exactly on the border.
+    const index = plazas.findIndex((p, j) => p.layer === layer && (onPlaza(m, flat[j]) || [flat[j].ring, ...flat[j].obstacles].some((r) => r.some((q, l) => l && projectPoint(m, r[l - 1], q).offset < 0.1))));
+    if (index >= 0 && !k.blocked) k.plaza = index;
   }
-  return { knoten, kanten: behalten, plaetze: flach, verworfen };
+  return { vertices, edges: kept, plazas: flat, discarded };
 }
 
-/** Knoten, die von start aus begehbar sind (Einbahn beachtet). rueckwaerts: von wo aus man start erreicht. */
-export function begehbar(graph, start, { rueckwaerts = false } = {}) {
-  const g = new Map(), dazu = (a, b) => g.set(a, [...(g.get(a) ?? []), b]);
-  for (const k of graph.kanten) {
-    if (k.gesperrt) continue;
-    const r = rueckwaerts ? -k.einbahn : k.einbahn;
-    if (r !== -1) dazu(k.von, k.nach);
-    if (r !== 1) dazu(k.nach, k.von);
+/** Vertices that can be reached from start (respecting one-way). backwards: from where start can be reached. */
+export function walkable(graph, start, { backwards = false } = {}) {
+  const g = new Map(), add = (a, b) => g.set(a, [...(g.get(a) ?? []), b]);
+  for (const k of graph.edges) {
+    if (k.blocked) continue;
+    const r = backwards ? -k.oneWay : k.oneWay;
+    if (r !== -1) add(k.from, k.to);
+    if (r !== 1) add(k.to, k.from);
   }
-  const da = new Set([String(start)]), stapel = [String(start)];
-  while (stapel.length) for (const y of g.get(stapel.pop()) ?? []) if (!da.has(y)) { da.add(y); stapel.push(y); }
-  return da;
+  const reached = new Set([String(start)]), stack = [String(start)];
+  while (stack.length) for (const y of g.get(stack.pop()) ?? []) if (!reached.has(y)) { reached.add(y); stack.push(y); }
+  return reached;
 }
 
-/** Nächste offene Kante zu einem Punkt. */
-export function naechsteKante(graph, p, filter = () => true) {
-  let b = { abstand: Infinity };
-  for (const k of graph.kanten) {
-    if (k.gesperrt || !filter(k)) continue;
-    for (let i = 1; i < k.geometrie.length; i++) {
-      const pr = projiziere(p, k.geometrie[i - 1], k.geometrie[i]);
-      if (pr.abstand < b.abstand) b = { ...pr, kante: k, stueck: i - 1 };
+/** Nearest open edge to a point. */
+export function nearestEdge(graph, p, filter = () => true) {
+  let b = { offset: Infinity };
+  for (const k of graph.edges) {
+    if (k.blocked || !filter(k)) continue;
+    for (let i = 1; i < k.geometry.length; i++) {
+      const pr = projectPoint(p, k.geometry[i - 1], k.geometry[i]);
+      if (pr.offset < b.offset) b = { ...pr, edge: k, piece: i - 1 };
     }
   }
   return b;

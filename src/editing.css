@@ -1,0 +1,22 @@
+#dev { display: flex; gap: .4rem; margin-left: auto; }
+#dev [aria-pressed=true] { background: var(--dark); color: #fff; }
+#dev button { min-height: 2.75rem; padding: 0 .6rem; border: 1.5px dashed var(--ink); border-radius: .5rem; background: var(--warn); font-size: .9rem; font-weight: 600; }
+.editing #panel, .editing .pin { display: none; }
+#places-panel { display: grid; align-content: start; gap: .5rem; padding: .7rem .8rem; background: var(--warn); border-top: 3px solid var(--ink); font-size: .9rem; }
+#places-choice { min-height: 2.6rem; font: inherit; font-weight: 600; }
+#places-panel label { display: flex; align-items: center; gap: .5rem; }
+#places-verified { width: 1.3rem; height: 1.3rem; }
+#places-buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
+#places-buttons button { min-height: 2.5rem; padding: 0 .7rem; border: 1.5px solid var(--ink); border-radius: .5rem; background: var(--surface); font-weight: 600; }
+#places-buttons button:disabled { opacity: .45; }
+@media (min-width: 60rem) { #places-panel { width: 24rem; } }
+#places-message { min-height: 1.3em; }
+#places-message.error { color: #a01010; font-weight: 700; }
+.saving .place-pin, .saving .viewpoint-pin { pointer-events: none; opacity: .7; }
+.place-pin { display: grid; place-items: center; width: 30px; height: 30px; border: 2.5px solid var(--zone); border-radius: 50%; background: #fff; color: var(--zone); font-size: 16px; cursor: grab; }
+.place-pin::before, .viewpoint-pin::before { content: attr(data-text); }
+.place-pin.square { border-radius: 7px; }
+.place-pin.selected { z-index: 2; outline: 4px solid #d4006a; }
+.places-names .place-pin::after, .place-pin.selected::after { content: attr(data-name); position: absolute; top: 31px; width: max-content; max-width: 8rem; padding: 0 .25rem; border-radius: .2rem; background: #fffaf0e0; color: var(--ink); font-size: 11px; line-height: 1.15; text-align: center; }
+.viewpoint-pin { display: grid; place-items: center; width: 26px; height: 26px; z-index: 3; border: 2px solid #fff; border-radius: 5px; background: #d4006a; color: #fff; font-size: 14px; font-weight: 700; cursor: grab; }
+.viewpoint-pin.selected { outline: 3px solid var(--ink); }

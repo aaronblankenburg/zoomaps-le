@@ -1,42 +1,42 @@
 import { readFile } from 'node:fs/promises';
 
-export async function ladeOsm(url = new URL('../../data/osm/overpass-roh.json', import.meta.url)) {
-  const roh = JSON.parse(await readFile(url, 'utf8'));
-  const osm = { stand: roh.osm3s.timestamp_osm_base, node: new Map(), way: new Map(), relation: new Map() };
-  for (const e of roh.elements) osm[e.type].set(e.id, { ...e, tags: e.tags ?? {} });
+export async function loadOsm(url = new URL('../../data/osm/overpass-raw.json', import.meta.url)) {
+  const raw = JSON.parse(await readFile(url, 'utf8'));
+  const osm = { asOf: raw.osm3s.timestamp_osm_base, node: new Map(), way: new Map(), relation: new Map() };
+  for (const e of raw.elements) osm[e.type].set(e.id, { ...e, tags: e.tags ?? {} });
   return osm;
 }
 
-export const punkt = (osm, id) => {
+export const point = (osm, id) => {
   const n = osm.node.get(id);
   return n && [n.lon, n.lat];
 };
 
-/** Setzt Ways einer Rolle zu geschlossenen Ringen aus Node-IDs zusammen. */
-export function ringe(osm, relation, rolle = 'outer') {
+/** Joins the ways of one role into closed rings of node ids. */
+export function rings(osm, relation, roleName = 'outer') {
   const rest = relation.members
-    .filter((m) => m.type === 'way' && (m.role || 'outer') === rolle)
+    .filter((m) => m.type === 'way' && (m.role || 'outer') === roleName)
     .map((m) => [...(osm.way.get(m.ref)?.nodes ?? [])]).filter((n) => n.length);
-  const fertig = [];
+  const done = [];
   while (rest.length) {
     const ring = rest.shift();
     while (ring[0] !== ring.at(-1)) {
       const i = rest.findIndex((s) => s[0] === ring.at(-1) || s.at(-1) === ring.at(-1));
-      if (i < 0) throw new Error(`Relation ${relation.id}: Ring nicht geschlossen`);
+      if (i < 0) throw new Error(`Relation ${relation.id}: ring not closed`);
       const [s] = rest.splice(i, 1);
       ring.push(...(s[0] === ring.at(-1) ? s : s.reverse()).slice(1));
     }
-    fertig.push(ring);
+    done.push(ring);
   }
-  return fertig;
+  return done;
 }
 
-const FUSS_JA = new Set(['yes', 'designated', 'permissive', 'customers']);
+const FOOT_YES = new Set(['yes', 'designated', 'permissive', 'customers']);
 
-/** besucher | zweifel | gesperrt, nur anhand der Tags. */
-export function einstufung(tags) {
-  const zu = ['private', 'no'].includes(tags.access) || ['private', 'no'].includes(tags.foot);
-  if (zu) return FUSS_JA.has(tags.foot) ? 'zweifel' : 'gesperrt';
-  if (['footway', 'path', 'steps', 'pedestrian', 'corridor'].includes(tags.highway)) return 'besucher';
-  return FUSS_JA.has(tags.foot) || FUSS_JA.has(tags.access) ? 'besucher' : 'zweifel';
+/** visitor | doubtful | blocked, judged by the tags only. */
+export function classification(tags) {
+  const noAccess = ['private', 'no'].includes(tags.access) || ['private', 'no'].includes(tags.foot);
+  if (noAccess) return FOOT_YES.has(tags.foot) ? 'doubtful' : 'blocked';
+  if (['footway', 'path', 'steps', 'pedestrian', 'corridor'].includes(tags.highway)) return 'visitor';
+  return FOOT_YES.has(tags.foot) || FOOT_YES.has(tags.access) ? 'visitor' : 'doubtful';
 }
