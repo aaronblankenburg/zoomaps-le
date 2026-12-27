@@ -68,3 +68,16 @@ test('Gespeicherter Tag: heute, nach Zooschluss morgen, unterwegs weiter heute',
   assert.equal(gilt(z, d('2026-12-31T16:00:00+01:00'), false), '2027-01-01');
   assert.equal(gilt(z, d('2026-12-27T17:10:00+01:00'), true), '2026-12-27');
 });
+
+test('Speicher: Auswahl und Gesehenes gelten nur für den Tag, Einstellungen bleiben', async (t) => {
+  const inhalt = new Map<string, string>();
+  Object.assign(globalThis, { localStorage: { getItem: (k: string) => inhalt.get(k) ?? null, setItem: (k: string, v: string) => inhalt.set(k, v), removeItem: (k: string) => inhalt.delete(k) } });
+  const { lies, merke } = await import('../src/lib/speicher.ts');
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-27T12:00:00+01:00') });
+  merke({ kontrast: true, merkliste: ['okapi'], gesehen: ['koala'] });
+  assert.deepEqual(lies().gesehen, ['koala']);
+  merke({ merkliste: [] });
+  assert.equal(lies().tag, '2026-12-27');
+  t.mock.timers.setTime(Date.parse('2026-12-28T09:00:00+01:00'));
+  assert.deepEqual(lies(), { kontrast: true });
+});

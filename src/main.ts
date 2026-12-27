@@ -397,7 +397,7 @@ function stelleHer() {
   for (const g of s.gruppen ?? []) document.querySelector<HTMLButtonElement>(`#gruppen [data-gruppe="${CSS.escape(g)}"]`)?.click();
   if (s.folge) { gefragt = true; setzeFolge(true); }
 }
-$('neu-anfangen').addEventListener('click', () => { bereit = false; merke({ stand: undefined, tour: undefined, merkliste: [] }); location.reload(); });
+$('neu-anfangen').addEventListener('click', () => { bereit = false; merke({ stand: undefined, tour: undefined, merkliste: [], gesehen: [] }); location.reload(); });
 
 // ---------- Ich-Perspektive ----------
 let ich = false, stoppeLage = () => {}, kompass = false, wach: { release(): Promise<void> } | null = null;

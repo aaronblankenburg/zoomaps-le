@@ -71,7 +71,7 @@ export const TEXTE: Record<string, string> = {
   // Nähe und Tour
   'Dein Standort wird gesucht. Du kannst den Start auch von Hand wählen, dann siehst du hier, was dort in der Nähe ist.': 'Finding your location. You can also choose the start manually to see what is near it.',
   'Gehzeit ab {0}': 'Walking time from {0}', Tiere: 'Animals', Aufzüge: 'Lifts',
-  gesehen: 'seen', 'nächstes Ziel': 'next stop', 'Deine Reihenfolge': 'Your order', 'Tour planen': 'Plan tour', 'Tour neu planen': 'Plan tour again',
+  gesehen: 'seen', 'heute gesehen': 'seen today', 'nächstes Ziel': 'next stop', 'Deine Reihenfolge': 'Your order', 'Tour planen': 'Plan tour', 'Tour neu planen': 'Plan tour again',
   'Kreuze an, was du sehen möchtest. Die App sucht eine Reihenfolge mit wenig Laufweg, ab deinem Start oder ab dem Haupteingang.': 'Tick what you want to see. The app looks for an order with little walking, from your start or from the main entrance.',
   'Höchstens {0} Ziele auf einmal.': 'No more than {0} stops at a time.', 'Auswahl löschen': 'Clear selection',
   'Ziel {0} von {1}: {2}': 'Stop {0} of {1}: {2}', 'Halt {0}: {1}': 'Stop {0}: {1}', 'Zurück zur Tour': 'Back to tour', 'Tour beenden': 'End tour', 'Gesehen, weiter': 'Seen, next',

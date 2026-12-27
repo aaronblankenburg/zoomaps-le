@@ -166,6 +166,10 @@ export function zeigeNaehe() {
 // ---------- Meine Tour ----------
 const oeffnung = oeffnungJson as Oeffnungszeiten;
 const gemerkt = new Set((lies().merkliste ?? []).filter((id) => nachId.get(id)?.punkte.length));
+/** Heute auf einer Tour besucht und bestätigt. Steht nie zugleich in gemerkt. */
+const gesehen = new Set((lies().gesehen ?? []).filter((id) => nachId.has(id)));
+const sichereWahl = () => merke({ merkliste: [...gemerkt], gesehen: [...gesehen] });
+const istGesehen = (h: Ort[]) => h.every((o) => gesehen.has(o.id));
 /** vorschau: geplant, aber noch nicht losgegangen. */
 let tour: { halte: Ort[][]; nr: number; vorschau: boolean; termine: (number | null)[] } | null = null;
 let etappen: Etappe[] = [];
@@ -273,7 +277,7 @@ const haltName = (h: Ort[]) => h.map((o) => o.name).join(', ');
 function tourInhalt(): Node[] {
   const aus: Node[] = [];
   if (tour) {
-    const l = tour.halte.map((h, i) => { const li = zeile(h[0], `${i + 1}. ${haltName(h)}`, [i < tour!.nr ? t('gesehen') : i === tour!.nr && !tour!.vorschau ? t('nächstes Ziel') : '', planung.termine && tour!.vorschau && etappen[i] ? t('gegen {0}', uhrzeit(etappen[i].an)) : '', tour!.termine[i] ? terminText(h, tour!.termine[i]!) : ''].filter(Boolean).join(' · '), () => { tour!.nr = i; tour!.vorschau = false; sichere(); geheZu(h[0]); }); if (i < tour!.nr) li.className = 'vorbei'; return li; });
+    const l = tour.halte.map((h, i) => { const li = zeile(h[0], `${i + 1}. ${haltName(h)}`, [istGesehen(h) ? t('gesehen') : i === tour!.nr && !tour!.vorschau ? t('nächstes Ziel') : '', planung.termine && tour!.vorschau && etappen[i] ? t('gegen {0}', uhrzeit(etappen[i].an)) : '', tour!.termine[i] ? terminText(h, tour!.termine[i]!) : ''].filter(Boolean).join(' · '), () => { tour!.nr = i; tour!.vorschau = false; sichere(); geheZu(h[0]); }); if (istGesehen(h)) li.className = 'vorbei'; return li; });
     aus.push(...abschnitt(t('Deine Reihenfolge'), l));
   }
   const zahl = halte().length, los = el('button', 'haupt', t(tour ? 'Tour neu planen' : 'Tour planen'), zahl ? ` (${zahl})` : '') as HTMLButtonElement;
@@ -284,10 +288,10 @@ function tourInhalt(): Node[] {
   aus.push(absatz(t('Kreuze an, was du sehen möchtest. Die App sucht eine Reihenfolge mit wenig Laufweg, ab deinem Start oder ab dem Haupteingang.')));
   // Klebt am unteren Rand der Liste und ist so an jeder Stelle erreichbar.
   const leiste = el('div', 'fussleiste', ...(zahl > TOUR_MAX_ZIELE ? [el('p', 'achtung', t('Höchstens {0} Ziele auf einmal.', TOUR_MAX_ZIELE))] : []), los);
-  if (gemerkt.size) {
+  if (gemerkt.size || gesehen.size) {
     const leeren = el('button', 'neben', t('Auswahl löschen')) as HTMLButtonElement;
     leeren.type = 'button';
-    leeren.onclick = () => { gemerkt.clear(); tour = null; sichere(); merke({ merkliste: [] }); frischeAuf(); u.aktualisiere(); };
+    leeren.onclick = () => { gemerkt.clear(); gesehen.clear(); tour = null; sichere(); sichereWahl(); frischeAuf(); u.aktualisiere(); };
     leiste.append(leeren);
   }
   for (const bereich of Object.keys(WELTEN)) {
@@ -296,9 +300,9 @@ function tourInhalt(): Node[] {
       k.type = 'checkbox';
       k.toggleAttribute('checked', gemerkt.has(o.id));
       k.value = o.id;
-      k.onchange = () => { if (k.checked) gemerkt.add(o.id); else gemerkt.delete(o.id); merke({ merkliste: [...gemerkt] }); frischeAuf(); };
+      k.onchange = () => { if (k.checked) { gemerkt.add(o.id); gesehen.delete(o.id); } else gemerkt.delete(o.id); sichereWahl(); frischeAuf(); };
       const zeiten = termine.filter((x) => x.ziel === o.id || x.tier === o.id).map((x) => x.zeit);
-      return el('li', '', el('label', 'zeile', k, abzeichen(o), el('span', '', o.name, ...(zeiten.length ? [el('small', '', t('Fütterung oder Kommentierung: {0}', zeiten.join(', ')))] : []))));
+      return el('li', '', el('label', 'zeile', k, abzeichen(o), el('span', '', o.name, ...(gesehen.has(o.id) ? [el('small', '', t('heute gesehen'))] : []), ...(zeiten.length ? [el('small', '', t('Fütterung oder Kommentierung: {0}', zeiten.join(', ')))] : []))));
     });
     aus.push(...abschnitt(t(bereich), l));
   }
@@ -320,6 +324,9 @@ export function tourLeiste(ziel: Ort | null): { bild: Node; text: string; kurz: 
     knopf: t(!da ? 'Zurück zur Tour' : letzter ? 'Tour beenden' : 'Gesehen, weiter'),
     weiter: () => {
       if (!da) { u.waehleZiel(h[nr][0]); return; }
+      // Besuchtes abhaken, damit eine neue Planung nur noch enthält, was fehlt.
+      for (const o of h[nr]) if (o.id !== AUSGANG) { gemerkt.delete(o.id); gesehen.add(o.id); }
+      sichereWahl();
       if (letzter) { tour = null; sichere(); u.aktualisiere(); return; }
       tour!.nr++;
       sichere();
@@ -329,7 +336,7 @@ export function tourLeiste(ziel: Ort | null): { bild: Node; text: string; kurz: 
   };
 }
 export const tourSchilder = (): Schild[] => (tour?.halte ?? []).map((h, i) => ({
-  ort: h[0].id, klasse: i < tour!.nr ? 'halt gesehen' : 'halt', zeichen: h[0].zeichen ?? ZEICHEN[h[0].id], bild: BILDER[h[0].id], text: h[0].id === AUSGANG ? '' : String(i + 1), ansage: t('Halt {0}: {1}', i + 1, haltName(h)),
+  ort: h[0].id, klasse: istGesehen(h) ? 'halt gesehen' : 'halt', zeichen: h[0].zeichen ?? ZEICHEN[h[0].id], bild: BILDER[h[0].id], text: h[0].id === AUSGANG ? '' : String(i + 1), ansage: t('Halt {0}: {1}', i + 1, haltName(h)),
   klick: () => { if (!tour!.vorschau) { tour!.nr = i; sichere(); } u.waehleZiel(h[0]); },
 }));
 

@@ -100,6 +100,36 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 240_000 }, 
     assert.ok(await b.js("document.getElementById('tour').hidden"));
   });
 
+  await t.test('Tour: Besuchtes hakt sich ab, neu geplant wird nur, was fehlt', async () => {
+    const an = () => b.js("[...document.querySelectorAll('#liste-inhalt input:checked')].map((k) => k.value).sort()");
+    const reihe = () => b.js("JSON.parse(localStorage.zoopfad).tour.halte.map((h) => h[0])");
+    await b.klick('tour-auf');
+    for (const id of ['okapi', 'koala', 'ozelot', 'riesenotter']) await b.js(`document.querySelector('#liste-inhalt input[value="${id}"]').click()`);
+    await b.js("document.querySelector('#liste-inhalt .haupt').click()");
+    await b.klick('plan-los');
+    const folge = await reihe();
+    await b.klick('los');
+    await b.klick('tour-auf');
+    assert.deepEqual(await an(), folge.slice(1, 4).sort());
+    assert.match(await b.js(`document.querySelector('#liste-inhalt input[value="${folge[0]}"]').closest('label').innerText`), /heute gesehen/);
+    // Vorspringen zum dritten Halt: Der übersprungene zweite bleibt angekreuzt und gilt nicht als gesehen.
+    await b.js("document.querySelectorAll('#liste-inhalt ul')[0].querySelectorAll('button')[2].click()");
+    await b.klick('los');
+    await b.weiter('?halb');
+    await b.klick('tour-auf');
+    assert.deepEqual(await an(), [folge[1], folge[3]].sort());
+    assert.deepEqual(await b.js("[...document.querySelectorAll('#liste-inhalt ul')[0].children].map((x) => /gesehen/.test(x.innerText))"), [true, false, true, false, false]);
+    // Eines doch noch einmal ansehen, dann neu planen.
+    await b.js(`document.querySelector('#liste-inhalt input[value="${folge[0]}"]').click()`);
+    assert.match(await b.js("document.querySelector('#liste-inhalt .haupt').innerText"), /neu planen \(3\)/);
+    await b.js("document.querySelector('#liste-inhalt .haupt').click()");
+    assert.deepEqual((await reihe()).sort(), ['ausgang', folge[0], folge[1], folge[3]].sort());
+    await b.klick('plan-aendern');
+    await b.js("document.querySelector('#liste-inhalt .neben').click()");
+    await b.klick('liste-zu');
+    assert.deepEqual(await b.js("['tour', 'merkliste', 'gesehen'].filter((k) => k in JSON.parse(localStorage.zoopfad ?? '{}'))"), []);
+    await b.oeffne('?neu=1b');
+  });
   await t.test('Tour: „Gesehen, weiter“ startet am Standort, ohne GPS genau an der alten Endmarke', async () => {
     const recht = (setting) => b.sende('Browser.setPermission', { permission: { name: 'geolocation' }, setting, origin: b.herkunft });
     // Lage einer Marke in der Gesamtansicht ab der Kartenmitte. Die Leiste darunter ist je nach Text verschieden hoch.
@@ -138,6 +168,8 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 240_000 }, 
     await b.oeffne('?neu=5');
     await b.bis("!!document.querySelector('.marke.ich')");
     await b.klick('tour-auf');
+    // Zwei der drei sind schon gesehen und damit abgehakt: noch einmal ankreuzen.
+    for (const id of ['giraffe', 'asiatischer-elefant', 'okapi']) await b.js(`(() => { const k = document.querySelector('#liste-inhalt input[value="${id}"]'); if (!k.checked) k.click(); })()`);
     await b.js("document.querySelector('#liste-inhalt .haupt').click()");
     await b.klick('plan-los');
     await b.waehle('start', 'koala');
