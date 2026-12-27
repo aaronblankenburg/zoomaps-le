@@ -125,8 +125,9 @@
   "status": "aktiv",
   "hinweis": "",
   "sichtpunkte": [
-   {"lat":51.350486,"lon":12.369843,"geprueft":false},
-   {"lat":51.350756,"lon":12.369683,"geprueft":false}
+   {"lat":51.350673,"lon":12.369634,"geprueft":false,"hand":true},
+   {"lat":51.350753,"lon":12.369852,"geprueft":false,"hand":true},
+   {"lat":51.35099,"lon":12.369708,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -136,8 +137,7 @@
   "status": "aktiv",
   "hinweis": "",
   "sichtpunkte": [
-   {"lat":51.350493,"lon":12.369789,"geprueft":false},
-   {"lat":51.3504,"lon":12.36934,"geprueft":false}
+   {"lat":51.35053,"lon":12.369392,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -167,13 +167,11 @@
   "bereich": "Asien",
   "status": "aktiv",
   "hinweis": "",
+  "orte": [
+   {"lat":51.351666,"lon":12.370152,"geprueft":false,"hand":true}
+  ],
   "sichtpunkte": [
-   {"lat":51.351916,"lon":12.369875,"geprueft":false,"hand":true},
-   {"lat":51.351583,"lon":12.369343,"geprueft":false,"hand":true},
-   {"lat":51.351513,"lon":12.369874,"geprueft":false,"hand":true},
-   {"lat":51.351992,"lon":12.369275,"geprueft":false},
-   {"lat":51.351433,"lon":12.3702,"geprueft":false,"hand":true},
-   {"lat":51.351384,"lon":12.370673,"geprueft":false,"hand":true}
+   {"lat":51.351471,"lon":12.370035,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -254,7 +252,8 @@
   "sichtpunkte": [
    {"lat":51.352555,"lon":12.365313,"geprueft":false},
    {"lat":51.352769,"lon":12.366023,"geprueft":false},
-   {"lat":51.35307,"lon":12.365915,"geprueft":false}
+   {"lat":51.352464,"lon":12.366402,"geprueft":false,"hand":true},
+   {"lat":51.353157,"lon":12.365707,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -263,11 +262,17 @@
   "bereich": "Pongoland",
   "status": "aktiv",
   "hinweis": "",
+  "orte": [
+   {"lat":51.353009,"lon":12.366484,"geprueft":false,"hand":true},
+   {"lat":51.35365,"lon":12.365161,"geprueft":false}
+  ],
   "sichtpunkte": [
    {"lat":51.352746,"lon":12.366101,"geprueft":false},
    {"lat":51.35307,"lon":12.365915,"geprueft":false},
-   {"lat":51.353441,"lon":12.365309,"geprueft":false},
-   {"lat":51.352608,"lon":12.36689,"geprueft":false}
+   {"lat":51.353466,"lon":12.365018,"geprueft":false,"hand":true},
+   {"lat":51.352608,"lon":12.36689,"geprueft":false},
+   {"lat":51.353141,"lon":12.365764,"geprueft":false,"hand":true},
+   {"lat":51.35324,"lon":12.3656,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -278,7 +283,7 @@
   "hinweis": "",
   "sichtpunkte": [
    {"lat":51.352639,"lon":12.364481,"geprueft":false},
-   {"lat":51.35307,"lon":12.365915,"geprueft":false}
+   {"lat":51.353234,"lon":12.365604,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -289,7 +294,7 @@
   "hinweis": "",
   "sichtpunkte": [
    {"lat":51.353179,"lon":12.364228,"geprueft":false},
-   {"lat":51.35307,"lon":12.365915,"geprueft":false},
+   {"lat":51.353384,"lon":12.365448,"geprueft":false,"hand":true},
    {"lat":51.35348,"lon":12.364891,"geprueft":false}
   ]
  },
@@ -461,8 +466,11 @@
   "status": "winter",
   "hinweis": "Im Winter eventuell nur eingeschränkt zu sehen.",
   "sichtpunkte": [
-   {"lat":51.350563,"lon":12.367062,"geprueft":false},
-   {"lat":51.350412,"lon":12.367596,"geprueft":false}
+   {"lat":51.350483,"lon":12.367196,"geprueft":false,"hand":true},
+   {"lat":51.350412,"lon":12.367596,"geprueft":false},
+   {"lat":51.349944,"lon":12.367243,"geprueft":false,"hand":true},
+   {"lat":51.350055,"lon":12.366657,"geprueft":false,"hand":true},
+   {"lat":51.350652,"lon":12.366963,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -471,9 +479,12 @@
   "bereich": "Afrika",
   "status": "winter",
   "hinweis": "Im Winter eventuell nur eingeschränkt zu sehen.",
+  "orte": [
+   {"lat":51.350145,"lon":12.367475,"geprueft":false,"hand":true}
+  ],
   "sichtpunkte": [
-   {"lat":51.350563,"lon":12.367062,"geprueft":false},
-   {"lat":51.350412,"lon":12.367596,"geprueft":false}
+   {"lat":51.349945,"lon":12.36723,"geprueft":false,"hand":true},
+   {"lat":51.350135,"lon":12.36781,"geprueft":false,"hand":true}
   ]
  },
  {
@@ -551,7 +562,6 @@
   "status": "aktiv",
   "hinweis": "",
   "sichtpunkte": [
-   {"lat":51.349235,"lon":12.367565,"geprueft":false},
    {"lat":51.348868,"lon":12.368035,"geprueft":false}
   ]
  },
