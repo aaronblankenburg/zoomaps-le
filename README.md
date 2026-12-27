@@ -72,7 +72,10 @@ Verschobene Punkte tragen `hand: true`. `npm run viewpoints -- --recompute` rech
 
 **Zustand:** Start, Ziel, Tour, eingeblendete Orte und Kartenausschnitt gelten für einen Tag (`src/lib/storage.ts`, `src/lib/day.ts`), nach Zooschluss Geplantes für den nächsten. Der Standort selbst wird nie gespeichert.
 
-**Ich-Perspektive** (`src/attitude.ts`, `src/lib/heading.ts`): Richtung und Neigung kommen aus DeviceOrientation, ohne Kompass aus der Route. Die Gebäudehöhe ist einheitlich, echte Höhen fehlen in den Daten.
+**Ich-Perspektive** (`src/attitude.ts`, `src/lib/heading.ts`): Richtung und Neigung kommen aus DeviceOrientation, ohne Kompass aus der Route. Wer die Karte mit dem Finger schiebt, sieht sich frei um, der Standort-Knopf führt zurück.
+
+**Gebäude in 3D** (`src/buildings.ts`, `data/buildings.json`): amtliches 3D-Stadtmodell LoD2 des GeoSN mit echten Höhen und Dachformen, ohne Fassaden. Dachfarben sind frei gewählt. Entferntes verblasst ab 45 m, nach 190 m ist es fast weg (`HAZE`). Begehbare Häuser (`open`: Wege, Tiere oder Sichtpunkte liegen darin, kleine Anbauten gehören dazu) verlieren beim Näherkommen Dach und Wände bis auf eine niedrige Kante. Dasselbe gilt für jedes Haus, das zwischen Kamera und Standort steht. Kleine Bauten, die nur OSM kennt, sind 3 m hoch angenommen.
+Neu erzeugen, nur von Hand: im [Batch-Download des GeoSN](https://www.geodaten.sachsen.de/batch-download-4719.html) „3D-Stadtmodell LoD2 CityGML“ die Kacheln `33316_5690` und `33316_5692` laden, entpacken, dann `node scripts/buildings.mjs <Kachel1.gml> <Kachel2.gml>`. Danach auch nach größeren Änderungen an Wegen oder Gebäuden in OSM.
 
 **Sprache im Projekt:** Code, Kommentare, Datei- und Feldnamen sind englisch. Deutsch bleiben die Oberfläche, die Inhalte der Daten, diese Dokumente und die aus deutschen Namen gebildeten Kennungen wie `erdmaennchen`.
 
@@ -102,6 +105,7 @@ Im Repository unter Settings → Pages als Quelle „GitHub Actions“ wählen.
 Impressum und Datenschutzerklärung stehen in `public/imprint.html` und `public/privacy.html`. Wer einen eigenen Ableger betreibt, muss dort die eigenen Angaben eintragen. Ändert sich etwas an Speicherung, Standort oder eingebundenen Diensten, muss die Datenschutzerklärung mit.
 
 ## Lizenzen
+- Ausnahme: Gebäudemodelle in `data/buildings.json`: Landesamt für Geobasisinformation Sachsen (GeoSN), [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0), Daten geändert (Ausschnitt, umgerechnet, vereinfacht)
 
 - Code: MIT (`LICENSE`)
 - Alles unter `data/` sowie die daraus eingebetteten Daten in `preview/index.html` und in der gebauten App: ODbL 1.0 (`data/LICENSE`), © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright)

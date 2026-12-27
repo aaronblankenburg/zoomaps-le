@@ -200,7 +200,7 @@ h3 { font: 400 1.15rem/1.2 var(--font); }
 .pin.start { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 5px solid var(--ink); }
 .pin.me { width: 20px; height: 20px; border-radius: 50%; background: #1259c3; border: 3px solid #fff; box-shadow: 0 0 0 1.5px #1259c3; }
 /* First-person view: everything unrelated to walking steps back. One's own position becomes an arrow pointing ahead. */
-.first-person #top-bar, .first-person #groups-toggle, .first-person #overview, .first-person #me, .first-person .pin.start, .first-person .sign span { display: none !important; }
+.first-person #top-bar, .first-person #groups-toggle, .first-person #overview, .first-person:not(.moved) #me, .first-person .pin.start, .first-person .sign span { display: none !important; }
 .first-person .pin.me { width: 44px; height: 44px; border: 0; border-radius: 0; box-shadow: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M22 4 38 38 22 30 6 38z' fill='%231259c3' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 #perspective { font-weight: 800; }
 #first-person-hint { padding: .4rem .7rem; border-radius: .5rem; background: var(--warn); font-size: .9rem; }

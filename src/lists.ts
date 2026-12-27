@@ -13,7 +13,7 @@ import { describe } from './lib/directions.ts';
 import type { Sign } from './map.ts';
 import { IMAGES } from './images.ts';
 import { t } from './language.ts';
-import { ZONES, ICONS } from './zones.ts';
+import { ZONES, ICONS, badgeColor } from './zones.ts';
 
 export interface Host {
   /** Path from the chosen start, null without a start or without a path. */
@@ -51,7 +51,7 @@ export function badge(o: Pick<Place, 'id' | 'zone' | 'icon'>) {
   z.setAttribute('aria-hidden', 'true');
   z.dataset.icon = o.icon ?? ICONS[o.id] ?? '';
   if (IMAGES[o.id]) { z.dataset.image = ''; z.style.setProperty('--image', `url("${IMAGES[o.id]}")`); }
-  z.style.setProperty('--zone', ZONES[o.zone].strong);
+  z.style.setProperty('--zone', badgeColor(o.id, o.zone));
   return z;
 }
 

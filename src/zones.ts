@@ -14,6 +14,9 @@ export const ZONES: Record<string, { light: string; strong: string }> = {
   Service: { light: '#fff', strong: '#3d4450' },
 };
 
+/** Border of a badge: green for the way in, red for the way out, otherwise the colour of the zone. */
+export const badgeColor = (id: string, zone: string) => ({ 'main-entrance': '#00572d', exit: '#b3261e' })[id] ?? ZONES[zone].strong;
+
 /** Kinds in data/facilities.json: zone in the list and toggle, icon on the map. */
 export const KINDS: Record<string, { zone: string; icon: string }> = {
   food: { zone: 'Essen und Trinken', icon: '🍴' }, wc: { zone: 'Toiletten (WC)', icon: '🚻' },
@@ -28,7 +31,7 @@ export const KINDS: Record<string, { zone: string; icon: string }> = {
  * Animals without a fitting emoji have their own image in src/animal-images/, see images.ts.
  */
 export const ICONS: Record<string, string> = {
-  'main-entrance': '🎟️', exit: '🚪', gondwanaland: '🌴',
+  gondwanaland: '🌴',
   krallenaffen: '🐒', quallen: '🪼', 'fische-aquarium': '🐠', 'krokodile-reptilien-terrarium': '🐊', koala: '🐨', wellensittich: '🦜',
   lippenbaer: '🐻', rhesusaffe: '🐒', loris: '🦜', schneeleopard: '🐆', pfau: '🦚', 'asiatischer-elefant': '🐘', anoa: '🐃', pustelschwein: '🐗',
   wildpferd: '🐎', amurtiger: '🐅', amurleopard: '🐆', gorilla: '🦍', schimpanse: '🐵', bonobo: '🐵', 'orang-utan': '🦧',

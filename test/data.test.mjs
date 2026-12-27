@@ -89,11 +89,11 @@ test('Navigate in Gondwanaland: from the main entrance, between places and to th
   }
 });
 
-test('Every animal has an emoji or its own image, no image is superfluous', async () => {
+test('Every animal and gate has an emoji or its own image, no image is superfluous', async () => {
   const fileNames = [...(await readFile(new URL('../src/images.ts', import.meta.url), 'utf8')).matchAll(/^  '?([a-z-]+)'?: '([a-z-]+)',$/gm)];
   const files = (await readdir(new URL('../src/animal-images', import.meta.url))).map((d) => d.replace('.svg', ''));
   const ids = fileNames.map((m) => m[1]);
   assert.deepEqual(fileNames.map((m) => m[2]).sort(), files.sort());
-  assert.deepEqual(animals.filter((t) => !ICONS[t.id] && !ids.includes(t.id)).map((t) => t.id), []);
-  assert.deepEqual(ids.filter((id) => !animals.some((t) => t.id === id)), []);
+  assert.deepEqual([...animals.map((t) => t.id), 'main-entrance', 'exit'].filter((id) => !ICONS[id] && !ids.includes(id)), []);
+  assert.deepEqual(ids.filter((id) => !['main-entrance', 'exit'].includes(id) && !animals.some((t) => t.id === id)), []);
 });

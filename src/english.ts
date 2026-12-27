@@ -38,7 +38,7 @@ export const TEXTS: Record<string, string> = {
   'Dein Standort bleibt im Browser und wird weder gespeichert noch gesendet. Es gibt kein Tracking und keine Cookies. Merkliste und Einstellungen bleiben auf diesem Gerät.':
     'Your location stays in the browser and is neither stored nor sent. No tracking, no cookies. Your list and settings stay on this device.',
   Datenschutzerklärung: 'Privacy policy (German)', 'Kartendaten:': 'Map data:',
-  '. Einzelne Orte sind von Hand gesetzt, teils nach Luftbildern: GeoSN,': '. Some places were set by hand, partly from aerial images: GeoSN,',
+  '. Einzelne Orte sind von Hand gesetzt, teils nach Luftbildern. Luftbilder und Gebäudemodelle (geändert): GeoSN,': '. Some places were set by hand, partly from aerial images. Aerial images and building models (modified): GeoSN,',
   '. Kartendarstellung:': '. Map rendering:', '. Überschriften:': '. Headings:', 'Zoopfad LE braucht JavaScript.': 'Zoopfad LE needs JavaScript.',
   // Route and position
   'Karte des Zoogeländes': 'Map of the zoo', 'Tier oder Standort wählen': 'Choose animal or location', 'Tier oder Ort wählen': 'Choose animal or place',

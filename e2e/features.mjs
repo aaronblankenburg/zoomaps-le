@@ -353,6 +353,21 @@ test('Sessions, nearby, tour, directions, contrast, English', { timeout: 240_000
     await waitFor(90, [45, 56]);
     await waitFor(300, [0, 0]);
     assert.doesNotMatch(await b.text('first-person-hint'), /Kompass/);
+    // The hall closes from afar and opens as soon as one is inside, also when moving the map by hand.
+    const roof = () => b.js("Number(document.getElementById('map').dataset.roof)");
+    await b.click('perspective');
+    await b.choose('start', 'okapi');
+    await b.choose('target', 'riesenotter');
+    await b.choose('start', 'riesenotter');
+    await b.choose('target', 'ozelot');
+    await b.click('perspective');
+    await b.waitFor("document.getElementById('map').dataset.roof === '1.0'");
+    assert.ok(!await visible('me'));
+    for (let i = 0; i < 6 && await roof() > 0; i++) { await b.drag([200, 330], [0, -170]); await new Promise((ok) => setTimeout(ok, 700)); }
+    assert.equal(await roof(), 0);
+    await b.click('me');
+    await b.waitFor("document.getElementById('map').dataset.roof === '1.0'");
+    assert.ok(!await visible('me'));
     await b.click('perspective');
     await b.waitFor("document.getElementById('map').dataset.heading === undefined");
     assert.ok(await visible('top-bar'));

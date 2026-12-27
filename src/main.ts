@@ -16,7 +16,7 @@ import { hasInfo, minorSpecies, loadSpecies, whereText, showSpecies, showInfo, s
 import { zooMinutes } from './lib/sessions.ts';
 import type { MapHandle, Sign } from './map.ts';
 import { IMAGES } from './images.ts';
-import { ZONES, ICONS } from './zones.ts';
+import { ZONES, ICONS, badgeColor } from './zones.ts';
 import { badge, begin, refreshList, startLists, sessionStatus, sessionsAt, durationText, options as planOptions, reorder, planText, tourBar, tourPlan, tourRemaining, tourSigns, tourTime, tourTimes, showDirections } from './lists.ts';
 import { startOffline } from './offline.ts';
 import { isEnglish, t, translatePage } from './language.ts';
@@ -206,7 +206,7 @@ function rerender(fitAll = true) {
     ].filter(Boolean);
     if (hints.length) content.push(paragraph('hint', hints.join(' ')));
     const connectors = [s, z].filter((k) => haversine(k.place, k.snap.point) > 2).map((k): [Point, Point] => [k.place, k.snap.point]);
-    mapView?.show(route.geometry, start === 'gps' ? null : s.place, z.place, connectors);
+    mapView?.show(route.geometry, start === 'gps' ? null : s.place, z.place, connectors, target!.id);
     if (fitAll) { setFollow(false); mapView?.fitView([...route.geometry, s.place, z.place]); }
     last = { route, target: target!, begin: s.place, end: { point: z.place, verified: z.verified } };
     if (route.metres >= 5) {
@@ -434,7 +434,7 @@ async function keepAwake() {
 function leaveFirstPerson() {
   me = false; stopAttitude(); stopAttitude = () => {};
   mapView?.leaveFirstPerson();
-  document.body.classList.remove('first-person');
+  document.body.classList.remove('first-person', 'moved');
   $('perspective').setAttribute('aria-pressed', 'false');
   $('first-person-hint').hidden = true;
   void awake?.release().catch(() => {}); awake = null;
@@ -475,7 +475,7 @@ function showHits(only?: Place[]) {
     s.textContent = name; k.textContent = extra;
     const z = document.createElement('i');
     z.setAttribute('aria-hidden', 'true');
-    if (w && w !== 'gps') { z.dataset.icon = w.icon ?? ICONS[w.id] ?? ''; z.style.setProperty('--zone', ZONES[w.zone].strong); if (IMAGES[w.id]) { z.dataset.image = ''; z.style.setProperty('--image', `url("${IMAGES[w.id]}")`); } }
+    if (w && w !== 'gps') { z.dataset.icon = w.icon ?? ICONS[w.id] ?? ''; z.style.setProperty('--zone', badgeColor(w.id, w.zone)); if (IMAGES[w.id]) { z.dataset.image = ''; z.style.setProperty('--image', `url("${IMAGES[w.id]}")`); } }
     b.append(z, s, k);
     b.onclick = () => { dialog.close(); choose(side, w); };
     li.append(b);
@@ -576,6 +576,8 @@ $('map').addEventListener('click', () => { togglePanel(false); toggleGroups(fals
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { togglePanel(false); toggleGroups(false); } });
 $('notice-close').addEventListener('click', () => { dismissed = gpsMessage; rerender(false); });
 $('me').addEventListener('click', () => {
+  // In the 3D view after moving the map by hand: back to one's own position, which needs no GPS there.
+  if (me && mapView?.resume()) { document.body.classList.remove('moved'); return; }
   if (follow && latest) { setFollow(false); return; }
   asked = true;
   setFollow(true);
@@ -621,7 +623,7 @@ setInterval(() => { showSessions(); if (!$('plan').hidden) rerender(false); }, 1
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (isExpired()) { ready = false; location.reload(); return; } showSessions(); if (me) void keepAwake(); });
 // The map is large and needs WebGL. Search and track work without it.
 import('./map.ts').then(({ MapHandle }) => {
-  mapView = new MapHandle($('map'), tapAnimal, (byHand, whole) => { if (byHand) { moved = true; setFollow(false); } $('overview').hidden = whole; saveSnapshot(); });
+  mapView = new MapHandle($('map'), tapAnimal, (byHand, whole) => { if (byHand) { moved = true; setFollow(false); if (me) document.body.classList.add('moved'); } $('overview').hidden = whole; saveSnapshot(); });
   rerender(!previousState?.view);
   if (previousState?.view) mapView.setView(previousState.view);
   if (groups.size || state.stepFree) showGroups();

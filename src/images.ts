@@ -1,7 +1,9 @@
-/** Images for animals without a fitting emoji, embedded as data URIs. For their origin see the README. */
+/** Images for the gates and for animals without a fitting emoji, embedded as data URIs. For their origin see the README. */
 const files = import.meta.glob<string>('./animal-images/*.svg', { eager: true, query: '?inline', import: 'default' });
-/** Animal id in data/animals.json -> file name in src/animal-images/. */
+/** Id of the animal or gate -> file name in src/animal-images/. */
 const FILE_NAMES: Record<string, string> = {
+  'main-entrance': 'gate-in',
+  exit: 'gate-out',
   capybara: 'capybara',
   erdmaennchen: 'meerkat',
   fischkatze: 'fishing-cat',
