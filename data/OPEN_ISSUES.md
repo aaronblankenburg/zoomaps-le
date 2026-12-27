@@ -83,6 +83,13 @@ Strauß, Nasenbär, Großer Mara, Waldrapp, Schopfhirsch, Skudde, Honigbienen. N
 - Loriversum: Eingang laut OSM 20 m vom nächsten Weg entfernt, vermutlich fehlt ein Wegstück
 - Querverbindungen über Plätze sind berechnet, nicht aufgenommen
 
+## Gebäudehöhen in 3D
+
+- Das amtliche Modell misst bei Hütten unter Bäumen die Baumkrone. Diese Höhen sind durch Annahmen ersetzt (3 m oder Höhe des Nachbarhauses), nicht vor Ort gemessen.
+- Terrarium: Glashalle und Rundbau mit 6 m angenommen, amtlich 3 m und 29 m
+- Bewachsener Bau südöstlich vom Pongoland (51.35213, 12.36579): 5,4 m angenommen, amtlich bis 13 m
+- Acht amtliche Umrisse entfernt, weil das Luftbild dort nichts zeigt (Baustelle Feuerland, Wiese in Asien und Südamerika)
+
 ## Saison
 
 Die Einschränkungen im Abgleich stammen aus dem Winterplan vom Oktober 2026. „umbau“ bedeutet laut Plan nur, dass die Anlage noch umgestaltet wird, nicht dass sie geschlossen ist.

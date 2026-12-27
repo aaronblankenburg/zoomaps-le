@@ -27,3 +27,10 @@ test('Buildings: the ape house has its real roof, only once, and opens', () => {
   assert.equal(hall[0].open, 1);
   assert.ok(Math.max(...hall[0].v.filter((_, i) => i % 3 === 2)) > 150);
 });
+test('Buildings: no towers in the zoo, where the official data measured treetops', () => {
+  const area = (r) => Math.abs(r.reduce((s, a, i) => { const b = r[(i + 1) % r.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2;
+  for (const b of buildings.filter((x) => x.own)) {
+    const height = Math.max(...b.v.filter((_, i) => i % 3 === 2)) / 10, size = b.rings.reduce((s, r) => s + area(r), 0);
+    assert.ok(height <= Math.max(7, 1.2 * Math.sqrt(size)), `${height} m on ${Math.round(size)} m² at ${b.rings[0][0]}`);
+  }
+});
