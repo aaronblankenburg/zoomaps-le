@@ -55,6 +55,12 @@ Zeiten von der Website des Zoos, abgerufen am 2026-12-26. Die Uhrzeiten stimmen 
 - Plan 24: Hornvogel nach Abbildung bestimmt, genaue Art unklar
 - Plan 41: kleiner Hirsch neben Leierhirsch und Kranich. OSM führt einen Schopfhirsch, aber beim Roten Panda
 
+## Steckbriefe
+
+- Häuser und Gruppen ohne eigenen Steckbrief, weil mehrere oder unklare Arten gemeint sind. Ohne Artangabe: Gondwanaland, Ohne Artangabe: Krallenaffen, Ohne Artangabe: Fische (Aquarium), Ohne Artangabe: Krokodile/Reptilien (Terrarium), Ohne Artangabe: Loris, Ohne Artangabe: Pfau, Ohne Artangabe: Tiere im Streichelkral Pongoland, Ohne Artangabe: Weitere Hirschart (Waldgehege), Ohne Artangabe: Ziegen (Streichelkral Kiwara-Dorf), Ohne Artangabe: Aras (Amazonien), Ohne Artangabe: Meerschweinchen, Ohne Artangabe: Seevögel/Pelikan (Feuerland), Ohne Artangabe: Ziegen (El Ranchito), Ohne Artangabe: Affen der Tropischen Affeninsel, Ohne Artangabe: Nachtaktive Tiere (Vulkanstollen)
+- Gefährdung laut Wikidata, kann älter sein als die aktuelle Rote Liste
+- Größe, Gewicht oder Nahrung fehlen, wo die Quelle nichts dazu sagt
+
 ## Vermutliche Fehler in OSM
 
 - way/49423479 heißt „Schildkröten“, als Art ist aber der Schwarzschwanz-Präriehund eingetragen

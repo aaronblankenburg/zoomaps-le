@@ -14,7 +14,7 @@ test('English: every name, zone and hint from the data', async () => {
 });
 
 test('English: every text in code and page', async () => {
-  const code = (await Promise.all(['main', 'lists', 'map', 'data'].map((d) => readText(`src/${d}.ts`)))).join('\n');
+  const code = (await Promise.all(['main', 'lists', 'encyclopedia', 'map', 'data'].map((d) => readText(`src/${d}.ts`)))).join('\n');
   // All strings in calls of t(...), including those in conditionals.
   const texts = [...code.matchAll(/\bt\((?:[^'()]*(?:\([^()]*\))?[^'()]*\? *)?'([^']+)'(?: *: *(?:\w+ \? *'([^']+)' *: *)?'([^']+)')?/g)].flatMap((m) => m.slice(1).filter(Boolean));
   assert.ok(texts.length > 60, `${texts.length}`);

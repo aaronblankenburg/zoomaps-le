@@ -19,6 +19,10 @@ test('Offline and new version', { timeout: 90_000 }, async (t) => {
     await b.choose('start', 'eingang');
     await b.choose('target', 'okapi');
     assert.match(await b.text('result'), /Min\./);
+    await b.waitFor("!document.getElementById('animal-info').hidden");
+    await b.click('animal-info');
+    assert.match(await b.text('list-content'), /Wusstest du/);
+    await b.click('list-close');
     await b.click('panel-open');
     for (const d of ['privacy', 'imprint']) {
       assert.equal(await b.js(`fetch('./${d}.html').then((r) => r.ok)`), true);

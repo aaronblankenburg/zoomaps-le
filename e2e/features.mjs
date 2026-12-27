@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { startBrowser } from './browser.mjs';
+
+// The public version has no species per house, see scripts/species.mjs.
+const { species } = JSON.parse(await readFile(new URL('../data/species.json', import.meta.url), 'utf8'));
+const withHouses = species.some((a) => a.id !== a.target);
 
 test('Sessions, nearby, tour, directions, contrast, English', { timeout: 240_000 }, async (t) => {
   const b = await startBrowser();
@@ -43,6 +48,46 @@ test('Sessions, nearby, tour, directions, contrast, English', { timeout: 240_000
     await b.click('list-close');
   });
 
+  await t.test('Encyclopedia: profile, house, search, go there, bookmark', async () => {
+    const title = () => b.text('list-title');
+    await b.choose('target', 'okapi');
+    await b.waitFor("!document.getElementById('animal-info').hidden");
+    // The animal image is the button: large enough and without shrinking the map.
+    assert.ok(await b.js("(() => { const r = document.getElementById('animal-info').getBoundingClientRect(); return r.width >= 44 && r.height >= 44; })()"));
+    await b.click('animal-info');
+    assert.equal(await title(), 'Okapi');
+    assert.match(await list(), /Wusstest du\?[^]*Zunge[^]*Heimat[^]*Rote Liste\s+stark gefährdet[^]*Seite des Zoos/);
+    assert.ok(await b.js("[...document.querySelectorAll('#list-content a')].every((a) => a.target === '_blank' && a.rel === 'noopener')"));
+    await b.click('list-close');
+    if (withHouses) {
+      // House with many species, profile and back.
+      await b.choose('target', 'fische');
+      await b.click('animal-info');
+      assert.equal(await title(), 'Aquarium');
+      assert.match(await list(), /5\d Arten[^]*Fische[^]*Wirbellose/);
+      await row('Korallen-Katzenhai');
+      assert.equal(await title(), 'Korallen-Katzenhai');
+      await b.js("document.querySelector('#list-content .bottom-bar [aria-label=Zurück]').click()");
+      assert.equal(await title(), 'Aquarium');
+      await b.click('list-close');
+      // Minor species through the normal search: leads to its house.
+      await b.choose('target', 'seepferd');
+      assert.match(await b.text('target'), /Aquarium/);
+    }
+    // Encyclopedia: search, bookmark, go there.
+    await b.click('encyclopedia-open');
+    assert.match(await list(), /Gründer-Garten \(\d+\)[^]*Südamerika \(\d+\)/);
+    await b.js("(() => { const e = document.querySelector('#list-content input'); e.value = 'koala'; e.dispatchEvent(new Event('input')); })()");
+    await row('Koala');
+    await b.js("document.querySelector('#list-content [aria-pressed]').click()");
+    assert.equal(await b.js("JSON.parse(localStorage['zoopfad-le']).wishlist.length"), 1);
+    assert.match(await list(), /✓ In der Tour/);
+    await b.js("document.querySelector('#list-content [aria-pressed]').click()");
+    await b.js("document.querySelector('#list-content .primary').click()");
+    assert.match(await b.text('target'), /Koala/);
+    assert.ok(!await b.js("document.getElementById('list').open"));
+    await b.click('clear-target');
+  });
   await t.test('Directions as text', async () => {
     await b.choose('target', 'okapi');
     await b.click('directions');

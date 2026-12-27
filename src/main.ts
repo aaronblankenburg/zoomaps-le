@@ -12,6 +12,7 @@ import { rotation, mapPitch, rounded } from './lib/heading.ts';
 import { watchAttitude, requestSensors } from './attitude.ts';
 import { assess, type Position } from './lib/position.ts';
 import { search } from './lib/search.ts';
+import { hasInfo, minorSpecies, loadSpecies, whereText, showSpecies, showInfo, showEncyclopedia } from './encyclopedia.ts';
 import { zooMinutes } from './lib/sessions.ts';
 import type { MapHandle, Sign } from './map.ts';
 import { IMAGES } from './images.ts';
@@ -277,14 +278,18 @@ function showCompact(route: Route | null, tour: ReturnType<typeof tourBar>, tooL
   const late = tour?.present && tour.session !== null && clock > tour.session && clock <= tour.session + 15 ? t('Termin hat dann schon begonnen') : '';
   const name = tour && (tour.present || !target) ? tour.short : large === target?.name ? t(start ? 'Standort wird gesucht …' : 'Start fehlt noch') : target!.name;
   const small = [warning, name, late].filter(Boolean).join(' · ');
-  const button = $('summary-toggle'), text = `${large}|${small}|${target?.id}`;
+  const info = hasInfo(target), button = $('summary-toggle'), animal = $('animal-info'), text = `${large}|${small}|${target?.id}|${info}`;
   if (button.dataset.text === text) return;
   button.dataset.text = text;
   const s = document.createElement('span'), b = document.createElement('b'), k = document.createElement('small');
   b.textContent = large; k.textContent = small;
   s.append(b, ' ', k);
   const image = target ? badge(target) : tour!.image.cloneNode(true);
-  button.replaceChildren(image, s);
+  // With a profile the animal image is a button of its own, so it needs no extra room.
+  animal.hidden = !info;
+  animal.replaceChildren(...(info ? [image] : []));
+  if (info) animal.setAttribute('aria-label', t('Infos zu {0}', target!.name));
+  button.replaceChildren(...(info ? [] : [image]), s);
 }
 
 let sessionSigns: Sign[] = [];
@@ -480,8 +485,15 @@ function showHits(only?: Place[]) {
     os.map((o) => row(o.name, !o.points.length ? t('Standort fehlt noch') : withZone ? t(o.zone) : '', o, !o.points.length));
   const empty = !input.value.trim() && !only;
   const hits = only ?? search(places, input.value).filter((o) => side === 'target' || o.id !== NEAREST_WC);
+  // Minor species without a target of their own lead to their house. If it is unknown, the profile opens.
+  const small = empty || only || side === 'start' ? [] : search(minorSpecies(), input.value).filter((a) => !hits.some((o) => o.name === a.name)).slice(0, 30).map((a) => {
+    const o = places.find((x) => x.id === a.target);
+    const li = row(a.name, whereText(a), o ?? null);
+    if (!o) li.querySelector('button')!.onclick = () => { dialog.close(); showSpecies(a); };
+    return li;
+  });
   // Grouped by themed zone without input, otherwise by quality of the hit.
-  const list = !empty ? rows(hits, true) : Object.entries(ZONES).flatMap(([zone, { strong }]) => {
+  const list = !empty ? [...rows(hits, true), ...small] : Object.entries(ZONES).flatMap(([zone, { strong }]) => {
     const head = document.createElement('li'), h = document.createElement('h3');
     head.className = 'zone';
     head.style.setProperty('--zone', strong);
@@ -574,6 +586,8 @@ $('me').addEventListener('click', () => {
 });
 $('info-open').addEventListener('click', () => $<HTMLDialogElement>('info').showModal());
 $('as-of').textContent = asOf;
+$('animal-info').addEventListener('click', () => { if (state.target) showInfo(state.target); });
+$('encyclopedia-open').addEventListener('click', () => showEncyclopedia());
 
 function tapAnimal(ids: string[]) {
   const choice = places.filter((o) => ids.includes(o.id) && o.points.length);
@@ -599,6 +613,7 @@ startLists({
   rerender: () => rerender(false),
 });
 restore();
+void loadSpecies().then(() => rerender(false));
 rerender(false);
 showSessions();
 // The time also affects whether a planned tour is still feasible.

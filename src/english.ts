@@ -71,6 +71,13 @@ export const TEXTS: Record<string, string> = {
   // Nearby and tour
   'Dein Standort wird gesucht. Du kannst den Start auch von Hand wählen, dann siehst du hier, was dort in der Nähe ist.': 'Finding your location. You can also choose the start manually to see what is near it.',
   'Gehzeit ab {0}': 'Walking time from {0}', Tiere: 'Animals', Aufzüge: 'Lifts',
+  Tierlexikon: 'Animal guide', 'Tierart suchen': 'Search species', 'Wusstest du?': 'Did you know?', 'Wohnt auch hier': 'Also lives here', 'Infos zu {0}': 'About {0}', 'Alle Arten: {0}': 'All species: {0}',
+  Heimat: 'Range', Größe: 'Size', Gewicht: 'Weight', Nahrung: 'Diet', 'Rote Liste': 'Red List', 'Seite des Zoos': 'Zoo page (German)', Quellen: 'Sources', Zurück: 'Back', Hinführen: 'Take me there',
+  'Für die Tour merken': 'Remember for the tour', 'Zur Tour': 'Add to tour', '✓ In der Tour': '✓ In tour', 'bei: {0}': 'with: {0}', '{0}, genauer Ort unbekannt': '{0}, exact spot unknown',
+  '{0} Arten, die der Zoo hier nennt. Vor Ort können es mehr oder andere sein.': '{0} species listed here by the zoo. On site there may be more or different ones.', 'Die Liste folgt dem Tierlexikon des Zoos und ist nicht vollständig.': 'This list follows the zoo’s own animal guide and is not complete.',
+  'Hier stehen die Tiere mit eigenem Platz auf der Karte. Im Zoo leben noch viele weitere Arten.': 'These are the animals with their own place on the map. Many more species live at the zoo.',
+  'nicht gefährdet': 'least concern', 'potenziell gefährdet': 'near threatened', gefährdet: 'vulnerable', 'stark gefährdet': 'endangered', 'vom Aussterben bedroht': 'critically endangered', 'in der Natur ausgestorben': 'extinct in the wild', 'zu wenig bekannt': 'data deficient',
+  Säugetier: 'Mammal', Vogel: 'Bird', Reptil: 'Reptile', Amphibie: 'Amphibian', Fisch: 'Fish', Wirbelloses: 'Invertebrate', Säugetiere: 'Mammals', Vögel: 'Birds', Reptilien: 'Reptiles', Amphibien: 'Amphibians', Fische: 'Fish', Wirbellose: 'Invertebrates',
   gesehen: 'seen', 'heute gesehen': 'seen today', 'nächstes Ziel': 'next stop', 'Deine Reihenfolge': 'Your order', 'Tour planen': 'Plan tour', 'Tour neu planen': 'Plan tour again',
   'Kreuze an, was du sehen möchtest. Die App sucht eine Reihenfolge mit wenig Laufweg, ab deinem Start oder ab dem Haupteingang.': 'Tick what you want to see. The app looks for an order with little walking, from your start or from the main entrance.',
   'Höchstens {0} Ziele auf einmal.': 'No more than {0} stops at a time.', 'Auswahl löschen': 'Clear selection',

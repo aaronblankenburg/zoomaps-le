@@ -68,6 +68,8 @@ Verschobene Punkte tragen `hand: true`. `npm run viewpoints -- --recompute` rech
 
 **Besuchtes:** „Gesehen, weiter“ nimmt das Häkchen weg (`seen` in `src/lib/storage.ts`). Wer unterwegs neu plant, bekommt nur, was noch fehlt. Übersprungene Halte bleiben angekreuzt.
 
+**Steckbriefe** (`src/encyclopedia.ts`, `data/species.json`): Tiere mit eigenem Platz auf der Karte. Texte selbst geschrieben, Quellen stehen je Art dabei.
+
 **Zustand:** Start, Ziel, Tour, eingeblendete Orte und Kartenausschnitt gelten für einen Tag (`src/lib/storage.ts`, `src/lib/day.ts`), nach Zooschluss Geplantes für den nächsten. Der Standort selbst wird nie gespeichert.
 
 **Ich-Perspektive** (`src/attitude.ts`, `src/lib/heading.ts`): Richtung und Neigung kommen aus DeviceOrientation, ohne Kompass aus der Route. Die Gebäudehöhe ist einheitlich, echte Höhen fehlen in den Daten.

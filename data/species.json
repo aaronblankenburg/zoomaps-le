@@ -1,0 +1,2167 @@
+{
+ "hint": "Steckbriefe der Tiere mit eigenem Platz auf der Karte. Texte selbst geschrieben, Quellen je Art.",
+ "species": [
+  {
+   "id": "loewe",
+   "name": "Afrikanischer Löwe",
+   "name_en": "Lion",
+   "scientific": "Panthera leo",
+   "group": "Säugetier",
+   "zone": "Afrika",
+   "target": "loewe",
+   "zoo": "afrikanischer-loewe",
+   "status": "VU",
+   "text": [
+    "Die meisten Katzen sind Einzelgänger, Löwen dagegen leben im Rudel. Eine Mähne tragen nur erwachsene Männchen, und in der schwarzen Schwanzquaste steckt oft ein kleiner Sporn aus Horn.",
+    "Unlike other cats, lions live in prides. Only adult males have a mane, and the black tuft on the tail often hides a small horny spur."
+   ],
+   "facts": {
+    "habitat": [
+     "Afrika südlich der Sahara",
+     "Africa south of the Sahara"
+    ],
+    "diet": [
+     "Antilopen, Gnus, Zebras, Büffel, Warzenschweine",
+     "Antelopes, wildebeest, zebras, buffalo, warthogs"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Löwe",
+    "https://www.wikidata.org/wiki/Q140"
+   ]
+  },
+  {
+   "id": "amurleopard",
+   "name": "Amurleopard",
+   "name_en": "Amur leopard",
+   "scientific": "Panthera pardus orientalis",
+   "group": "Säugetier",
+   "zone": "Asien",
+   "target": "amurleopard",
+   "zoo": "amurleopard",
+   "text": [
+    "Für den Winter wächst dem Amurleoparden ein dickes Fell: Die Haare am Rücken werden dann 5 cm lang, im Sommer nur 2 bis 2,5 cm. In freier Natur ist er extrem selten.",
+    "The Amur leopard grows a thick coat for winter: the hairs on its back reach 5 cm, compared with 2 to 2.5 cm in summer. It is extremely rare in the wild."
+   ],
+   "facts": {
+    "habitat": [
+     "Südosten Russlands und Nordosten Chinas",
+     "South-eastern Russia and north-eastern China"
+    ],
+    "size": [
+     "Männchen 107 bis 136 cm lang, ohne Schwanz",
+     "Males 107 to 136 cm long, without tail"
+    ],
+    "weight": [
+     "Männchen 32 bis 48 kg, Weibchen 25 bis 42,5 kg",
+     "Males 32 to 48 kg, females 25 to 42.5 kg"
+    ],
+    "diet": [
+     "Rehe, Wildschweine, Moschustiere, seltener Hasen",
+     "Roe deer, wild boar, musk deer, more rarely hares"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Amurleopard",
+    "https://www.wikidata.org/wiki/Q192967"
+   ]
+  },
+  {
+   "id": "amurtiger",
+   "name": "Amurtiger",
+   "name_en": "Siberian tiger",
+   "scientific": "Panthera tigris altaica",
+   "group": "Säugetier",
+   "zone": "Asien",
+   "target": "amurtiger",
+   "zoo": "amurtiger",
+   "status": "EN",
+   "text": [
+    "Die größte Katze der Welt braucht in der Kälte 9 bis 10 kg Fleisch am Tag. Leicht ist das nicht, denn nur 10 % ihrer Angriffe gelingen.",
+    "The world's largest cat needs 9 to 10 kg of meat a day to cope with the cold. That is hard work, as only 10% of its attacks succeed."
+   ],
+   "facts": {
+    "habitat": [
+     "Wälder im Fernen Osten Russlands und Umgebung",
+     "Forests in and around the Russian Far East"
+    ],
+    "size": [
+     "Meist bis 200 cm lang ohne Schwanz, bis 105 cm hoch",
+     "Usually up to 200 cm long without tail, up to 105 cm high"
+    ],
+    "weight": [
+     "Männchen 180 bis 306 kg, Weibchen 100 bis 167 kg",
+     "Males 180 to 306 kg, females 100 to 167 kg"
+    ],
+    "diet": [
+     "Rothirsche, Wildschweine, Sikahirsche, Rehe",
+     "Red deer, wild boar, sika deer, roe deer"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Sibirischer_Tiger",
+    "https://www.wikidata.org/wiki/Q69581"
+   ]
+  },
+  {
+   "id": "anoa",
+   "name": "Anoa",
+   "name_en": "Lowland anoa",
+   "scientific": "Bubalus depressicornis",
+   "group": "Säugetier",
+   "zone": "Asien",
+   "target": "anoa",
+   "zoo": "anoa",
+   "status": "EN",
+   "text": [
+    "Der Anoa gehört zu den kleinsten Rindern der Welt. Hörner haben beide Geschlechter. Bei den Männchen werden sie 27 bis 37 cm lang, bei den Weibchen bleiben sie kürzer.",
+    "The anoa is one of the smallest kinds of wild cattle. Both sexes have horns, but those of the males are longer, at 27 to 37 cm."
+   ],
+   "facts": {
+    "habitat": [
+     "Wälder und Sümpfe auf Sulawesi und Buton (Indonesien)",
+     "Forests and swamps on Sulawesi and Buton (Indonesia)"
+    ],
+    "size": [
+     "60 bis 100 cm Schulterhöhe",
+     "60 to 100 cm at the shoulder"
+    ],
+    "weight": [
+     "Bis 300 kg",
+     "Up to 300 kg"
+    ],
+    "diet": [
+     "Pflanzen, besonders gern Feigen und andere Früchte",
+     "Plants, especially figs and other fruit"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Tiefland-Anoa",
+    "https://www.wikidata.org/wiki/Q317393"
+   ]
+  },
+  {
+   "id": "asiatischer-elefant",
+   "name": "Asiatischer Elefant",
+   "name_en": "Indian elephant",
+   "scientific": "Elephas maximus indicus",
+   "group": "Säugetier",
+   "zone": "Asien",
+   "target": "asiatischer-elefant",
+   "zoo": "asiatischer-elefant",
+   "text": [
+    "Nach dem Bad pusten sich Elefanten mit dem Rüssel oft noch Staub oder Schlamm auf die Haut. Begegnen sich zwei, betasten sie einander mit dem Rüssel im Gesicht.",
+    "After a bath, elephants often use their trunks to spray themselves with dust or mud. When two meet, they feel each other's faces with their trunks."
+   ],
+   "facts": {
+    "habitat": [
+     "Wälder und offenes Land in Süd- und Südostasien",
+     "Forests and open land in South and South-East Asia"
+    ],
+    "size": [
+     "Bullen im Schnitt 270 cm Schulterhöhe",
+     "Bulls average 270 cm at the shoulder"
+    ],
+    "weight": [
+     "Bullen rund 3600 kg, höchstens 6000 kg",
+     "Bulls around 3600 kg, 6000 kg at most"
+    ],
+    "diet": [
+     "Gräser, Blätter, Samen, Früchte, Zweige",
+     "Grasses, leaves, seeds, fruit, twigs"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Asiatischer_Elefant",
+    "https://www.wikidata.org/wiki/Q591305"
+   ]
+  },
+  {
+   "id": "bonobo",
+   "name": "Bonobo",
+   "name_en": "Bonobo",
+   "scientific": "Pan paniscus",
+   "group": "Säugetier",
+   "zone": "Pongoland",
+   "target": "bonobo",
+   "zoo": "bonobo",
+   "status": "EN",
+   "text": [
+    "Bonobo oder Schimpanse? Bonobos haben rosa Lippen, und ihr Kopfhaar ist gescheitelt. Gehen sie auf Jagd, übernehmen das die Weibchen.",
+    "Pink lips and a parting in the hair on their heads set bonobos apart from chimpanzees. When they hunt, it is the females that do it."
+   ],
+   "facts": {
+    "habitat": [
+     "Regenwald in der DR Kongo",
+     "Rainforest in the DR Congo"
+    ],
+    "size": [
+     "70 bis 83 cm lang, ohne Beine",
+     "70 to 83 cm long, without legs"
+    ],
+    "weight": [
+     "Männchen 37 bis 61 kg, Weibchen 27 bis 38 kg",
+     "Males 37 to 61 kg, females 27 to 38 kg"
+    ],
+    "diet": [
+     "Vor allem Früchte, auch Blätter, Kräuter, Insekten",
+     "Mainly fruit, also leaves, herbs and insects"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Bonobo",
+    "https://www.wikidata.org/wiki/Q19537"
+   ]
+  },
+  {
+   "id": "braune-landschildkroete",
+   "name": "Braune Landschildkröte",
+   "name_en": "Asian brown tortoise",
+   "scientific": "Manouria emys emys",
+   "group": "Reptil",
+   "zone": "Gondwanaland",
+   "target": "braune-landschildkroete",
+   "zoo": "braune-landschildkroete",
+   "text": [
+    "Das Weibchen häuft ein Nest aus Laub, Sand und Gras an und bewacht die Eier 2 bis 20 Tage lang. Fressfeinde beißt es oder schiebt es weg. Das ist unter Schildkröten einmalig.",
+    "The female piles up a nest of leaves, sand and grass and guards the eggs for 2 to 20 days, biting predators or pushing them away. No other tortoise or turtle shows this much care."
+   ],
+   "facts": {
+    "habitat": [
+     "Bergwälder: Südthailand, Malaysia, Sumatra, Borneo",
+     "Upland forests: S Thailand, Malaysia, Sumatra, Borneo"
+    ],
+    "size": [
+     "Panzer bis 60 cm lang (Art insgesamt)",
+     "Shell up to 60 cm long (species as a whole)"
+    ],
+    "weight": [
+     "Bis 37 kg (Art insgesamt)",
+     "Up to 37 kg (species as a whole)"
+    ],
+    "diet": [
+     "Gras, Blätter, Früchte, selten kleine Tiere",
+     "Grass, leaves, fruit, occasionally small animals"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Braune_Landschildkröte",
+    "https://www.wikidata.org/wiki/Q49593755"
+   ]
+  },
+  {
+   "id": "leierhirsch",
+   "name": "Burma-Leierhirsch",
+   "name_en": "Burmese brow-antlered deer",
+   "scientific": "Cervus eldii thamin",
+   "group": "Säugetier",
+   "zone": "Afrika",
+   "target": "leierhirsch",
+   "zoo": "burma-leierhirsch",
+   "text": [
+    "Von der Seite bildet das Geweih einen großen Bogen, weil ein Ast nach vorn und einer nach hinten zeigt. Nur Männchen tragen es, dazu langes Fell am Hals wie eine Mähne.",
+    "One branch of each antler points forwards and one backwards, forming a wide curve. Only males have antlers, along with long, mane-like hair on the neck."
+   ],
+   "facts": {
+    "habitat": [
+     "Südostasien",
+     "South-East Asia"
+    ],
+    "diet": [
+     "Vor allem Gräser, manchmal Blätter und Früchte",
+     "Mainly grasses, sometimes leaves and fruit"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Leierhirsche"
+   ]
+  },
+  {
+   "id": "capybara",
+   "name": "Capybara",
+   "name_en": "Capybara",
+   "scientific": "Hydrochoerus hydrochaeris",
+   "group": "Säugetier",
+   "zone": "Südamerika",
+   "target": "capybara",
+   "zoo": "capybara",
+   "status": "LC",
+   "text": [
+    "Das Capybara ist das größte Nagetier der Welt und ein Verwandter des Meerschweinchens. Augen, Ohren und Nase liegen so weit oben, dass beim Schwimmen kaum mehr herausschaut.",
+    "The capybara is the world’s largest rodent and a relative of the guinea pig. Eyes, ears and nose sit so high that little else shows when it swims."
+   ],
+   "facts": {
+    "habitat": [
+     "Feuchtgebiete in Südamerika",
+     "Wetlands in South America"
+    ],
+    "size": [
+     "100 bis 134 cm lang",
+     "100 to 134 cm long"
+    ],
+    "weight": [
+     "bis 91 kg",
+     "up to 91 kg"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Capybara",
+    "https://www.wikidata.org/wiki/Q131538"
+   ]
+  },
+  {
+   "id": "chaco-pekari",
+   "name": "Chaco-Pekari",
+   "name_en": "Chacoan peccary",
+   "scientific": "Catagonus wagneri",
+   "group": "Säugetier",
+   "zone": "Südamerika",
+   "target": "chaco-pekari",
+   "zoo": "chaco-pekari",
+   "status": "EN",
+   "text": [
+    "Forscher kannten dieses Tier lange nur als Fossil, bis in den 1970er Jahren lebende Chaco-Pekaris auftauchten. Auf ihrem Speiseplan stehen sogar Kakteen.",
+    "Scientists long knew this animal only from fossils, until living Chacoan peccaries turned up in the 1970s. Even cacti are on their menu."
+   ],
+   "facts": {
+    "habitat": [
+     "Gran Chaco in Bolivien, Paraguay und Argentinien",
+     "Gran Chaco in Bolivia, Paraguay and Argentina"
+    ],
+    "size": [
+     "50 bis 70 cm Schulterhöhe",
+     "50 to 70 cm at the shoulder"
+    ],
+    "weight": [
+     "30 bis 40 kg",
+     "30 to 40 kg"
+    ],
+    "diet": [
+     "Kakteen, Wurzeln, Samen, auch Fleisch",
+     "Cacti, roots, seeds, also meat"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Chaco-Pekari",
+    "https://www.wikidata.org/wiki/Q1058516"
+   ]
+  },
+  {
+   "id": "flamingo-suedamerika",
+   "name": "Chileflamingo",
+   "name_en": "Chilean Flamingo",
+   "scientific": "Phoenicopterus chilensis",
+   "group": "Vogel",
+   "zone": "Südamerika",
+   "target": "flamingo-suedamerika",
+   "zoo": "chileflamingo",
+   "status": "NT",
+   "text": [
+    "Beim Fressen hält der Flamingo den Kopf verkehrt herum ins Wasser und siebt mit dem Schnabel Nahrung heraus. Man erkennt ihn an grauen Beinen mit rosa Gelenken.",
+    "To feed, this flamingo holds its head upside down in the water and sieves out food with its bill. Check the legs to tell it from other flamingos: they are grey, and only the joints are pink."
+   ],
+   "facts": {
+    "habitat": [
+     "Salzseen und Lagunen in Südamerika",
+     "Salt lakes and lagoons in South America"
+    ],
+    "size": [
+     "110 bis 130 cm hoch",
+     "110 to 130 cm tall"
+    ],
+    "diet": [
+     "Algen, Plankton, Krebstiere, Insekten, Weichtiere",
+     "Algae, plankton, crustaceans, insects, molluscs"
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chilean_flamingo",
+    "https://www.wikidata.org/wiki/Q317220"
+   ]
+  },
+  {
+   "id": "nandu",
+   "name": "Darwinnandu",
+   "name_en": "Lesser Rhea",
+   "scientific": "Rhea pennata",
+   "group": "Vogel",
+   "zone": "Südamerika",
+   "target": "nandu",
+   "zoo": "darwinnandu",
+   "status": "LC",
+   "text": [
+    "Damit er im Gebüsch nicht hängen bleibt, rennt der Darwinnandu mit waagerecht gestrecktem Hals und angelegten Flügeln. Anders als der Große Nandu ist er am Rücken weiß getupft.",
+    "To avoid getting caught in the bushes, the lesser rhea runs with its neck held out flat and its wings tucked in. White spots on its back set it apart from the greater rhea."
+   ],
+   "facts": {
+    "habitat": [
+     "Patagonien und Hochebenen der Anden",
+     "Patagonia and the high plains of the Andes"
+    ],
+    "size": [
+     "Männchen etwa 90 cm Rückenhöhe",
+     "Males about 90 cm tall at the back"
+    ],
+    "weight": [
+     "Etwa 15 bis 25 kg",
+     "About 15 to 25 kg"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Darwinnandu",
+    "https://www.wikidata.org/wiki/Q733120"
+   ]
+  },
+  {
+   "id": "dianameerkatze",
+   "name": "Dianameerkatze",
+   "name_en": "Diana monkey",
+   "scientific": "Cercopithecus diana",
+   "group": "Säugetier",
+   "zone": "Gondwanaland",
+   "target": "dianameerkatze",
+   "zoo": "dianameerkatze",
+   "status": "EN",
+   "text": [
+    "Weiße Kehle, schwarzer Bart und oranges Hinterteil: So ist die Dianameerkatze gut zu erkennen. In der Natur lebt sie meist hoch oben in den Baumkronen.",
+    "A white throat, a black beard and an orange rump make the Diana monkey easy to recognise. In the wild it mostly lives high up in the treetops."
+   ],
+   "facts": {
+    "habitat": [
+     "Regenwald von Sierra Leone bis zur Elfenbeinküste",
+     "Rainforest from Sierra Leone to Ivory Coast"
+    ],
+    "size": [
+     "40 bis 55 cm lang, Schwanz bis 75 cm",
+     "40 to 55 cm long, tail up to 75 cm"
+    ],
+    "weight": [
+     "4 bis 7 kg",
+     "4 to 7 kg"
+    ],
+    "diet": [
+     "Früchte, Blüten, Samen, Insekten",
+     "Fruit, flowers, seeds, insects"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Dianameerkatze",
+    "https://www.wikidata.org/wiki/Q724362"
+   ]
+  },
+  {
+   "id": "erdmaennchen",
+   "name": "Erdmännchen",
+   "name_en": "Meerkat",
+   "scientific": "Suricata suricatta",
+   "group": "Säugetier",
+   "zone": "Afrika",
+   "target": "erdmaennchen",
+   "zoo": "erdmaennchen",
+   "status": "LC",
+   "text": [
+    "Erdmännchen wechseln sich ab: Mal hält eines Ausschau nach Feinden, mal passt es auf die Jungen auf. Skorpione können sie fressen, weil deren Gift ihnen nichts anhaben kann.",
+    "Guard duty and babysitting are shared among meerkats: everyone gets a turn. They can eat scorpions because the venom does not harm them."
+   ],
+   "facts": {
+    "habitat": [
+     "Trockene, offene Gebiete im südlichen Afrika",
+     "Dry, open areas in southern Africa"
+    ],
+    "size": [
+     "24 bis 35 cm lang, ohne Schwanz",
+     "24 to 35 cm long, without tail"
+    ],
+    "weight": [
+     "0,62 bis 0,97 kg",
+     "0.62 to 0.97 kg"
+    ],
+    "diet": [
+     "Vor allem Käfer und andere Insekten, auch Skorpione",
+     "Mainly beetles and other insects, also scorpions"
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Meerkat",
+    "https://www.wikidata.org/wiki/Q134015"
+   ]
+  },
+  {
+   "id": "eulenkopfmeerkatze",
+   "name": "Eulenkopfmeerkatze",
+   "name_en": "Hamlyn's monkey",
+   "scientific": "Cercopithecus hamlyni",
+   "group": "Säugetier",
+   "zone": "Gondwanaland",
+   "target": "eulenkopfmeerkatze",
+   "zoo": "eulenkopfmeerkatze",
+   "status": "VU",
+   "text": [
+    "Ein weißer Strich auf der Nase und ein Streifen über den Augen malen diesem Affen ein T ins Gesicht. Am liebsten frisst er junge Bambustriebe.",
+    "A white line down the nose and a band above the eyes form a T on this monkey's face. Its main food is young bamboo shoots."
+   ],
+   "facts": {
+    "habitat": [
+     "Bambuswälder im Osten der DR Kongo und in Ruanda",
+     "Bamboo forests in the eastern DR Congo and Rwanda"
+    ],
+    "size": [
+     "50 bis 65 cm lang, ohne Schwanz",
+     "50 to 65 cm long, without tail"
+    ],
+    "weight": [
+     "4 bis 10 kg",
+     "4 to 10 kg"
+    ],
+    "diet": [
+     "Bambussprossen, Früchte, Blätter, Knospen",
+     "Bamboo shoots, fruit, leaves, buds"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Eulenkopfmeerkatze",
+    "https://www.wikidata.org/wiki/Q1077117"
+   ]
+  },
+  {
+   "id": "fischkatze",
+   "name": "Fischkatze",
+   "name_en": "Fishing cat",
+   "scientific": "Prionailurus viverrinus",
+   "group": "Säugetier",
+   "zone": "Gondwanaland",
+   "target": "fischkatze",
+   "zoo": "fischkatze",
+   "status": "VU",
+   "text": [
+    "Diese Katze geht oft ins Wasser und fängt Fische sogar beim Tauchen. Manchmal lauert sie auch am Ufer und schlägt die Beute mit der Pfote heraus.",
+    "This cat often takes to the water and even catches fish while diving. At other times it crouches on the bank and scoops its prey out with a paw."
+   ],
+   "facts": {
+    "habitat": [
+     "Sümpfe und Seen in Süd- und Südostasien",
+     "Swamps and lakes in South and South-East Asia"
+    ],
+    "size": [
+     "57 bis 78 cm lang ohne Schwanz, etwa 35 cm hoch",
+     "57 to 78 cm long without tail, about 35 cm high"
+    ],
+    "weight": [
+     "5 bis 16 kg",
+     "5 to 16 kg"
+    ],
+    "diet": [
+     "Fische, Krabben, Frösche, Schnecken, auch Mäuse",
+     "Fish, crabs, frogs, snails, also mice"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Fischkatze",
+    "https://www.wikidata.org/wiki/Q190674"
+   ]
+  },
+  {
+   "id": "schuppentier",
+   "name": "Formosa-Ohrenschuppentier",
+   "name_en": "Taiwanese pangolin",
+   "scientific": "Manis pentadactyla pentadactyla",
+   "group": "Säugetier",
+   "zone": "Asien",
+   "target": "schuppentier",
+   "zoo": "formosa-ohrenschuppentier",
+   "text": [
+    "Schuppen aus Horn schützen Kopf, Rücken und Schwanz. Beim Laufen klappt das Schuppentier die Krallen der Vorderfüße um, sodass sie nach hinten zeigen.",
+    "Horny scales cover the head, back and tail. When it walks, the pangolin folds the claws of its front feet under so that they point backwards."
+   ],
+   "facts": {
+    "habitat": [
+     "Taiwan",
+     "Taiwan"
+    ],
+    "size": [
+     "40 bis 58 cm lang, Schwanz 25 bis 38 cm",
+     "40 to 58 cm long, tail 25 to 38 cm"
+    ],
+    "weight": [
+     "2,5 bis 7 kg",
+     "2.5 to 7 kg"
+    ],
+    "diet": [
+     "Ameisen, Termiten und deren Eier",
+     "Ants, termites and their eggs"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Chinesisches_Schuppentier",
+    "https://www.wikidata.org/wiki/Q20907030"
+   ]
+  },
+  {
+   "id": "gaensegeier",
+   "name": "Gänsegeier",
+   "name_en": "Griffon Vulture",
+   "scientific": "Gyps fulvus",
+   "group": "Vogel",
+   "zone": "Asien",
+   "target": "gaensegeier",
+   "zoo": "gaensegeier",
+   "status": "LC",
+   "text": [
+    "Gänsegeier kreisen einzeln und behalten dabei andere Aasfresser am Himmel im Blick. Geht einer zum Fressen nieder, folgen die nächsten, und so treffen am Kadaver immer mehr Geier ein.",
+    "Griffon vultures circle alone while keeping an eye on other scavengers in the sky. When one drops down to feed, others follow, so more and more vultures gather at the carcass."
+   ],
+   "facts": {
+    "habitat": [
+     "Südeuropa, Nordafrika und Teile Arabiens",
+     "Southern Europe, North Africa and parts of Arabia"
+    ],
+    "size": [
+     "93 bis 110 cm lang, 234 bis 269 cm Spannweite",
+     "93 to 110 cm long, wingspan 234 to 269 cm"
+    ],
+    "weight": [
+     "6,2 bis 11,3 kg",
+     "6.2 to 11.3 kg"
+    ],
+    "diet": [
+     "Aas",
+     "Carrion"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Gänsegeier",
+    "https://www.wikidata.org/wiki/Q177856"
+   ]
+  },
+  {
+   "id": "zebra",
+   "name": "Grevy-Zebra",
+   "name_en": "Grevy's zebra",
+   "scientific": "Equus grevyi",
+   "group": "Säugetier",
+   "zone": "Afrika",
+   "target": "zebra",
+   "zoo": "grevy-zebra",
+   "status": "EN",
+   "text": [
+    "Das Grevyzebra ist das größte wild lebende Pferd und hat die schmalsten Streifen aller Zebras. Bei jedem Tier ist das Muster anders.",
+    "Grevy’s zebra is the largest wild horse and has the narrowest stripes of all zebras. Every animal’s pattern is different."
+   ],
+   "facts": {
+    "habitat": [
+     "Äthiopien und Kenia",
+     "Ethiopia and Kenya"
+    ],
+    "size": [
+     "125 bis 150 cm Schulterhöhe",
+     "125 to 150 cm at the shoulder"
+    ],
+    "weight": [
+     "350 bis 430 kg",
+     "350 to 430 kg"
+    ],
+    "diet": [
+     "Vor allem Gräser",
+     "Mainly grasses"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Grevyzebra",
+    "https://www.wikidata.org/wiki/Q219565"
+   ]
+  },
+  {
+   "id": "grosser-ameisenbaer",
+   "name": "Großer Ameisenbär",
+   "name_en": "Giant anteater",
+   "scientific": "Myrmecophaga tridactyla",
+   "group": "Säugetier",
+   "zone": "Südamerika",
+   "target": "grosser-ameisenbaer",
+   "zoo": "grosser-ameisenbaer",
+   "status": "VU",
+   "text": [
+    "Zähne hat der Große Ameisenbär nicht, dafür eine klebrige Zunge, die er bis zu 40 cm weit herausstreckt. Damit leckt er am Tag bis zu 35.000 Ameisen und Termiten auf.",
+    "The giant anteater has no teeth, but its sticky tongue can reach up to 40 cm out of its mouth. With it, it licks up as many as 35,000 ants and termites a day."
+   ],
+   "facts": {
+    "habitat": [
+     "Grasland und Wälder in Süd- und Mittelamerika",
+     "Grassland and forests in South and Central America"
+    ],
+    "size": [
+     "100 bis 140 cm lang, Schwanz 60 bis 90 cm",
+     "100 to 140 cm long, tail 60 to 90 cm"
+    ],
+    "weight": [
+     "22 bis 39 kg",
+     "22 to 39 kg"
+    ],
+    "diet": [
+     "Ameisen und Termiten",
+     "Ants and termites"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Großer_Ameisenbär",
+    "https://www.wikidata.org/wiki/Q203033"
+   ]
+  },
+  {
+   "id": "guanako",
+   "name": "Guanako",
+   "name_en": "Guanaco",
+   "scientific": "Lama guanicoe",
+   "group": "Säugetier",
+   "zone": "Südamerika",
+   "target": "guanako",
+   "zoo": "guanako",
+   "status": "LC",
+   "text": [
+    "Vom wilden Guanako stammt das Lama ab. Sein Fell hat zwei Schichten: Unten steckt die warme Wolle, darüber liegt eine Art Regenmantel.",
+    "The wild guanaco is the ancestor of the llama. Its coat has two layers: the lower one keeps it warm, the upper one keeps out rain and snow."
+   ],
+   "facts": {
+    "habitat": [
+     "Anden und Patagonien in Südamerika",
+     "Andes and Patagonia in South America"
+    ],
+    "size": [
+     "120 cm Schulterhöhe",
+     "120 cm at the shoulder"
+    ],
+    "weight": [
+     "100 bis 120 kg",
+     "100 to 120 kg"
+    ],
+    "diet": [
+     "Vor allem Gräser",
+     "Mainly grasses"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Guanako",
+    "https://www.wikidata.org/wiki/Q172886"
+   ]
+  },
+  {
+   "id": "humboldtpinguin",
+   "name": "Humboldtpinguin",
+   "name_en": "Humboldt Penguin",
+   "scientific": "Spheniscus humboldti",
+   "group": "Vogel",
+   "zone": "Südamerika",
+   "target": "humboldtpinguin",
+   "zoo": "humboldt-pinguin",
+   "status": "VU",
+   "text": [
+    "Das Gefieder hat zwei Schichten: Die äußere hält Wind und Wasser ab, die innere wärmt. Auf der Jagd taucht der Humboldtpinguin bis zu 55 m tief.",
+    "Its plumage has two layers: the outer one keeps out wind and water, the inner one keeps the bird warm. When hunting, the Humboldt penguin dives as deep as 55 m."
+   ],
+   "facts": {
+    "habitat": [
+     "Pazifikküste von Peru und Chile",
+     "Pacific coast of Peru and Chile"
+    ],
+    "size": [
+     "Bis 65 cm groß",
+     "Up to 65 cm tall"
+    ],
+    "weight": [
+     "3,5 bis 5,9 kg",
+     "3.5 to 5.9 kg"
+    ],
+    "diet": [
+     "Sardellen, Makrelen, Tintenfische, Krebstiere",
+     "Anchovies, mackerel, squid, crustaceans"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Humboldt-Pinguin",
+    "https://www.wikidata.org/wiki/Q224151"
+   ]
+  },
+  {
+   "id": "husarenaffe",
+   "name": "Husarenaffe",
+   "name_en": "Patas monkey",
+   "scientific": "Erythrocebus patas",
+   "group": "Säugetier",
+   "zone": "Afrika",
+   "target": "husarenaffe",
+   "zoo": "husarenaffe",
+   "status": "NT",
+   "text": [
+    "Kein anderer Affe rennt so schnell: Husarenaffen schaffen 55 km/h. Droht Gefahr, laufen sie lieber davon, als sich zu wehren.",
+    "No other monkey runs as fast: patas monkeys can reach 55 km/h. When in danger, they would rather run away than fight back."
+   ],
+   "facts": {
+    "habitat": [
+     "Grasland und Savannen vom Senegal bis Kenia",
+     "Grassland and savannah from Senegal to Kenya"
+    ],
+    "size": [
+     "Männchen 70 bis 90 cm lang, ohne Schwanz",
+     "Males 70 to 90 cm long, without tail"
+    ],
+    "weight": [
+     "Männchen 7 bis 13 kg",
+     "Males 7 to 13 kg"
+    ],
+    "diet": [
+     "Früchte, Triebe, Blüten, Samen, Baumsaft, Insekten",
+     "Fruit, shoots, flowers, seeds, tree sap, insects"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Husarenaffe",
+    "https://www.wikidata.org/wiki/Q504496"
+   ]
+  },
+  {
+   "id": "lippenbaer",
+   "name": "Indischer Lippenbär",
+   "name_en": "Sloth bear",
+   "scientific": "Melursus ursinus ursinus",
+   "group": "Säugetier",
+   "zone": "Asien",
+   "target": "lippenbaer",
+   "zoo": "indischer-lippenbaer",
+   "text": [
+    "Der Lippenbär reißt Termitenhügel auf und saugt die Insekten mit seinen beweglichen Lippen ein. Oben fehlen ihm zwei Schneidezähne, und die Nase kann er verschließen.",
+    "The sloth bear rips open termite mounds and sucks up the insects with its flexible lips. It lacks two upper front teeth and can close its nostrils."
+   ],
+   "facts": {
+    "habitat": [
+     "Wälder und Grasland in Indien",
+     "Forests and grassland in India"
+    ],
+    "size": [
+     "60 bis 90 cm Schulterhöhe, 140 bis 180 cm lang",
+     "60 to 90 cm at the shoulder, 140 to 180 cm long"
+    ],
+    "weight": [
+     "Männchen 80 bis 145 kg, Weibchen 55 bis 95 kg",
+     "Males 80 to 145 kg, females 55 to 95 kg"
+    ],
+    "diet": [
+     "Termiten, Ameisen, Bienen, Früchte, Blüten, Honig",
+     "Termites, ants, bees, fruit, flowers, honey"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Lippenbär",
+    "https://www.wikidata.org/wiki/Q20907603"
+   ]
+  },
+  {
+   "id": "kalifornischer-seeloewe",
+   "name": "Kalifornischer Seelöwe",
+   "name_en": "California sea lion",
+   "scientific": "Zalophus californianus",
+   "group": "Säugetier",
+   "zone": "Südamerika",
+   "target": "kalifornischer-seeloewe",
+   "zoo": "kalifornischer-seeloewe",
+   "status": "LC",
+   "text": [
+    "Keine Robbe schwimmt wohl schneller als der Kalifornische Seelöwe: Einer kam auf 40 km/h. Oft umkreisen sie Fischschwärme gemeinsam.",
+    "California sea lions are thought to be the fastest seals: one was measured at 40 km/h. They often work together to circle shoals of fish."
+   ],
+   "facts": {
+    "habitat": [
+     "Pazifikküste Kaliforniens und Nordmexikos",
+     "Pacific coast of California and northern Mexico"
+    ],
+    "size": [
+     "Männchen bis 220 cm lang, Weibchen 180 cm",
+     "Males up to 220 cm long, females 180 cm"
+    ],
+    "weight": [
+     "Männchen bis 400 kg, Weibchen 90 kg",
+     "Males up to 400 kg, females 90 kg"
+    ],
+    "diet": [
+     "Fische und Tintenfische",
+     "Fish and squid"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Kalifornischer_Seelöwe",
+    "https://www.wikidata.org/wiki/Q379732"
+   ]
+  },
+  {
+   "id": "kirk-dikdik",
+   "name": "Kirk-Dikdik",
+   "name_en": "Kirk's dik-dik",
+   "scientific": "Madoqua kirkii",
+   "group": "Säugetier",
+   "zone": "Gondwanaland",
+   "target": "kirk-dikdik",
+   "zoo": "kirk-dikdik",
+   "status": "LC",
+   "text": [
+    "Diese Antilope wird an der Schulter nur rund 40 cm hoch. Männchen und Weibchen leben wohl fest als Paar zusammen und verteidigen gemeinsam ihr Revier.",
+    "This antelope stands only about 40 cm at the shoulder. Males and females probably live as fixed pairs and defend their territory together."
+   ],
+   "facts": {
+    "habitat": [
+     "Trockenes Küstenland in Somalia und Kenia",
+     "Dry coastal land in Somalia and Kenya"
+    ],
+    "size": [
+     "Rund 40 cm Schulterhöhe, etwa 63 cm lang",
+     "About 40 cm at the shoulder, about 63 cm long"
+    ],
+    "diet": [
+     "Wohl Blätter und andere weiche Pflanzen",
+     "Probably leaves and other soft plants"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Kirk-Dikdik",
+    "https://www.wikidata.org/wiki/Q833607"
+   ]
+  },
+  {
+   "id": "koala",
+   "name": "Koala",
+   "name_en": "Koala",
+   "scientific": "Phascolarctos cinereus",
+   "group": "Säugetier",
+   "zone": "Gründer-Garten",
+   "target": "koala",
+   "zoo": "koala",
+   "status": "VU",
+   "text": [
+    "Den Fingerabdruck eines Koalas kann man leicht mit dem eines Menschen verwechseln. Und jede Hand hat zwei Daumen, das hilft beim Klettern.",
+    "Koalas have fingerprints that look remarkably like ours. Each hand also has two thumbs, which helps with climbing."
+   ],
+   "facts": {
+    "habitat": [
+     "Osten Australiens",
+     "Eastern Australia"
+    ],
+    "size": [
+     "61 bis 85 cm",
+     "61 to 85 cm"
+    ],
+    "weight": [
+     "4 bis 14 kg",
+     "4 to 14 kg"
+    ],
+    "diet": [
+     "Eukalyptusblätter",
+     "Eucalyptus leaves"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Koala",
+    "https://www.wikidata.org/wiki/Q36101"
+   ]
+  },
+  {
+   "id": "komodowaran",
+   "name": "Komodowaran",
+   "name_en": "Komodo dragon",
+   "scientific": "Varanus komodoensis",
+   "group": "Reptil",
+   "zone": "Gondwanaland",
+   "target": "komodowaran",
+   "zoo": "komodowaran",
+   "status": "EN",
+   "text": [
+    "Der Komodowaran ist giftig: Die Drüsen dafür sitzen im Unterkiefer. Entkommt ein Beutetier nach dem Biss, kann es noch Tage später daran sterben.",
+    "Glands in the Komodo dragon’s lower jaw produce venom. Prey that escapes after a bite can still die from it days later."
+   ],
+   "facts": {
+    "habitat": [
+     "Einige der Kleinen Sundainseln, Indonesien",
+     "Some of the Lesser Sunda Islands, Indonesia"
+    ],
+    "size": [
+     "bis 3 m lang",
+     "up to 3 m long"
+    ],
+    "weight": [
+     "über 70 kg",
+     "more than 70 kg"
+    ],
+    "diet": [
+     "Insekten bis Hirsche, auch Aas",
+     "Insects up to deer, also carrion"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Komodowaran",
+    "https://www.wikidata.org/wiki/Q4504"
+   ]
+  },
+  {
+   "id": "kronenmaki",
+   "name": "Kronenmaki",
+   "name_en": "Crowned lemur",
+   "scientific": "Eulemur coronatus",
+   "group": "Säugetier",
+   "zone": "Gondwanaland",
+   "target": "kronenmaki",
+   "zoo": "kronenmaki",
+   "status": "EN",
+   "text": [
+    "Am Kopf erkennt man das Geschlecht: Im orangen V ist das Fell bei Männchen schwarz, bei Weibchen grau. Zur Begrüßung strecken Kronenmakis die Zunge heraus.",
+    "The head shows which is which: inside the orange V, the fur is black in males and grey in females. Crowned lemurs greet each other by sticking out their tongues."
+   ],
+   "facts": {
+    "habitat": [
+     "Wälder an der Nordspitze Madagaskars",
+     "Forests at the northern tip of Madagascar"
+    ],
+    "size": [
+     "34 bis 36 cm lang, Schwanz 41 bis 49 cm",
+     "34 to 36 cm long, tail 41 to 49 cm"
+    ],
+    "weight": [
+     "1,5 bis 1,8 kg",
+     "1.5 to 1.8 kg"
+    ],
+    "diet": [
+     "Vor allem Früchte, auch junge Blätter und Insekten",
+     "Mainly fruit, also young leaves and insects"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Kronenmaki",
+    "https://www.wikidata.org/wiki/Q151910"
+   ]
+  },
+  {
+   "id": "lama",
+   "name": "Lama",
+   "name_en": "Llama",
+   "scientific": "Lama guanicoë f. glama",
+   "group": "Säugetier",
+   "zone": "Südamerika",
+   "target": "lama",
+   "zoo": "lama",
+   "text": [
+    "Lamas bespucken einander, um die Rangordnung zu klären, Menschen trifft es selten. Ein entspanntes Lama erkennt man an gespitzten Ohren und hängendem Schwanz.",
+    "Llamas spit at each other to settle their ranking, but rarely at people. If the ears are up and the tail hangs down, the animal is relaxed."
+   ],
+   "facts": {
+    "habitat": [
+     "Anden in Südamerika, Haustier",
+     "Andes in South America, domestic animal"
+    ],
+    "size": [
+     "110 bis 130 cm Schulterhöhe, manchmal bis 140 cm",
+     "110 to 130 cm at the shoulder, sometimes up to 140 cm"
+    ],
+    "weight": [
+     "120 bis 150 kg",
+     "120 to 150 kg"
+    ],
+    "diet": [
+     "Gräser, Kräuter, Sträucher, Blätter, Flechten",
+     "Grasses, herbs, shrubs, leaves, lichens"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Lama_(Kamel)"
+   ]
+  },
+  {
+   "id": "maehnenwolf",
+   "name": "Mähnenwolf",
+   "name_en": "Maned wolf",
+   "scientific": "Chrysocyon brachyurus",
+   "group": "Säugetier",
+   "zone": "Südamerika",
+   "target": "maehnenwolf",
+   "zoo": "maehnenwolf",
+   "status": "NT",
+   "text": [
+    "Sein Urin riecht so stark nach Cannabis, dass deswegen 2006 im Zoo Rotterdam die Polizei anrückte. Er ist der größte Wildhund Südamerikas, lebt aber nicht im Rudel.",
+    "Its urine smells so much like cannabis that police were called to Rotterdam Zoo in 2006. It is South America's largest wild dog, yet it does not live in a pack."
+   ],
+   "facts": {
+    "habitat": [
+     "Grasland und Savannen in Südamerika",
+     "Grasslands and savannahs in South America"
+    ],
+    "size": [
+     "Im Mittel 105 cm lang, dazu 44 cm Schwanz",
+     "105 cm long on average, plus a 44 cm tail"
+    ],
+    "weight": [
+     "20 bis 35 kg",
+     "20 to 35 kg"
+    ],
+    "diet": [
+     "Kleine Tiere wie Nager, Vögel, Insekten, auch Früchte",
+     "Small animals such as rodents, birds, insects, also fruit"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Mähnenwolf",
+    "https://www.wikidata.org/wiki/Q184389"
+   ]
+  },
+  {
+   "id": "roter-panda",
+   "name": "Nepalesischer Roter Panda",
+   "name_en": "Red panda",
+   "scientific": "Ailurus fulgens fulgens",
+   "group": "Säugetier",
+   "zone": "Asien",
+   "target": "roter-panda",
+   "zoo": "nepalesischer-roter-panda",
+   "text": [
+    "Tagsüber schläft der Rote Panda in den Bäumen, in Baumhöhlen eingerollt mit dem Schwanz vor dem Gesicht. In der Dämmerung putzt er sich wie eine Katze mit abgeleckten Vorderpfoten.",
+    "Red pandas sleep in trees by day, and in tree hollows they curl up with the tail over the face. At dusk they wash like cats, using front paws they have licked."
+   ],
+   "facts": {
+    "habitat": [
+     "Bergwälder mit Bambus im Himalaya",
+     "Mountain forests with bamboo in the Himalayas"
+    ],
+    "size": [
+     "Etwa 60 bis 65 cm lang, dazu 55 bis 60 cm Schwanz",
+     "About 60 to 65 cm long, plus a 55 to 60 cm tail"
+    ],
+    "weight": [
+     "Etwa 4 bis 6 kg",
+     "About 4 to 6 kg"
+    ],
+    "diet": [
+     "Vor allem Bambus, auch Früchte, Wurzeln, Nüsse",
+     "Mainly bamboo, also fruit, roots, nuts"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Kleine_Pandas",
+    "https://www.wikidata.org/wiki/Q20908051"
+   ]
+  },
+  {
+   "id": "okapi",
+   "name": "Okapi",
+   "name_en": "Okapi",
+   "scientific": "Okapia johnstoni",
+   "group": "Säugetier",
+   "zone": "Afrika",
+   "target": "okapi",
+   "zoo": "okapi",
+   "status": "EN",
+   "text": [
+    "Mit seiner bis zu 25 cm langen blauen Zunge putzt sich das Okapi sogar Augen und Nasenlöcher. Trotz der Streifen ist es kein Zebra, sondern der nächste Verwandte der Giraffen.",
+    "An okapi can clean its own eyes and nostrils with its blue tongue, which is up to 25 cm long. Despite the stripes it is no zebra: its closest relatives are giraffes."
+   ],
+   "facts": {
+    "habitat": [
+     "Regenwald im Kongo (DR Kongo)",
+     "Rainforest in the DR Congo"
+    ],
+    "size": [
+     "1,5 m Schulterhöhe",
+     "1.5 m at the shoulder"
+    ],
+    "weight": [
+     "200 bis 300 kg",
+     "200 to 300 kg"
+    ],
+    "diet": [
+     "Blätter, Knospen, junge Triebe",
+     "Leaves, buds, young shoots"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Okapi",
+    "https://www.wikidata.org/wiki/Q82037"
+   ]
+  },
+  {
+   "id": "spitzmaulnashorn",
+   "name": "Ostafrikanisches Spitzmaulnashorn",
+   "name_en": "Eastern black rhinoceros",
+   "scientific": "Diceros bicornis michaeli",
+   "group": "Säugetier",
+   "zone": "Afrika",
+   "target": "spitzmaulnashorn",
+   "zoo": "ostafrikanisches-spitzmaulnashorn",
+   "status": "CR",
+   "text": [
+    "Mit der Oberlippe greift dieses Nashorn Zweige fast wie mit einem Finger. Es sieht höchstens 30 m weit, kann dafür aber sehr gut hören und riechen.",
+    "This rhino uses its upper lip almost like a finger to grab twigs. It can see no further than 30 m, but its hearing and sense of smell are very good."
+   ],
+   "facts": {
+    "habitat": [
+     "Savannen und offene Wälder in Ostafrika",
+     "Savannahs and open woodland in East Africa"
+    ],
+    "size": [
+     "Um 160 cm Schulterhöhe, bis 350 cm lang",
+     "Around 160 cm at the shoulder, up to 350 cm long"
+    ],
+    "weight": [
+     "Bis zu 1400 kg",
+     "Up to 1400 kg"
+    ],
+    "diet": [
+     "Blätter, Zweige, Rinde, Dornen, oft von Akazien",
+     "Leaves, twigs, bark, thorns, often from acacias"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Spitzmaulnashorn",
+    "https://www.wikidata.org/wiki/Q1636312"
+   ]
+  },
+  {
+   "id": "ozelot",
+   "name": "Ozelot",
+   "name_en": "Ocelot",
+   "scientific": "Leopardus pardalis",
+   "group": "Säugetier",
+   "zone": "Gondwanaland",
+   "target": "ozelot",
+   "zoo": "ozelot",
+   "status": "LC",
+   "text": [
+    "Auf Beute wartet der Ozelot manchmal 30 bis 60 Minuten, ohne sich zu rühren. Er klettert und schwimmt gut, jagt aber meist nachts am Boden.",
+    "An ocelot sometimes waits 30 to 60 minutes for prey without moving. It climbs and swims well, but mostly hunts on the ground at night."
+   ],
+   "facts": {
+    "habitat": [
+     "Süden der USA bis Nordargentinien und Uruguay",
+     "Southern USA to northern Argentina and Uruguay"
+    ],
+    "size": [
+     "72 bis 100 cm lang, dazu 25 bis 41 cm Schwanz",
+     "72 to 100 cm long, plus a 25 to 41 cm tail"
+    ],
+    "weight": [
+     "7 bis 15,5 kg",
+     "7 to 15.5 kg"
+    ],
+    "diet": [
+     "Kleine Wirbeltiere wie Nagetiere und Beutelratten",
+     "Small vertebrates such as rodents and opossums"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Ozelot",
+    "https://www.wikidata.org/wiki/Q33261"
+   ]
+  },
+  {
+   "id": "quallen",
+   "name": "Pazifische Ohrenqualle",
+   "name_en": "Pacific moon jelly",
+   "scientific": "Aurelia labiata",
+   "group": "Wirbelloses",
+   "zone": "Gründer-Garten",
+   "target": "quallen",
+   "zoo": "pazifische-ohrenqualle",
+   "text": [
+    "Der Rand ihres Schirms hat meist 16 Einbuchtungen. Sie treibt nicht nur, sondern schwimmt gezielt, etwa um Feinden oder Felswänden auszuweichen.",
+    "The edge of its bell usually has 16 indentations. It does not just drift but swims with direction, for example to avoid predators or rock walls."
+   ],
+   "facts": {
+    "habitat": [
+     "Nordostpazifik, von Kalifornien bis Alaska",
+     "North-eastern Pacific, from California to Alaska"
+    ],
+    "size": [
+     "Bis 45 cm groß",
+     "Up to 45 cm in size"
+    ]
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Aurelia_labiata",
+    "https://www.wikidata.org/wiki/Q3382235"
+   ]
+  },
+  {
+   "id": "wildpferd",
+   "name": "Przewalskipferd",
+   "name_en": "Przewalski’s horse",
+   "scientific": "Equus caballus przewalskii",
+   "group": "Säugetier",
+   "zone": "Asien",
+   "target": "wildpferd",
+   "zoo": "przewalskipferd",
+   "text": [
+    "In freier Natur wurde das letzte dieser Wildpferde 1969 gesehen. Dank der Zucht in Zoos leben heute wieder einige in der Mongolei. Man erkennt sie an der aufrecht stehenden Mähne.",
+    "The last of these wild horses was seen in the wild in 1969. Thanks to breeding in zoos, some live in Mongolia again today. Look for the mane that stands upright."
+   ],
+   "facts": {
+    "habitat": [
+     "Steppen Asiens, heute Schutzgebiete in der Mongolei",
+     "Asian steppes, today reserves in Mongolia"
+    ],
+    "size": [
+     "134 bis 146 cm Schulterhöhe",
+     "134 to 146 cm at the shoulder"
+    ],
+    "weight": [
+     "200 bis 300 kg",
+     "200 to 300 kg"
+    ],
+    "diet": [
+     "Vor allem Gras, im Winter auch faserige Pflanzen",
+     "Mainly grass, in winter also fibrous plants"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Przewalski-Pferd",
+    "https://www.wikidata.org/wiki/Q20908063"
+   ]
+  },
+  {
+   "id": "rhesusaffe",
+   "name": "Rhesusaffe",
+   "name_en": "Rhesus macaque",
+   "scientific": "Macaca mulatta",
+   "group": "Säugetier",
+   "zone": "Asien",
+   "target": "rhesusaffe",
+   "zoo": "rhesusaffe",
+   "status": "LC",
+   "text": [
+    "Ein Kilometer schwimmen? Für Rhesusaffen ist das zu schaffen. Auf dem indischen Subkontinent leben sie auch in Großstädten und durchsuchen dort Mülltonnen nach Futter.",
+    "Rhesus macaques are good swimmers and can cover up to one kilometre in the water. On the Indian subcontinent they also live in big cities, where they search bins for food."
+   ],
+   "facts": {
+    "habitat": [
+     "Afghanistan über Indien bis Südchina und Thailand",
+     "Afghanistan and India to southern China and Thailand"
+    ],
+    "size": [
+     "Im Schnitt 47 bis 53 cm lang, ohne Schwanz",
+     "47 to 53 cm long on average, without the tail"
+    ],
+    "weight": [
+     "Im Schnitt 5,3 kg (Weibchen), 7,7 kg (Männchen)",
+     "On average 5.3 kg (females), 7.7 kg (males)"
+    ],
+    "diet": [
+     "Früchte, Blätter, Samen, Rinde, auch Insekten und Eier",
+     "Fruit, leaves, seeds, bark, also insects and eggs"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Rhesusaffe",
+    "https://www.wikidata.org/wiki/Q156606"
+   ]
+  },
+  {
+   "id": "riesenotter",
+   "name": "Riesenotter",
+   "name_en": "Giant otter",
+   "scientific": "Pteronura brasiliensis",
+   "group": "Säugetier",
+   "zone": "Gondwanaland",
+   "target": "riesenotter",
+   "zoo": "riesenotter",
+   "status": "EN",
+   "text": [
+    "Beim Fischfang arbeiten Riesenotter als Team: Sie scheuchen die Beute den anderen entgegen. In Europa war 1881 zuerst in Leipzig einer zu sehen.",
+    "Giant otters hunt as a team and drive fish towards each other. In 1881 Leipzig became the first zoo in Europe to keep one."
+   ],
+   "facts": {
+    "habitat": [
+     "Flüsse im Regenwald Südamerikas",
+     "Rainforest rivers in South America"
+    ],
+    "size": [
+     "2 m lang, davon 70 cm Schwanz",
+     "2 m long, including a 70 cm tail"
+    ],
+    "weight": [
+     "Über 20 kg",
+     "Over 20 kg"
+    ],
+    "diet": [
+     "Fische, auch Wasservögel, Mäuse und Vogeleier",
+     "Fish, also water birds, mice and birds' eggs"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Riesenotter",
+    "https://www.wikidata.org/wiki/Q83774"
+   ]
+  },
+  {
+   "id": "giraffe",
+   "name": "Rothschildgiraffe",
+   "name_en": "Rothschild giraffe",
+   "scientific": "Giraffa camelopardalis rothschildi",
+   "group": "Säugetier",
+   "zone": "Afrika",
+   "target": "giraffe",
+   "zoo": "rothschildgiraffe",
+   "status": "NT",
+   "text": [
+    "Der lange Hals hat nur sieben Halswirbel, so viele wie bei fast allen Säugetieren. Aufrecht hält ihn eine kräftige Sehne, zum Trinken muss die Giraffe Muskeln anspannen.",
+    "The long neck has just seven vertebrae, the same as in almost all mammals. A strong tendon holds it up, so bending down to drink takes muscle work."
+   ],
+   "facts": {
+    "size": [
+     "Bullen bis 6 m, Kühe bis 4,5 m hoch",
+     "Bulls up to 6 m, cows up to 4.5 m tall"
+    ],
+    "weight": [
+     "Bullen um 1600 kg, Kühe um 830 kg",
+     "Bulls about 1,600 kg, cows about 830 kg"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Giraffen",
+    "https://www.wikidata.org/wiki/Q2222461"
+   ]
+  },
+  {
+   "id": "saebelantilope",
+   "name": "Säbelantilope",
+   "name_en": "Scimitar oryx",
+   "scientific": "Oryx dammah",
+   "group": "Säugetier",
+   "zone": "Afrika",
+   "target": "saebelantilope",
+   "zoo": "saebelantilope",
+   "status": "EN",
+   "text": [
+    "Monatelang nichts trinken: In der Wüste war das für die Säbelantilope kein Problem. Durch Jagd war sie in der Natur ausgerottet, im Tschad wurden seit 2016 wieder Tiere freigelassen.",
+    "In the desert the scimitar oryx could go several months without water. Hunting wiped it out in the wild, but from 2016 animals were released again in Chad."
+   ],
+   "facts": {
+    "habitat": [
+     "Früher die Sahara, heute wieder im Tschad",
+     "Once the Sahara, now back in Chad"
+    ],
+    "size": [
+     "120 cm Schulterhöhe, Hörner 1 bis 1,25 m lang",
+     "120 cm at the shoulder, horns 1 to 1.25 m long"
+    ],
+    "weight": [
+     "Bis zu 200 kg",
+     "Up to 200 kg"
+    ],
+    "diet": [
+     "Gräser, Blätter, Früchte",
+     "Grasses, leaves, fruit"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Säbelantilope",
+    "https://www.wikidata.org/wiki/Q369817"
+   ]
+  },
+  {
+   "id": "schabrackentapir",
+   "name": "Schabrackentapir",
+   "name_en": "Malayan tapir",
+   "scientific": "Tapirus indicus",
+   "group": "Säugetier",
+   "zone": "Gondwanaland",
+   "target": "schabrackentapir",
+   "zoo": "schabrackentapir",
+   "status": "EN",
+   "text": [
+    "Mit dem Rüssel zieht der Tapir Blätter heran und steckt sie sich ins Maul. Seine Spur ist leicht zu erkennen: vorn vier Zehen, hinten drei. Auch im Wasser ist er in seinem Element.",
+    "The tapir uses its trunk to reach leaves and put them in its mouth. It has four toes on each front foot but only three on each back foot. It swims and dives very well."
+   ],
+   "facts": {
+    "habitat": [
+     "Regenwälder in Südostasien, bis Sumatra",
+     "Rainforests in South East Asia, as far as Sumatra"
+    ],
+    "size": [
+     "100 bis 130 cm Schulterhöhe, 250 bis 300 cm lang",
+     "100 to 130 cm at the shoulder, 250 to 300 cm long"
+    ],
+    "weight": [
+     "280 bis 400 kg, selten bis 540 kg",
+     "280 to 400 kg, rarely up to 540 kg"
+    ],
+    "diet": [
+     "Blätter, Zweige, Wasserpflanzen",
+     "Leaves, twigs, water plants"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Schabrackentapir",
+    "https://www.wikidata.org/wiki/Q192710"
+   ]
+  },
+  {
+   "id": "schneeleopard",
+   "name": "Schneeleopard",
+   "name_en": "Snow leopard",
+   "scientific": "Panthera uncia",
+   "group": "Säugetier",
+   "zone": "Asien",
+   "target": "schneeleopard",
+   "zoo": "schneeleopard",
+   "status": "VU",
+   "text": [
+    "Anders als andere Großkatzen brüllt der Schneeleopard nie, zur Paarungszeit heult er. An manchen Stellen wachsen 4000 Haare auf einem Quadratzentimeter Haut.",
+    "Unlike other big cats, the snow leopard never roars, but it howls in the mating season. In places, 4000 hairs grow on a single square centimetre of its skin."
+   ],
+   "facts": {
+    "habitat": [
+     "Hochgebirge Zentralasiens, bis 6000 m Höhe",
+     "High mountains of Central Asia, up to 6000 m"
+    ],
+    "size": [
+     "80 bis 130 cm lang, dazu 80 bis 100 cm Schwanz",
+     "80 to 130 cm long, plus an 80 to 100 cm tail"
+    ],
+    "weight": [
+     "25 bis 75 kg",
+     "25 to 75 kg"
+    ],
+    "diet": [
+     "Wildschafe, Steinböcke, Murmeltiere, Vögel",
+     "Wild sheep, ibex, marmots, birds"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Schneeleopard",
+    "https://www.wikidata.org/wiki/Q30197"
+   ]
+  },
+  {
+   "id": "strahlenschildkroete",
+   "name": "Strahlenschildkröte",
+   "name_en": "Radiated tortoise",
+   "scientific": "Astrochelys radiata",
+   "group": "Reptil",
+   "zone": "Gondwanaland",
+   "target": "strahlenschildkroete",
+   "zoo": "strahlenschildkroete",
+   "status": "CR",
+   "text": [
+    "Ihr dunkler Panzer sieht aus, als wären lauter kleine gelbe Sonnen darauf gemalt. Eine Schildkröte in Tonga, die wohl zu dieser Art gehörte, wurde vermutlich mindestens 188 Jahre alt.",
+    "On each section of the dark shell, yellowish lines spread out like rays. A tortoise in Tonga, thought to be of this species, probably lived to at least 188."
+   ],
+   "facts": {
+    "habitat": [
+     "Dornwald im Süden und Südwesten Madagaskars",
+     "Thorn forest in southern and south-western Madagascar"
+    ],
+    "size": [
+     "Panzer bis 42 cm lang",
+     "Shell up to 42 cm long"
+    ],
+    "weight": [
+     "Männchen 20 kg, Weibchen 15 kg",
+     "Males 20 kg, females 15 kg"
+    ],
+    "diet": [
+     "Vor allem Gräser, auch Früchte und Sukkulenten",
+     "Mainly grasses, also fruit and succulents"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Strahlenschildkröte",
+    "https://www.wikidata.org/wiki/Q630954"
+   ]
+  },
+  {
+   "id": "gepard",
+   "name": "Südafrikanischer Gepard",
+   "name_en": "South African cheetah",
+   "scientific": "Acinonyx jubatus jubatus",
+   "group": "Säugetier",
+   "zone": "Afrika",
+   "target": "gepard",
+   "zoo": "suedafrikanischer-gepard",
+   "text": [
+    "Kein Landtier läuft schneller als der Gepard. Vom Leoparden unterscheiden ihn die kleineren Flecken, die langen dünnen Beine und zwei schwarze Streifen von den Augen bis zum Maul.",
+    "No land animal runs faster than the cheetah. Unlike a leopard, it has smaller spots, long thin legs and two black stripes running from the eyes to the mouth."
+   ],
+   "facts": {
+    "habitat": [
+     "Savannen im südlichen Afrika",
+     "Savannahs in southern Africa"
+    ],
+    "size": [
+     "80 cm Schulterhöhe, 150 cm lang, dazu 70 cm Schwanz",
+     "80 cm at the shoulder, 150 cm long plus 70 cm tail"
+    ],
+    "weight": [
+     "Um 60 kg",
+     "Around 60 kg"
+    ],
+    "diet": [
+     "Kleinere Huftiere wie Gazellen und Impalas",
+     "Smaller hoofed animals such as gazelles and impalas"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Gepard",
+    "https://www.wikidata.org/wiki/Q20721337"
+   ]
+  },
+  {
+   "id": "stachelschwein",
+   "name": "Südafrikanisches Stachelschwein",
+   "name_en": "Cape porcupine",
+   "scientific": "Hystrix africaeaustralis",
+   "group": "Säugetier",
+   "zone": "Afrika",
+   "target": "stachelschwein",
+   "zoo": "suedafrikanisches-stachelschwein",
+   "status": "LC",
+   "text": [
+    "Die Stacheln des größten Nagetiers Afrikas sind umgewandelte Haare. Tagsüber ruht es in Höhlen und zieht dafür auch in verlassene Baue von Erdferkeln ein.",
+    "The quills of Africa's largest rodent are modified hairs. By day it rests in burrows and also moves into old ones left by aardvarks."
+   ],
+   "facts": {
+    "habitat": [
+     "Savannen und Halbwüsten, Kenia bis Südafrika",
+     "Savannahs and semi-deserts, Kenya to South Africa"
+    ],
+    "size": [
+     "63 bis 80 cm lang, dazu 10,5 bis 13 cm Schwanz",
+     "63 to 80 cm long, plus a 10.5 to 13 cm tail"
+    ],
+    "weight": [
+     "10 bis 24 kg",
+     "10 to 24 kg"
+    ],
+    "diet": [
+     "Wurzeln, Knollen, Rinde, Knospen, Früchte",
+     "Roots, tubers, bark, buds, fruit"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Südafrikanisches_Stachelschwein",
+    "https://www.wikidata.org/wiki/Q844420"
+   ]
+  },
+  {
+   "id": "pudu",
+   "name": "Südpudu",
+   "name_en": "Southern pudu",
+   "scientific": "Pudu puda",
+   "group": "Säugetier",
+   "zone": "Südamerika",
+   "target": "pudu",
+   "zoo": "suedpudu",
+   "status": "NT",
+   "text": [
+    "Der Südpudu ist einer der kleinsten Hirsche. Mehr als 5 bis 10 cm Geweih trägt er nicht, man könnte es für zwei Hörnchen halten. Gekämpft wird mit Sprüngen, Bissen und Tritten der Vorderbeine.",
+    "The southern pudu is one of the smallest deer. Its antlers are just 5 to 10 cm long and look more like little horns. When fighting it jumps, bites and strikes with its front legs."
+   ],
+   "facts": {
+    "habitat": [
+     "Bergwälder der Anden in Chile und Argentinien",
+     "Andean mountain forests in Chile and Argentina"
+    ],
+    "size": [
+     "35 bis 38 cm Schulterhöhe, 80 cm lang",
+     "35 to 38 cm at the shoulder, 80 cm long"
+    ],
+    "weight": [
+     "6 bis 8 kg",
+     "6 to 8 kg"
+    ],
+    "diet": [
+     "Laub, junge Triebe, Blütenpflanzen, Obst, Nüsse",
+     "Leaves, young shoots, flowering plants, fruit, nuts"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Südpudu",
+    "https://www.wikidata.org/wiki/Q927065"
+   ]
+  },
+  {
+   "id": "orang-utan",
+   "name": "Sumatra-Orang-Utan",
+   "name_en": "Sumatran orangutan",
+   "scientific": "Pongo abelii",
+   "group": "Säugetier",
+   "zone": "Pongoland",
+   "target": "orang-utan",
+   "zoo": "sumatra-orang-utan",
+   "status": "CR",
+   "text": [
+    "Für die Nacht baut sich der Orang-Utan ein Nest aus Blättern, meist jeden Abend ein neues. Bei dieser Art tragen auch die Weibchen einen Bart.",
+    "For the night, an orangutan builds a nest of leaves, usually a new one every evening. In this species the females have beards too."
+   ],
+   "facts": {
+    "habitat": [
+     "Wälder im Norden der Insel Sumatra",
+     "Forests in the north of the island of Sumatra"
+    ],
+    "diet": [
+     "Vor allem Früchte, auch Blätter, Triebe, Rinde, Insekten",
+     "Mainly fruit, also leaves, shoots, bark, insects"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Sumatra-Orang-Utan",
+    "https://www.wikidata.org/wiki/Q543424"
+   ]
+  },
+  {
+   "id": "sunda-gavial",
+   "name": "Sunda-Gavial",
+   "name_en": "False gharial",
+   "scientific": "Tomistoma schlegelii",
+   "group": "Reptil",
+   "zone": "Gondwanaland",
+   "target": "sunda-gavial",
+   "zoo": "sunda-gavial",
+   "status": "EN",
+   "text": [
+    "In seiner langen, schmalen Schnauze sitzen viele spitze Zähne, mit denen er vor allem Fische fängt. Kein anderes Krokodil legt so große Eier.",
+    "Its long, narrow snout is lined with many pointed teeth, and it feeds mainly on fish. No other crocodilian lays such large eggs."
+   ],
+   "facts": {
+    "habitat": [
+     "Torfmoorwälder: Malaiische Halbinsel, Borneo, Sumatra",
+     "Peat swamp forests: Malay Peninsula, Borneo, Sumatra"
+    ],
+    "size": [
+     "Bis 5 m lang",
+     "Up to 5 m long"
+    ],
+    "diet": [
+     "Vor allem Fische, auch Reptilien, Vögel, Säugetiere",
+     "Mainly fish, also reptiles, birds, mammals"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Sunda-Gavial",
+    "https://www.wikidata.org/wiki/Q242464"
+   ]
+  },
+  {
+   "id": "thomsongazelle",
+   "name": "Thomsongazelle",
+   "name_en": "Thomson's gazelle",
+   "scientific": "Eudorcas thomsonii",
+   "group": "Säugetier",
+   "zone": "Afrika",
+   "target": "thomsongazelle",
+   "zoo": "thomsongazelle",
+   "status": "LC",
+   "text": [
+    "Kaum eine Gazelle ist so zahlreich wie die Thomsongazelle. In der Serengeti ist sie die wichtigste Beute der Geparde, dort können über 90 % ihrer Beutetiere Thomsongazellen sein.",
+    "Thomson's gazelle is one of the most common gazelles. In the Serengeti it is the main prey of cheetahs and can make up more than 90% of the animals they catch."
+   ],
+   "facts": {
+    "habitat": [
+     "Kenia und Tansania",
+     "Kenya and Tanzania"
+    ],
+    "size": [
+     "58 bis 76 cm Schulterhöhe, 92 bis 107 cm lang",
+     "58 to 76 cm at the shoulder, 92 to 107 cm long"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Thomson-Gazelle",
+    "https://de.wikipedia.org/wiki/Gepard",
+    "https://www.wikidata.org/wiki/Q271705"
+   ]
+  },
+  {
+   "id": "hyaene",
+   "name": "Tüpfelhyäne",
+   "name_en": "Spotted hyena",
+   "scientific": "Crocuta crocuta",
+   "group": "Säugetier",
+   "zone": "Afrika",
+   "target": "hyaene",
+   "zoo": "tuepfelhyaene",
+   "status": "LC",
+   "text": [
+    "Bei den Tüpfelhyänen haben die Weibchen das Sagen, und ein Clan kann bis zu 130 Tiere zählen. Den größten Teil ihrer Beute jagen sie selbst, statt nur Aas zu fressen.",
+    "Among spotted hyenas the females are in charge, and a clan can have up to 130 members. They hunt most of their prey themselves instead of just eating carrion."
+   ],
+   "facts": {
+    "habitat": [
+     "Afrika südlich der Sahara",
+     "Africa south of the Sahara"
+    ],
+    "size": [
+     "77 bis 81 cm Schulterhöhe, 125 bis 160 cm lang",
+     "77 to 81 cm at the shoulder, 125 to 160 cm long"
+    ],
+    "weight": [
+     "45 bis 60 kg, einzelne bis 86 kg",
+     "45 to 60 kg, some up to 86 kg"
+    ],
+    "diet": [
+     "Vor allem größere Wirbeltiere, auch Aas und Eier",
+     "Mainly larger vertebrates, also carrion and eggs"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Tüpfelhyäne",
+    "https://www.wikidata.org/wiki/Q178089"
+   ]
+  },
+  {
+   "id": "pustelschwein",
+   "name": "Visayas-Pustelschwein",
+   "name_en": "Visayan warty pig",
+   "scientific": "Sus cebifrons negrinus",
+   "group": "Säugetier",
+   "zone": "Asien",
+   "target": "pustelschwein",
+   "zoo": "visaya-pustelschwein",
+   "text": [
+    "Drei Paar warzenartige Beulen im Gesicht geben dem Schwein seinen Namen. Männchen erkennt man an der Mähne, die vom Nacken über den Rücken läuft. In der Natur ist die Art fast ausgestorben.",
+    "Three pairs of wart-like bumps on the face give this pig its name. Males have a mane that runs from the neck along the back. The species is close to dying out in the wild."
+   ],
+   "facts": {
+    "habitat": [
+     "Wälder auf den Inseln Panay und Negros, Philippinen",
+     "Forests on the islands of Panay and Negros, Philippines"
+    ],
+    "size": [
+     "Rund 60 cm Schulterhöhe, 80 bis 100 cm lang",
+     "About 60 cm at the shoulder, 80 to 100 cm long"
+    ],
+    "weight": [
+     "30 bis 70 kg",
+     "30 to 70 kg"
+    ],
+    "diet": [
+     "Früchte, Wurzeln, Insekten, Eier, kleine Tiere, Aas",
+     "Fruit, roots, insects, eggs, small animals, carrion"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Visayas-Pustelschwein",
+    "https://www.wikidata.org/wiki/Q20908092"
+   ]
+  },
+  {
+   "id": "hornvogel",
+   "name": "Visayas-Tariktikhornvogel",
+   "name_en": "Visayan hornbill",
+   "scientific": "Penelopides panini panini",
+   "group": "Vogel",
+   "zone": "Gondwanaland",
+   "target": "hornvogel",
+   "zoo": "visaya-tariktikhornvogel",
+   "text": [
+    "Zum Brüten mauert sich das Weibchen in einer Baumhöhle ein, das Männchen reicht Futter durch einen Spalt. Sein Kopf ist gelblich weiß, ihrer schwarz.",
+    "To breed, the female walls herself into a tree hole and the male passes food through a narrow slit. His head is yellowish white, hers is black."
+   ],
+   "facts": {
+    "habitat": [
+     "Philippinen, etwa Panay, Negros und Masbate",
+     "Philippines, including Panay, Negros and Masbate"
+    ],
+    "size": [
+     "45 cm lang",
+     "45 cm long"
+    ],
+    "diet": [
+     "Wohl Früchte, vereinzelt fliegende Ameisen",
+     "Probably fruit, occasionally flying ants"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Tariktik-Hornvogel",
+    "https://www.wikidata.org/wiki/Q27613875"
+   ]
+  },
+  {
+   "id": "weissnackenkranich",
+   "name": "Weißnackenkranich",
+   "name_en": "White-naped Crane",
+   "scientific": "Grus vipio",
+   "group": "Vogel",
+   "zone": "Afrika",
+   "target": "weissnackenkranich",
+   "zoo": "weissnackenkranich",
+   "status": "VU",
+   "text": [
+    "Beim Duett verraten sich die Geschlechter: Das Männchen hebt und senkt die Flügel, das Weibchen hält sie still. Beim Tanz springen die Kraniche hoch und werfen Grasbüschel.",
+    "Duets reveal the sexes: the male pumps his wings up and down while the female keeps hers still. When dancing, the cranes leap high and toss tufts of grass."
+   ],
+   "facts": {
+    "habitat": [
+     "Mongolei, Nordostchina, Südostrussland",
+     "Mongolia, north-eastern China, south-eastern Russia"
+    ],
+    "size": [
+     "130 bis 140 cm hoch, 200 bis 210 cm Spannweite",
+     "130 to 140 cm tall, 200 to 210 cm wingspan"
+    ],
+    "weight": [
+     "5 bis 6 kg",
+     "5 to 6 kg"
+    ],
+    "diet": [
+     "Wasserpflanzen, Beeren, Getreide, Wurzeln, Kräuter",
+     "Water plants, berries, grain, roots, herbs"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Weißnackenkranich",
+    "https://www.wikidata.org/wiki/Q494635"
+   ]
+  },
+  {
+   "id": "wellensittich",
+   "name": "Wellensittich",
+   "name_en": "Budgerigar",
+   "scientific": "Melopsittacus undulatus",
+   "group": "Vogel",
+   "zone": "Gründer-Garten",
+   "target": "wellensittich",
+   "zoo": "wellensittich",
+   "status": "LC",
+   "text": [
+    "Männchen oder Weibchen? Bei der grünen Wildform verrät es die Haut über dem Schnabel: Blau heißt Männchen, braun heißt Weibchen. In Australien ziehen sie in großen Schwärmen umher.",
+    "Male or female? In the green wild form, the skin above the bill gives it away: blue in males, brown in females. In Australia they roam in large flocks."
+   ],
+   "facts": {
+    "habitat": [
+     "Trockene Gebiete Australiens",
+     "Dry regions of Australia"
+    ],
+    "size": [
+     "Rund 18 cm lang",
+     "About 18 cm long"
+    ],
+    "weight": [
+     "Männchen 22 bis 32 g, Weibchen 24 bis 40 g",
+     "Males 22 to 32 g, females 24 to 40 g"
+    ],
+    "diet": [
+     "Samen von Bodenpflanzen",
+     "Seeds of ground plants"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Wellensittich",
+    "https://www.wikidata.org/wiki/Q121221"
+   ]
+  },
+  {
+   "id": "schimpanse",
+   "name": "Westafrikanischer Schimpanse",
+   "name_en": "Western chimpanzee",
+   "scientific": "Pan troglodytes verus",
+   "group": "Säugetier",
+   "zone": "Pongoland",
+   "target": "schimpanse",
+   "zoo": "westafrikanischer-schimpanse",
+   "status": "CR",
+   "text": [
+    "Mit ausgestreckten Armen ist ein Schimpanse um die Hälfte breiter als hoch. Am Boden läuft er auf allen vieren und stützt sich dabei auf die Fingerknöchel.",
+    "With its arms stretched out, a chimpanzee is half as wide again as it is tall. On the ground it walks on all fours, leaning on its knuckles."
+   ],
+   "facts": {
+    "habitat": [
+     "Westafrika",
+     "West Africa"
+    ],
+    "size": [
+     "1 bis 1,7 m hoch im Stehen",
+     "1 to 1.7 m tall when standing"
+    ],
+    "weight": [
+     "Männchen 34 bis 70 kg, Weibchen 26 bis 50 kg",
+     "Males 34 to 70 kg, females 26 to 50 kg"
+    ],
+    "diet": [
+     "Früchte, Nüsse, Blätter, Insekten, manchmal Säugetiere",
+     "Fruit, nuts, leaves, insects, sometimes mammals"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Gemeiner_Schimpanse",
+    "https://www.wikidata.org/wiki/Q3297541"
+   ]
+  },
+  {
+   "id": "gorilla",
+   "name": "Westlicher Flachlandgorilla",
+   "name_en": "Western lowland gorilla",
+   "scientific": "Gorilla gorilla gorilla",
+   "group": "Säugetier",
+   "zone": "Pongoland",
+   "target": "gorilla",
+   "zoo": "westlicher-flachlandgorilla",
+   "status": "CR",
+   "text": [
+    "Typisch ist die braune Kappe auf dem Kopf. Mit dem Alter ergrauen die Männchen, vom Rücken bis hinunter zu den Oberschenkeln. Zum Schlafen bauen Gorillas Nester aus Blättern, meist nur für eine Nacht.",
+    "Look for the brown cap on the head. In older males the hips and thighs turn grey as well as the back. Gorillas sleep in nests of leaves, which they usually use only once."
+   ],
+   "facts": {
+    "habitat": [
+     "Regenwälder und Sümpfe, Kamerun bis Cabinda (Angola)",
+     "Rainforests and swamps, Cameroon to Cabinda (Angola)"
+    ],
+    "diet": [
+     "Blätter, Kräuter, viele Früchte",
+     "Leaves, herbs, plenty of fruit"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Westlicher_Flachlandgorilla",
+    "https://www.wikidata.org/wiki/Q876500"
+   ]
+  },
+  {
+   "id": "faultier",
+   "name": "Zweifinger-Faultier",
+   "name_en": "Linnaeus's Two-toed Sloth",
+   "scientific": "Choloepus didactylus",
+   "group": "Säugetier",
+   "zone": "Gondwanaland",
+   "target": "faultier",
+   "zoo": "zweifinger-faultier",
+   "status": "LC",
+   "text": [
+    "Im Fell des Faultiers wachsen Algen, die es grünlich schimmern lassen und tarnen. Der Scheitel sitzt am Bauch: So läuft der Regen ab, wenn es kopfüber hängt.",
+    "Algae grow in a sloth’s fur, giving it a greenish tint that works as camouflage. The fur parts on the belly, so rain runs off while it hangs upside down."
+   ],
+   "facts": {
+    "habitat": [
+     "Regenwälder im Norden Südamerikas",
+     "Rainforests of northern South America"
+    ],
+    "size": [
+     "54 bis 88 cm",
+     "54 to 88 cm"
+    ],
+    "weight": [
+     "6,5 bis 11,8 kg",
+     "6.5 to 11.8 kg"
+    ],
+    "diet": [
+     "Vor allem Blätter",
+     "Mainly leaves"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Eigentliches_Zweifingerfaultier",
+    "https://www.wikidata.org/wiki/Q752691"
+   ]
+  },
+  {
+   "id": "flamingo-afrika",
+   "name": "Zwergflamingo",
+   "name_en": "Lesser Flamingo",
+   "scientific": "Phoeniconaias minor",
+   "group": "Vogel",
+   "zone": "Afrika",
+   "target": "flamingo-afrika",
+   "zoo": "zwergflamingo",
+   "status": "NT",
+   "text": [
+    "Mit feinen Borsten im Schnabel siebt der kleinste Flamingo winzige Nahrung aus dem Wasser. Seine nackten Beine halten sogar ätzendes Wasser von Sodaseen aus.",
+    "The smallest flamingo uses fine bristles inside its bill to sieve tiny food from the water. Its bare legs can even withstand the caustic water of soda lakes."
+   ],
+   "facts": {
+    "habitat": [
+     "Salzseen in Afrika, auch Indien und Pakistan",
+     "Salt lakes in Africa, also India and Pakistan"
+    ],
+    "size": [
+     "Bis 1 m hoch, 95 bis 100 cm Spannweite",
+     "Up to 1 m tall, 95 to 100 cm wingspan"
+    ],
+    "weight": [
+     "Bis 2 kg",
+     "Up to 2 kg"
+    ],
+    "diet": [
+     "Blaualgen, Kieselalgen, winzige Wassertiere",
+     "Blue-green algae, diatoms, tiny aquatic animals"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Zwergflamingo",
+    "https://www.wikidata.org/wiki/Q242369"
+   ]
+  },
+  {
+   "id": "zwergflusspferd",
+   "name": "Zwergflusspferd",
+   "name_en": "Pygmy hippopotamus",
+   "scientific": "Choeropsis liberiensis",
+   "group": "Säugetier",
+   "zone": "Gondwanaland",
+   "target": "zwergflusspferd",
+   "zoo": "zwergflusspferd",
+   "status": "EN",
+   "text": [
+    "Bei Gefahr flieht das Zwergflusspferd an Land und nicht ins Wasser wie sein großer Verwandter. Als Wegmarke dient der eigene Kot, den es mit dem Schwanz in alle Richtungen schleudert.",
+    "When in danger, a pygmy hippo flees inland, not into the water like its big relative. It marks its paths by scattering its dung with vigorous flicks of the tail."
+   ],
+   "facts": {
+    "habitat": [
+     "Regenwälder Westafrikas, vor allem in Liberia",
+     "Rainforests of West Africa, mainly in Liberia"
+    ],
+    "size": [
+     "75 bis 83 cm Schulterhöhe, 150 bis 177 cm lang",
+     "75 to 83 cm at the shoulder, 150 to 177 cm long"
+    ],
+    "weight": [
+     "245 bis 275 kg",
+     "245 to 275 kg"
+    ],
+    "diet": [
+     "Farne, Blätter, Knollen, Triebe, Früchte",
+     "Ferns, leaves, tubers, shoots, fruit"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Zwergflusspferd",
+    "https://www.wikidata.org/wiki/Q22110899"
+   ]
+  },
+  {
+   "id": "zwergotter",
+   "name": "Zwergotter",
+   "name_en": "Oriental small-clawed otter",
+   "scientific": "Aonyx cinerea",
+   "group": "Säugetier",
+   "zone": "Gondwanaland",
+   "target": "zwergotter",
+   "zoo": "zwergotter",
+   "text": [
+    "Der kleinste Otter der Welt hat kaum Krallen und nur schwache Schwimmhäute, dafür sehr bewegliche Finger. Damit wühlt er im Schlamm nach Futter und hebt es mit den Pfoten auf.",
+    "The world's smallest otter has tiny claws and little webbing, but very nimble fingers. It uses them to dig through mud for food, which it picks up with its paws."
+   ],
+   "facts": {
+    "habitat": [
+     "Gewässer von Indien und Südchina bis Java",
+     "Waters from India and southern China to Java"
+    ],
+    "size": [
+     "45 bis 61 cm lang, dazu 25 bis 35 cm Schwanz",
+     "45 to 61 cm long, plus a tail of 25 to 35 cm"
+    ],
+    "weight": [
+     "1 bis 5 kg",
+     "1 to 5 kg"
+    ],
+    "diet": [
+     "Vor allem Weichtiere und Krebstiere, wenig Fisch",
+     "Mainly molluscs and crustaceans, little fish"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Zwergotter",
+    "https://www.wikidata.org/wiki/Q244277"
+   ]
+  }
+ ]
+}

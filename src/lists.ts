@@ -36,7 +36,7 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 const dialog = $<HTMLDialogElement>('list');
 const byId = new Map(places.map((o) => [o.id, o]));
 
-function el(kind: string, className = '', ...content: (string | Node)[]) {
+export function el(kind: string, className = '', ...content: (string | Node)[]) {
   const e = document.createElement(kind);
   if (className) e.className = className;
   e.append(...content);
@@ -85,7 +85,7 @@ export function refreshList() {
   k.scrollTop = scrollPos;
   if (index >= 0) buttons()[index]?.focus();
 }
-const goTo = (o: Place) => { dialog.close(); u.chooseTarget(o); };
+export const goTo = (o: Place) => { dialog.close(); u.chooseTarget(o); };
 
 // ---------- Sessions ----------
 const sessions = sessionsJson.sessions as Session[];
@@ -181,8 +181,9 @@ const old = loadSaved().tour;
 if (old?.stops?.[old.index] && old.stops.every((h) => h.length && h.every((id) => byId.get(id)?.points.length))) tour = { index: old.index, preview: !!old.preview, sessions: old.sessions ?? [], stops: old.stops.map((h) => h.map((id) => byId.get(id)!)) };
 const saveTour = () => saveState({ tour: tour ? { index: tour.index, stops: tour.stops.map((h) => h.map((o) => o.id)), ...(tour.preview ? { preview: true } : {}), ...(tour.sessions.some((x) => x !== null) ? { sessions: tour.sessions } : {}) } : undefined });
 
-/** Tick or untick. */
-function toggleWanted(id: string) {
+export const isWanted = (id: string) => wanted.has(id);
+/** Tick or untick, also from the encyclopedia. */
+export function toggleWanted(id: string) {
   if (wanted.has(id)) wanted.delete(id); else { wanted.add(id); seen.delete(id); }
   saveWanted();
 }
