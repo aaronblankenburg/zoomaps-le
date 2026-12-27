@@ -230,7 +230,9 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 240_000 }, 
     assert.match(await b.text('ziel'), /Okapi/);
     assert.equal(await sicht(), alt);
     await b.stelleUhr('2026-12-28T09:30:00+01:00');
-    await b.weiter('?morgen');
+    // Die App lief über Nacht im Hintergrund weiter und wird morgens wieder geöffnet.
+    await b.js(`window.gestern = true; Date.now = () => ${Date.parse('2026-12-28T09:30:00+01:00')}; document.querySelector('[data-gruppe^="Toil"]').click(); document.dispatchEvent(new Event('visibilitychange'))`);
+    await b.bis("!window.gestern && !!document.querySelector('#karte canvas')");
     assert.ok(await sichtbar('wohin'));
     assert.deepEqual(await b.js("['tour', 'merkliste', 'stand', 'tag'].filter((k) => k in JSON.parse(localStorage.zoopfad ?? '{}'))"), []);
     await b.klick('zum-ausgang'); await b.klick('zum-ausgang');

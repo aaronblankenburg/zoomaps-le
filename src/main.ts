@@ -342,7 +342,8 @@ let behalteSicht = !!alterStand?.sicht;
 let gemerkt = '', bereit = false;
 /** Räumt das Betriebssystem die App ab, geht es genau hier weiter. Folgt die Karte dem Standort, bleibt der Ausschnitt weg: Er wäre der Standort. */
 function merkeStand() {
-  if (!bereit) return;
+  // Läuft die App über Nacht weiter, darf sie den Stand von gestern nicht als heutigen speichern.
+  if (!bereit || abgelaufen()) return;
   const { start, ziel } = zustand, vonHand = start !== 'gps' ? start : null;
   const etwas = ziel || vonHand || gruppen.size || bewegt || folge || tourPlan() || tourLeiste(null);
   const stand: Stand | undefined = !etwas ? undefined : {
@@ -354,6 +355,9 @@ function merkeStand() {
   gemerkt = neu;
   merke({ stand });
 }
+// Eine verlassene Seite lebt noch kurz weiter und würde sonst den Speicher der neuen überschreiben.
+addEventListener('pagehide', () => { bereit = false; });
+addEventListener('pageshow', (e) => { if (e.persisted) bereit = true; });
 function stelleHer() {
   if (abgelaufen()) merke({});
   bereit = true;
@@ -571,7 +575,7 @@ aktualisiere(false);
 zeigeTermine();
 // Mit der Uhr ändert sich auch, ob eine geplante Tour noch zu schaffen ist.
 setInterval(() => { zeigeTermine(); if (!$('plan').hidden) aktualisiere(false); }, 10_000);
-document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (abgelaufen()) { location.reload(); return; } zeigeTermine(); if (ich) void haltWach(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (abgelaufen()) { bereit = false; location.reload(); return; } zeigeTermine(); if (ich) void haltWach(); });
 // Die Karte ist groß und braucht WebGL. Suche und Strecke funktionieren auch ohne sie.
 import('./karte.ts').then(({ Kartenansicht }) => { 
   karte = new Kartenansicht($('karte'), tippeAufTier, (vonHand, ganz) => { if (vonHand) { bewegt = true; setzeFolge(false); } $('uebersicht').hidden = ganz; merkeStand(); });
