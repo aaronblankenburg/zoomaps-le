@@ -21,7 +21,7 @@
         <div id="top-bar"><button id="now" type="button" aria-haspopup="dialog"><b></b><span></span></button></div>
         <div id="update" role="status" hidden><span>Neue Version verfügbar.</span><button id="update-load" type="button">Jetzt laden</button></div>
         <p id="first-person-hint" role="status" hidden></p>
-        <div id="notice" role="status" hidden><p></p><button id="pick-start" type="button">Start von Hand wählen</button><button id="notice-close" type="button">Schließen</button></div>
+        <div id="notice" role="status" hidden><p></p><button id="pick-start" type="button">Start von Hand wählen</button><button id="notice-close" type="button" class="close" aria-label="Schließen" title="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       </div>
       <div id="groups" role="group" aria-label="Orte einblenden"><button type="button" data-group="Essen und Trinken" aria-pressed="false" title="Essen und Trinken"><i aria-hidden="true">🍴</i><span>Essen und Trinken</span></button><button type="button" data-group="Toiletten (WC)" aria-pressed="false" title="Toiletten (WC)"><i aria-hidden="true">🚻</i><span>Toiletten (WC)</span></button><button type="button" data-group="Spielplätze" aria-pressed="false" title="Spielplätze"><i aria-hidden="true">🛝</i><span>Spielplätze</span></button><button type="button" data-group="Erlebnisse" aria-pressed="false" title="Erlebnisse"><i aria-hidden="true">⭐</i><span>Erlebnisse</span></button><button type="button" data-group="Service" aria-pressed="false" title="Service"><i aria-hidden="true">ℹ️</i><span>Service</span></button></div>
       <div id="map-buttons">
@@ -73,17 +73,18 @@
   </main>
 
   <dialog id="search" aria-labelledby="search-title">
-    <header><h2 id="search-title"></h2><button id="search-close" type="button">Schließen</button></header>
+    <header><h2 id="search-title"></h2><button id="search-close" type="button" class="close" aria-label="Schließen" title="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
     <ul id="hits"></ul>
     <form id="search-form"><input id="search-input" type="search" placeholder="Tier oder Ort suchen" aria-label="Tier oder Ort suchen" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form>
   </dialog>
 
   <dialog id="list" aria-labelledby="list-title">
-    <header><h2 id="list-title" tabindex="-1" autofocus></h2><button id="list-close" type="button">Schließen</button></header>
+    <header><h2 id="list-title" tabindex="-1" autofocus></h2><button id="list-close" type="button" class="close" aria-label="Schließen" title="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
     <div id="list-content"></div>
   </dialog>
 
   <dialog id="info" aria-labelledby="info-titel">
+    <form method="dialog"><button type="submit" class="close" aria-label="Schließen" title="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
     <h2>Anzeige</h2>
     <label><input id="contrast" type="checkbox"> Hoher Kontrast</label>
     <p>Ziel, Tour und Kartenausschnitt merkt sich die App bis zum Ende des Tages, nur auf diesem Gerät.</p>
@@ -98,7 +99,6 @@
     <p>Öffnungszeiten laut <a href="https://www.zoo-leipzig.de/zoobesuch-planen/oeffnungszeiten/" target="_blank" rel="noopener">Website des Zoos</a>, Stand <span id="hours-as-of"></span>.</p>
     <p>Dein Standort bleibt im Browser und wird weder gespeichert noch gesendet. Es gibt kein Tracking und keine Cookies. Merkliste und Einstellungen bleiben auf diesem Gerät. <a href="./privacy.html">Datenschutzerklärung</a></p>
     <p>Kartendaten: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>, <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>. Einzelne Orte sind von Hand gesetzt, teils nach Luftbildern: GeoSN, <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>. Kartendarstellung: <a href="./license-maplibre.txt" target="_blank">MapLibre GL JS</a>. Überschriften: <a href="./license-font.txt" target="_blank">Chelsea Market</a>.</p>
-    <form method="dialog"><button>Schließen</button></form>
   </dialog>
   <noscript>Zoopfad LE braucht JavaScript.</noscript>
   <script type="module" src="/src/main.ts"></script>

@@ -97,12 +97,15 @@ svg .details { fill: currentColor; stroke: none; }
 #legal a { padding: .5rem .6rem; color: var(--muted); }
 
 dialog { border: 0; color: inherit; }
+/* The same cross in the top right corner of every pop-up. */
+#search .close, #list .close, #info .close, #notice .close { flex: none; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: .6rem; background: none; color: inherit; }
+#info form { position: sticky; top: -.7rem; z-index: 1; float: right; margin: -.7rem -.7rem 0 .5rem; } #info .close { background: var(--surface); }
+#notice { position: relative; padding-right: 3.2rem; } #notice .close { position: absolute; top: 0; right: 0; }
 dialog::backdrop { background: #2c1b0d99; }
 #search { position: fixed; inset: var(--top, 0) 0 auto; width: 100%; max-width: 34rem; height: var(--height, 100dvh); max-height: none; margin: 0 auto; padding: 0; background: var(--paper); }
 #search[open] { display: flex; flex-direction: column; }
 #search header { display: flex; justify-content: space-between; align-items: center; padding: calc(.5rem + env(safe-area-inset-top)) .5rem .5rem 1rem; }
 h2 { font: 400 1.45rem/1.2 var(--font); color: var(--accent); }
-#search-close { min-height: 2.75rem; padding: 0 .7rem; border: 0; background: none; text-decoration: underline; text-underline-offset: .2em; }
 #hits { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; border-block: 2px solid var(--ink); background: var(--surface); }
 #hits li + li { border-top: 1px solid #eadcc0; }
 #hits .zone { position: sticky; top: 0; z-index: 1; padding: .45rem 1rem .4rem; background: var(--zone); color: #fff; }
@@ -144,7 +147,6 @@ h3 { font: 400 1.15rem/1.2 var(--font); }
 #list { width: calc(100% - 1rem); max-width: 34rem; max-height: calc(100dvh - 1rem); padding: 0; border: 2px solid var(--ink); border-radius: .8rem; background: var(--surface); }
 #list[open] { display: flex; flex-direction: column; }
 #list header { display: flex; justify-content: space-between; align-items: center; padding: .5rem .5rem .5rem 1rem; border-bottom: 2px solid var(--ink); background: var(--paper); }
-#list-close { min-height: 2.75rem; padding: 0 .7rem; border: 0; background: none; text-decoration: underline; text-underline-offset: .2em; }
 #list-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .2rem 1rem 1rem; }
 #list-content p { margin-top: .7rem; } #list-content a { color: inherit; }
 #list-content h3 { margin-top: 1rem; color: var(--accent); }
