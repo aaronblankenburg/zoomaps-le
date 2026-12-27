@@ -178,4 +178,41 @@ export function finde(graph: Graph, starts: Lage[], ziele: Lage[], o: Optionen =
   };
 }
 
+/** wert: Länge samt Umwegfaktor, danach wird gewählt. meter: tatsächliche Länge. */
+export interface Abstand { wert: number; meter: number }
+/** Wege von einer Lage zu beliebig vielen anderen mit einem einzigen Suchlauf. Gleiches Maß wie finde(). */
+export function wegeAb(graph: Graph, s: Lage, o: Optionen = {}): (z: Lage) => Abstand | null {
+  const vor = (k: Kante) => k.einbahn !== -1, zurueck = (k: Kante) => k.einbahn !== 1;
+  const nachbarn = new Map<string, [Kante, string][]>(), dist = new Map<string, Abstand>(), offen = new Halde();
+  const dazu = (a: string, k: Kante, b: string) => { const l = nachbarn.get(a); if (l) l.push([k, b]); else nachbarn.set(a, [[k, b]]); };
+  for (const k of graph.kanten) if (benutzbar(k, o)) {
+    if (vor(k)) dazu(k.von, k, k.nach);
+    if (zurueck(k)) dazu(k.nach, k, k.von);
+  }
+  const besser = (n: string, von: Abstand, k: Kante, m: number) => {
+    const wert = von.wert + m * faktor(k, o);
+    if (wert < (dist.get(n)?.wert ?? Infinity)) { dist.set(n, { wert, meter: von.meter + m }); offen.rein([wert, n]); }
+  };
+  const null_ = { wert: s.abstand, meter: s.abstand }, geht = benutzbar(s.kante, o);
+  if (geht && vor(s.kante)) besser(s.kante.nach, null_, s.kante, s.kante.laenge - s.m);
+  if (geht && zurueck(s.kante)) besser(s.kante.von, null_, s.kante, s.m);
+  while (!offen.leer) {
+    const [d, n] = offen.raus(), da = dist.get(n)!;
+    if (d <= da.wert) for (const [k, b] of nachbarn.get(n) ?? []) besser(b, da, k, k.laenge);
+  }
+  return (z) => {
+    const k = z.kante, f = faktor(k, o);
+    if (!geht || !benutzbar(k, o)) return null;
+    let best: Abstand | null = null;
+    const nimm = (von: Abstand | undefined, m: number) => {
+      const wert = von ? von.wert + m * f + z.abstand : Infinity;
+      if (von && wert < (best?.wert ?? Infinity)) best = { wert, meter: von.meter + m + z.abstand };
+    };
+    if (vor(k)) nimm(dist.get(k.von), z.m);
+    if (zurueck(k)) nimm(dist.get(k.nach), k.laenge - z.m);
+    if (k === s.kante && (z.m === s.m || (z.m > s.m ? vor(k) : zurueck(k)))) nimm(null_, Math.abs(z.m - s.m));
+    return best;
+  };
+}
+
 export const gehminuten = (meter: number, kmh: number) => Math.max(1, Math.ceil(meter / (kmh * 1000 / 60)));

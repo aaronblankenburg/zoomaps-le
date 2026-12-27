@@ -3,7 +3,7 @@ export const TERMIN_MIN = 15;
 /** Annahme für alle anderen Halte, nur für die Planung mit Terminen. */
 export const HALT_MIN = 10;
 /** So viel früher soll man beim Planen da sein. */
-const PUFFER_MIN = 3;
+export const PUFFER_MIN = 3;
 
 export interface Etappe { an: number; ab: number; termin: number | null; verpasst: boolean }
 

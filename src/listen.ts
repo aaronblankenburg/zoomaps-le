@@ -5,8 +5,8 @@ import { GEHTEMPO_KMH, TOUR_MAX_ZIELE } from './konfig.ts';
 import { gehminuten, type Route } from './lib/route.ts';
 import { lies, merke } from './lib/speicher.ts';
 import { istAlt, minuten, tagesplan, zooMinuten, type Termin } from './lib/termine.ts';
-import { ordne } from './lib/tour.ts';
-import { ablauf, HALT_MIN, mitTerminen, TERMIN_MIN, type Etappe } from './lib/ablauf.ts';
+import { planeTour, type Halt, type Wege } from './lib/tour.ts';
+import { ablauf, HALT_MIN, TERMIN_MIN, type Etappe } from './lib/ablauf.ts';
 import { zeitlage, type Oeffnungszeiten } from './lib/oeffnung.ts';
 import oeffnungJson from '../data/oeffnungszeiten.json';
 import { beschreibe } from './lib/wegtext.ts';
@@ -18,7 +18,8 @@ import { WELTEN, ZEICHEN } from './welten.ts';
 export interface Umfeld {
   /** Weg vom gewählten Start, null ohne Start oder ohne Weg. */
   vomStart(ziel: Ort): Route | null;
-  zwischen(von: Ort, ziel: Ort): Route | null;
+  /** Wege ab dem Start und zwischen allen Sichtpunkten dieser Orte. punkte: deren Nummern je Ort. */
+  netz(orte: Ort[]): { punkte: number[][]; wege: Wege };
   startName(): string | null;
   /** Wählt GPS als Start, wenn noch keiner da ist. */
   brauchtStart(): void;
@@ -187,7 +188,7 @@ function halte(): Ort[][] {
   return [...nachPunkt.values()];
 }
 /** Ab wann die Tour gerechnet wird: jetzt oder ab der nächsten Öffnung. */
-function beginn() {
+export function beginn() {
   const z = zeitlage(oeffnung, jetzt(), 0, 1);
   return { start: z.wann === 'offen' ? zooMinuten(jetzt()) : minuten(z.auf), schluss: minuten(z.zu) };
 }
@@ -199,15 +200,10 @@ const uhrzeit = (min: number) => `${Math.floor(min / 60)}:${String(Math.round(mi
 const terminText = (h: Ort[], min: number) => { const x = termineVon(h).find((y) => minuten(y.zeit) === min); return x ? `${x.zeit} ${x.art.includes('F') ? t('Fütterung') : t('Kommentierung')}` : ''; };
 /** Beste Reihenfolge ab dem jetzigen Start. */
 function reihe(h: Ort[][]): Ort[][] {
-  const m = (r: Route | null) => r?.meter ?? Infinity, jeMin = GEHTEMPO_KMH * 1000 / 60, aus = nachId.get(AUSGANG)!;
-  const hinaus = h.map(([o]) => (planung.ausgang ? Math.min(1e5, m(u.zwischen(o, aus))) : 0));
-  const { start, schluss } = beginn(), zeiten = h.map(zeitenVon);
-  const nachZeit = [...h.keys()].sort((a, b) => (zeiten[a].find((x) => x >= start) ?? 1e4) - (zeiten[b].find((x) => x >= start) ?? 1e4));
-  const planer = mitTerminen(start, schluss, zeiten, hinaus.map((x) => x / jeMin));
-  const folge = ordne(h.map(([o]) => m(u.vomStart(o))), h.map(([a]) => h.map(([b]) => (a === b ? 0 : m(u.zwischen(a, b))))),
-    planung.termine ? (tour, weg) => planer(tour, (a, b) => weg(a, b) / jeMin)
-      : (tour, weg) => tour.reduce((x, z, i) => x + weg(i ? tour[i - 1] : -1, z), 0) + (tour.length ? hinaus[tour.at(-1)!] : 0),
-    planung.termine ? nachZeit : undefined).map((i) => h[i]);
+  const aus = nachId.get(AUSGANG)!, { punkte, wege } = u.netz([...h.map(([o]) => o), aus]);
+  const halt = (x: Ort[], i: number): Halt => ({ punkte: punkte[i], zeiten: planung.termine ? zeitenVon(x) : [], dauer: HALT_MIN });
+  const folge = planeTour(h.map(halt), wege, planung.ausgang ? { ...halt([aus], h.length), dauer: 0 } : null,
+    planung.termine ? { ...beginn(), jeMin: GEHTEMPO_KMH * 1000 / 60 } : undefined).map((i) => h[i]);
   return planung.ausgang ? [...folge, [aus]] : folge;
 }
 function plane() {
@@ -225,6 +221,7 @@ export function ordneNeu() {
 /** Geplante Tour, solange sie noch nicht läuft. */
 export const tourPlan = () => (tour?.vorschau ? {
   halte: tour.halte.map((h) => h[0]),
+  zeiten: tour.halte.map((h) => (planung.termine ? zeitenVon(h) : [])),
   zumAusgang: tour.halte.at(-1)![0].id === AUSGANG,
   /** Uhrzeiten zu den genauen Wegen, in Minuten je Abschnitt. */
   rechne: (wege: number[]) => {
@@ -237,6 +234,9 @@ export const tourPlan = () => (tour?.vorschau ? {
 } : null);
 /** Was nach dem jetzigen Halt noch kommt. */
 export const tourRest = (): Ort[] => (tour && !tour.vorschau ? tour.halte.slice(tour.nr + 1).map((h) => h[0]) : []);
+
+/** Eingeplante Termine, vom jetzigen Halt an. */
+export const tourZeiten = () => tour!.halte.slice(tour!.nr).map((_, i) => { const x = tour!.termine[tour!.nr + i] ?? null; return x === null ? [] : [x]; });
 
 /** Haken in der Vorschau. */
 export const optionen = {

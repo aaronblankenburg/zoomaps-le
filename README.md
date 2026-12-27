@@ -62,6 +62,8 @@ Verschobene Punkte tragen `hand: true`. `npm run sichtpunkte -- --neu` rechnet n
 
 **Tour mit Terminen** (`src/lib/ablauf.ts`): 15 Minuten je Fütterung oder Kommentierung, 10 Minuten für jeden anderen Halt (Annahme), 3 Minuten Puffer vor jedem Termin.
 
+**Blickpunkte einer Tour** (`src/lib/tour.ts`): Hat ein Gehege mehrere Sichtpunkte, zählt der, mit dem die ganze restliche Strecke am kürzesten ist, nicht der nächste. Unterwegs wird das vom jeweiligen Standort aus neu gerechnet. Ein einzelnes Ziel ohne Tour führt weiter zum nächsten Sichtpunkt.
+
 **Zustand:** Start, Ziel, Tour, eingeblendete Orte und Kartenausschnitt gelten für einen Tag (`src/lib/speicher.ts`, `src/lib/tag.ts`), nach Zooschluss Geplantes für den nächsten. Der Standort selbst wird nie gespeichert.
 
 **Ich-Perspektive** (`src/ich.ts`, `src/lib/blick.ts`): Richtung und Neigung kommen aus DeviceOrientation, ohne Kompass aus der Route. Die Gebäudehöhe ist einheitlich, echte Höhen fehlen in den Daten.

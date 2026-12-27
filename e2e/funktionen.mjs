@@ -102,9 +102,9 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 240_000 }, 
 
   await t.test('Tour: „Gesehen, weiter“ startet am Standort, ohne GPS genau an der alten Endmarke', async () => {
     const recht = (setting) => b.sende('Browser.setPermission', { permission: { name: 'geolocation' }, setting, origin: b.herkunft });
-    // Lage einer Marke in der Gesamtansicht, dort sind Schritte vergleichbar.
+    // Lage einer Marke in der Gesamtansicht ab der Kartenmitte. Die Leiste darunter ist je nach Text verschieden hoch.
     const lage = async (m) => {
-      const wo = () => b.js(`(() => { const r = document.querySelector('.marke.${m}').getBoundingClientRect(); return [r.x + r.width / 2, ${m === 'ziel' ? 'r.bottom' : 'r.y + r.height / 2'}]; })()`);
+      const wo = () => b.js(`(() => { const r = document.querySelector('.marke.${m}').getBoundingClientRect(); return [r.x + r.width / 2, ${m === 'ziel' ? 'r.bottom' : 'r.y + r.height / 2'} - document.getElementById('karte').offsetHeight / 2]; })()`);
       // Erst wenn die Gesamtansicht erreicht ist und die Karte steht.
       for (let i = 0, alt = '', ruhig = 0; i < 80 && ruhig < 4; i++) {
         if (!await b.js("document.getElementById('uebersicht').hidden")) await b.klick('uebersicht');
@@ -239,6 +239,26 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 240_000 }, 
     await b.js("localStorage.clear()");
     await b.stelleUhr('2026-12-26T14:05:00+01:00');
     await b.oeffne('?neu=8');
+  });
+
+  await t.test('Tour führt zu dem Blickpunkt, mit dem die ganze Strecke am kürzesten ist', async () => {
+    const meter = async () => Number((await b.text('ergebnis')).match(/(\d+) m\b/)[1]);
+    await b.oeffne('?neu=b1');
+    await b.js('localStorage.clear()');
+    await b.weiter('?neu=b2');
+    // Einzeln geht es zum nächsten Blickpunkt.
+    await b.waehle('start', 'haupteingang');
+    await b.waehle('ziel', 'bonobo');
+    const einzeln = await meter();
+    // Mit der Giraffe danach lohnt sich ein weiter entfernter.
+    await b.klick('tour-auf');
+    for (const id of ['bonobo', 'giraffe']) await b.js(`document.querySelector('#liste-inhalt input[value="${id}"]').click()`);
+    await b.js("document.querySelector('#liste-inhalt .haupt').click()");
+    await b.klick('plan-los');
+    assert.match(await b.text('kompakt'), /1\/2 Bonobo/);
+    assert.ok(await meter() > einzeln + 100, `${await meter()} ${einzeln}`);
+    await b.js('localStorage.clear()');
+    await b.weiter('?neu=b3');
   });
 
   await t.test('Ich-Perspektive: dreht und neigt sich mit dem Handy, ohne Kompass mit der Route', async () => {

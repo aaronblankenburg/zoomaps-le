@@ -4,7 +4,9 @@ import './stil.css';
 import { GEHTEMPO_KMH, GPS_MAX_ABSTAND_M, GPS_MAX_UNGENAU_M, MAX_ABSTAND_M } from './konfig.ts';
 import { graph, halle, karte as daten, NAECHSTE_WC, orte, rollstuhlWc, stand, type Ort } from './daten.ts';
 import { haversine, imRing, type Punkt } from './lib/geo.ts';
-import { aufKante, benutzbar, finde, gehminuten, type Lage, type Route } from './lib/route.ts';
+import { aufKante, benutzbar, finde, gehminuten, wegeAb, type Abstand, type Lage, type Route } from './lib/route.ts';
+import { waehlePunkte, type Wege } from './lib/tour.ts';
+import { HALT_MIN } from './lib/ablauf.ts';
 import { abgelaufen, lies, merke, type Stand } from './lib/speicher.ts';
 import { drehung, kartenneigung, rund } from './lib/blick.ts';
 import { beobachteLage, erlaubeSensoren } from './ich.ts';
@@ -14,7 +16,7 @@ import { zooMinuten } from './lib/termine.ts';
 import type { Kartenansicht, Schild } from './karte.ts';
 import { BILDER } from './bilder.ts';
 import { WELTEN, ZEICHEN } from './welten.ts';
-import { abzeichen, frischeAuf, starteListen, terminLage, termineBei, dauerText, optionen as planOptionen, ordneNeu, planText, tourLeiste, tourPlan, tourRest, tourSchilder, tourZeit, zeigeWegtext } from './listen.ts';
+import { abzeichen, beginn, frischeAuf, starteListen, terminLage, termineBei, dauerText, optionen as planOptionen, ordneNeu, planText, tourLeiste, tourPlan, tourRest, tourSchilder, tourZeit, tourZeiten, zeigeWegtext } from './listen.ts';
 import { starteOffline } from './offline.ts';
 import { englisch, t, uebersetzeSeite } from './sprache.ts';
 
@@ -54,6 +56,29 @@ function lagen(w: Wahl): Kandidat[] {
   });
 }
 
+/** Suchläufe ab festen Sichtpunkten, der Graph ändert sich ja nicht. */
+const abPunkt = new Map<string, ReturnType<typeof wegeAb>>();
+/** Wege ab dem Start und zwischen allen Sichtpunkten der Orte. */
+function netz(von: Wahl, ziele: Ort[]) {
+  const je = ziele.map(lagen), alle = je.flat();
+  let nr = 0;
+  const punkte = je.map((l) => l.map(() => nr++));
+  const zeile = (ab: ReturnType<typeof wegeAb>) => alle.map((k) => ab(k.lage));
+  const start = lagen(von).map((k) => zeile(wegeAb(graph, k.lage, optionen())));
+  const wege: Wege = [alle.map((_, i) => start.reduce<Abstand | null>((x, z) => (z[i] && (!x || z[i]!.wert < x.wert) ? z[i] : x), null))];
+  for (const { lage, ort } of alle) {
+    const k = `${zustand.rollen} ${ort}`;
+    if (!abPunkt.has(k)) abPunkt.set(k, wegeAb(graph, lage, optionen()));
+    wege.push(zeile(abPunkt.get(k)!));
+  }
+  return { punkte, wege, alle };
+}
+/** Legt je Halt den Sichtpunkt fest, mit dem die ganze restliche Strecke am kürzesten ist. */
+function legeFest(von: Wahl, halte: Ort[], zeiten: number[][]): Ort[] {
+  const { punkte, wege, alle } = netz(von, halte);
+  const w = waehlePunkte(halte.map((o, i) => ({ punkte: punkte[i], zeiten: zeiten[i], dauer: o.id === 'ausgang' ? 0 : HALT_MIN })), wege, zeiten.some((z) => z.length) ? { ...beginn(), jeMin: GEHTEMPO_KMH * 1000 / 60 } : undefined);
+  return halte.map((o, i) => { const p = w.punkte[i]; return p === null ? o : { ...o, punkte: [{ punkt: alle[p].ort, geprueft: alle[p].geprueft }] }; });
+}
 const wegZwischen = (a: Wahl, b: Ort) => finde(graph, lagen(a).map((k) => k.lage), lagen(b).map((k) => k.lage), optionen());
 let letzte: { route: Route; ziel: Ort; beginn: Punkt; ende: Ort['punkte'][number] } | null = null;
 
@@ -80,7 +105,7 @@ function gemerkteStrecke() {
   let alt = '', wert: { tour: ReturnType<typeof strecke>; hinaus: ReturnType<typeof strecke> };
   return (von: Wahl, halte: Ort[]) => {
     const orteText = (o: Wahl) => (o === 'gps' ? position?.punkt.map((x) => x.toFixed(4)) : o?.punkte.map((p) => p.punkt));
-    const neu = JSON.stringify([zustand.rollen, orteText(von), halte.map((o) => o.id)]);
+    const neu = JSON.stringify([zustand.rollen, orteText(von), halte.map((o) => [o.id, orteText(o)])]);
     if (neu !== alt) { const tour = strecke(von, halte); wert = { tour, hinaus: strecke(tour.ende, [ausgang]) }; alt = neu; }
     return wert;
   };
@@ -93,7 +118,7 @@ function zeigePlan(plan: NonNullable<ReturnType<typeof tourPlan>>, einpassen: bo
   // Nach dem Neuladen ist noch kein Start gewählt.
   if (!zustand.start) { zustand.start = orte.find((o) => o.id === 'haupteingang')!; vorlaeufig = true; $('start').querySelector('span')!.textContent = zustand.start.name; $('start').classList.remove('leer'); }
   const { start } = zustand, sucht = start === 'gps' && !position;
-  const { tour, hinaus } = planStrecke(start, plan.halte), da = plan.halte.length - tour.fehlt.length - (plan.zumAusgang ? 1 : 0);
+  const { tour, hinaus } = planStrecke(start, legeFest(start, plan.halte, plan.zeiten)), da = plan.halte.length - tour.fehlt.length - (plan.zumAusgang ? 1 : 0);
   planOptionen.zeige();
   $('plan-start').textContent = t('ab {0}', start === 'gps' ? t('Mein Standort') : start.name);
   $('plan-los').onclick = plan.los;
@@ -140,18 +165,20 @@ function aktualisiere(einpassen = true) {
   if (m.firstElementChild!.textContent !== gpsMeldung) m.firstElementChild!.textContent = gpsMeldung;
 
   const aus = $('ergebnis');
-  const von = lagen(start), nach = lagen(ziel);
+  const tour = tourLeiste(ziel);
+  // Auf einer Tour zählt der ganze Rest, nicht der nächste Sichtpunkt. Von jedem Standort aus neu gerechnet.
+  const fest = tour?.da && start ? legeFest(start, [ziel!, ...tourRest()], tourZeiten()) : null;
+  const von = lagen(start), nach = lagen(fest?.[0] ?? ziel);
   const inhalt: HTMLElement[] = [];
   const route = start && ziel ? finde(graph, von.map((k) => k.lage), nach.map((k) => k.lage), optionen()) : null;
 
   const plan = ziel ? null : tourPlan();
   $('plan').hidden = !plan;
   $('kompakt').hidden = !!plan;
-  const tour = tourLeiste(ziel);
   // Unterwegs nur warnen, wenn es selbst ohne Anschauen nicht mehr reicht.
   let zuSpaet = '';
   if (route && tour?.da) {
-    const { tour: rest, hinaus } = restStrecke(letztesZiel(route, nach), tourRest());
+    const { tour: rest, hinaus } = restStrecke(letztesZiel(route, nach), fest!.slice(1));
     const z = tourZeit(gehminuten(route.meter + rest.meter + hinaus.meter, GEHTEMPO_KMH), tourRest().length + 1);
     if (z.offen && !z.schaffbar) zuSpaet = z.zu;
   }
@@ -554,7 +581,7 @@ function tippeAufTier(ids: string[]) {
 }
 
 starteListen({
-  vomStart: (o) => wegZwischen(zustand.start, o), zwischen: wegZwischen,
+  vomStart: (o) => wegZwischen(zustand.start, o), netz: (o) => netz(zustand.start, o),
   startName: () => (zustand.start === 'gps' ? (position ? t('Mein Standort') : null) : zustand.start?.name ?? null),
   brauchtStart: () => { if (!zustand.start) waehle('start', 'gps'); },
   waehleZiel: (o) => waehle('ziel', o),
