@@ -7,6 +7,7 @@ import { kreis, type Position } from './lib/standort.ts';
 import { englisch, t } from './sprache.ts';
 import { BILDER } from './bilder.ts';
 import { ARTEN, WELTEN, ZEICHEN } from './welten.ts';
+import { drehung } from './lib/blick.ts';
 
 // Der Quellenhinweis steht fest im HTML, damit er auch ohne Karte sichtbar bleibt.
 setWorkerUrl(new URL(workerUrl, document.baseURI).href);
@@ -66,6 +67,9 @@ const stil: StyleSpecification = {
     { id: 'weg-rand', type: 'line', source: 'wege', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#a58d6c', 'line-width': breite(3.2, 28) } },
     { id: 'weg', type: 'line', source: 'wege', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fffdf7', 'line-width': breite(2, 23) } },
     { id: 'treppe', type: 'line', source: 'wege', filter: ['get', 'treppe'], paint: { 'line-color': '#6b5538', 'line-width': breite(2, 23), 'line-dasharray': [0.15, 0.15] } },
+    // Nur in der Ich-Perspektive. Echte Höhen gibt es in den Daten nicht, alle Gebäude sind gleich hoch.
+    // Tierhäuser bleiben flach, damit Wege und Tiere darin zu sehen sind.
+    { id: 'gebaeude-hoch', type: 'fill-extrusion', source: 'flaechen', filter: ['all', ['==', ['get', 'art'], 'gebaeude'], ['!', ['has', 'tiere']]], layout: { visibility: 'none' }, paint: { 'fill-extrusion-color': welt('hell', '#cdbda6'), 'fill-extrusion-height': 4, 'fill-extrusion-opacity': 0.75 } },
     // Einrichtungen: nah heran immer, soweit Platz ist. Eingeschaltete Gruppen in jeder Zoomstufe und vollständig.
     ...(['orte-nah', 'orte-an'] as const).map((id) => ({
       id, type: 'symbol' as const, source: 'einrichtungen', minzoom: id === 'orte-nah' ? 17.2 : 0, filter: gruppenfilter(id, new Set()),
@@ -122,7 +126,7 @@ function abzeichen(zeichen: string | HTMLImageElement | undefined, farbe: string
 const KONTRAST: [ebene: string, eigenschaft: string, wert: unknown][] = [
   ['grund', 'background-color', '#bdbdbd'], ['gelaende', 'fill-color', '#e6e6e6'], ['gehege', 'fill-color', '#fff'],
   ['gehege-rand', 'line-color', '#000'], ['gehege-rand', 'line-opacity', 1], ['wasser', 'fill-color', '#9fd0ff'], ['wasser', 'fill-outline-color', '#000'],
-  ['gebaeude', 'fill-color', '#c4c4c4'], ['gebaeude', 'fill-outline-color', '#000'], ['weg-rand', 'line-color', '#000'], ['weg', 'line-color', '#fff'],
+  ['gebaeude', 'fill-color', '#c4c4c4'], ['gebaeude', 'fill-outline-color', '#000'], ['gebaeude-hoch', 'fill-extrusion-color', '#c4c4c4'], ['weg-rand', 'line-color', '#000'], ['weg', 'line-color', '#fff'],
   ['platz', 'fill-outline-color', '#000'], ['treppe', 'line-color', '#000'], ['route', 'line-color', '#0033cc'], ['route-rand', 'line-color', '#000'], ['zubringer', 'line-color', '#0033cc'],
   ...['tiere-punkte', 'tiere-flaechen', 'orte-nah', 'orte-an'].flatMap((e): [string, string, unknown][] => [[e, 'text-color', '#000'], [e, 'text-halo-color', '#fff'], [e, 'text-halo-width', 2.5]]),
 ];
@@ -148,7 +152,7 @@ export class Kartenansicht {
     this.map = new Karte({
       container: behaelter, style: stil, bounds: this.grenzen, fitBoundsOptions: { padding: 12 },
       maxBounds: [[w - 0.006, s - 0.004], [o + 0.006, n + 0.004]], minZoom: 13, maxZoom: 20.5,
-      attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+      maxPitch: 75, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false,
       locale: { 'Map.Title': t('Karte des Zoogeländes') },
     });
     this.map.touchZoomRotate.disableRotation();
@@ -161,7 +165,8 @@ export class Kartenansicht {
     // Ganz zu sehen ist der Zoo, solange die Ansicht nicht näher ist als beim Einpassen.
     const ganz = () => this.map.getZoom() <= (this.map.cameraForBounds(this.grenzen, { padding: 12 })?.zoom ?? 0) + 0.3;
     this.map.on('dragstart', () => beiBewegung(true, ganz()));
-    this.map.on('moveend', () => beiBewegung(false, ganz()));
+    this.map.on('moveend', () => { if (!this.ich) beiBewegung(false, ganz()); });
+    for (const [e, an] of [['touchstart', true], ['touchend', false], ['touchcancel', false]] as const) this.map.getCanvasContainer().addEventListener(e, () => { this.finger = an; }, { passive: true });
     const ebenen = ['tiere-punkte', 'tiere-flaechen', 'orte-an', 'orte-nah'];
     this.map.on('click', ebenen, (e) => {
       // Je nach MapLibre-Version kommen Listen als Array oder als JSON-Text zurück.
@@ -229,15 +234,71 @@ export class Kartenansicht {
     void this.setze('genauigkeit', p ? { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [kreis(p.punkt, p.genauigkeit)] } } : leer);
     this.setzeMarke(this.marken.ich, p?.punkt ?? null);
   }
+  // ---------- Ich-Perspektive ----------
+  private ich: { punkt: Punkt; richtung: number; neigung: number; zoom: number | null } | null = null;
+  private finger = false;
+  get istIch() { return !!this.ich; }
+  /** Blick aus Augenhöhe: Die Karte dreht und neigt sich mit, Tiere und Orte stehen aufrecht darin. */
+  async starteIch(punkt: Punkt, richtung: number) {
+    await this.bereit;
+    const { map } = this;
+    map.stop();
+    map.dragPan.disable();
+    this.ich = { punkt, richtung, neigung: 60, zoom: 19.3 };
+    this.stelleEbenen(true);
+    map.setSky({ 'sky-color': '#a9d3ea', 'horizon-color': '#f7ecd2', 'fog-color': '#f7ecd2', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.85 });
+    requestAnimationFrame(this.schwenke);
+  }
+  richte(neu: { punkt?: Punkt; richtung?: number; neigung?: number }) { if (this.ich) Object.assign(this.ich, neu); }
+  beendeIch() {
+    if (!this.ich) return;
+    this.ich = null;
+    delete this.map.getContainer().dataset.blick;
+    const { map } = this;
+    map.dragPan.enable();
+    this.stelleEbenen(false);
+    map.jumpTo({ pitch: 0, bearing: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 }, zoom: Math.min(map.getZoom(), 18) });
+  }
+  private stelleEbenen(ich: boolean) {
+    const { map } = this;
+    map.setLayoutProperty('gebaeude-hoch', 'visibility', ich ? 'visible' : 'none');
+    for (const [id, breit] of [['route-rand', 20], ['route', 14], ['route-punkte', 4.5]] as const) map.setPaintProperty(id, 'line-width', ich ? breit : (stil.layers.find((l) => l.id === id)!.paint as Record<string, never>)['line-width']);
+    for (const id of ['tiere-punkte', 'tiere-flaechen', 'orte-an']) {
+      const normal = stil.layers.find((l) => l.id === id)!.layout as Record<string, unknown>;
+      map.setLayoutProperty(id, 'icon-allow-overlap', (ich || normal['icon-allow-overlap']) as never);
+      map.setLayoutProperty(id, 'icon-size', (ich ? 1.35 : normal['icon-size']) as never);
+    }
+  }
+  /** Gleitet Bild für Bild zur gemeldeten Lage, sonst zittert die Karte mit den Sensoren. */
+  private schwenke = () => {
+    const { ich, map } = this;
+    if (!ich) return;
+    requestAnimationFrame(this.schwenke);
+    if (this.finger) { ich.zoom = null; return; }
+    const m = map.getCenter(), [dr, dn] = [drehung(map.getBearing(), ich.richtung), ich.neigung - map.getPitch()];
+    const [dx, dy] = [ich.punkt[0] - m.lng, ich.punkt[1] - m.lat], dz = ich.zoom === null ? 0 : ich.zoom - map.getZoom();
+    if (Math.abs(dr) < 0.3 && Math.abs(dn) < 0.3 && Math.hypot(dx, dy) < 5e-7 && Math.abs(dz) < 0.01) { ich.zoom = null; if (map.getPadding().top) return; }
+    const f = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0.14;
+    map.getContainer().dataset.blick = `${Math.round(map.getBearing())},${Math.round(map.getPitch())}`;
+    map.jumpTo({ center: [m.lng + dx * f, m.lat + dy * f], bearing: map.getBearing() + dr * f, pitch: map.getPitch() + dn * f, zoom: map.getZoom() + dz * f,
+      // Der eigene Standort liegt im unteren Drittel, davor ist Platz für den Weg.
+      padding: { top: map.getContainer().clientHeight * 0.4, bottom: 0, left: 0, right: 0 } });
+  };
+
+  sicht(): [number, number, number] { const { lng, lat } = this.map.getCenter(); return [Number(lng.toFixed(6)), Number(lat.toFixed(6)), Number(this.map.getZoom().toFixed(2))]; }
+  setzeSicht([lng, lat, zoom]: [number, number, number]) { this.map.jumpTo({ center: [lng, lat], zoom }); }
+
   /** Holt einen Punkt in die Mitte. Näher heran nur, wenn die Ansicht noch weit weg ist. */
   zentriere(p: Punkt, heran: boolean) {
+    if (this.ich) return;
     const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.map.easeTo({ center: p, zoom: heran ? Math.max(this.map.getZoom(), 17.5) : this.map.getZoom(), animate: !ruhig, duration: 600 });
   }
   passeEin(punkte: Punkt[]) {
+    if (this.ich) return;
     const b = punkte.length ? punkte.reduce((x, p) => x.extend(p), new LngLatBounds()) : this.grenzen;
     const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Erst nach dem Layout: das Bedienfeld kann gerade seine Höhe geändert haben.
-    requestAnimationFrame(() => { this.map.resize(); this.map.fitBounds(b, { padding: punkte.length ? { top: 110, bottom: 40, left: 40, right: 75 } : 12, maxZoom: 18.5, animate: !ruhig, duration: 600 }); });
+    requestAnimationFrame(() => { if (this.ich) return; this.map.resize(); this.map.fitBounds(b, { padding: punkte.length ? { top: 110, bottom: 40, left: 40, right: 75 } : 12, maxZoom: 18.5, animate: !ruhig, duration: 600 }); });
   }
 }

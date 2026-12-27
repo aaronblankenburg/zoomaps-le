@@ -60,6 +60,12 @@ Verschobene Punkte tragen `hand: true`. `npm run sichtpunkte -- --neu` rechnet n
 
 **Öffnungszeiten** stehen in `data/oeffnungszeiten.json`, Tage als `MM-TT`; `ausnahmen` gehen vor. Daran misst die Tourvorschau, ob Gehzeit und Weg zum Ausgang noch passen (`src/lib/oeffnung.ts`). Einmal im Jahr mit der Website des Zoos abgleichen und `stand` ändern.
 
+**Tour mit Terminen** (`src/lib/ablauf.ts`): 15 Minuten je Fütterung oder Kommentierung, 10 Minuten für jeden anderen Halt (Annahme), 3 Minuten Puffer vor jedem Termin.
+
+**Zustand:** Start, Ziel, Tour, eingeblendete Orte und Kartenausschnitt gelten für einen Tag (`src/lib/speicher.ts`, `src/lib/tag.ts`), nach Zooschluss Geplantes für den nächsten. Der Standort selbst wird nie gespeichert.
+
+**Ich-Perspektive** (`src/ich.ts`, `src/lib/blick.ts`): Richtung und Neigung kommen aus DeviceOrientation, ohne Kompass aus der Route. Die Gebäudehöhe ist einheitlich, echte Höhen fehlen in den Daten.
+
 **Englisch:** Neue Namen, Hinweise und Texte brauchen einen Eintrag in `src/englisch.ts`. `npm test` nennt fehlende.
 
 **Rollstuhl & Kinderwagen:** `belag` im Graphen kommt aus OSM (`fest`, `kies`, `rau`, `ungeeignet`, `unbekannt`). Treppen und ungeeignete Wege sind ausgeschlossen, rauer Belag zählt vierfach, Kies und unbekannter Belag 1,3-fach (`src/lib/route.ts`).

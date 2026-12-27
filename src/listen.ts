@@ -6,6 +6,7 @@ import { gehminuten, type Route } from './lib/route.ts';
 import { lies, merke } from './lib/speicher.ts';
 import { istAlt, minuten, tagesplan, zooMinuten, type Termin } from './lib/termine.ts';
 import { ordne } from './lib/tour.ts';
+import { ablauf, HALT_MIN, mitTerminen, TERMIN_MIN, type Etappe } from './lib/ablauf.ts';
 import { zeitlage, type Oeffnungszeiten } from './lib/oeffnung.ts';
 import oeffnungJson from '../data/oeffnungszeiten.json';
 import { beschreibe } from './lib/wegtext.ts';
@@ -162,47 +163,98 @@ export function zeigeNaehe() {
 }
 
 // ---------- Meine Tour ----------
+const oeffnung = oeffnungJson as Oeffnungszeiten;
 const gemerkt = new Set((lies().merkliste ?? []).filter((id) => nachId.get(id)?.punkte.length));
 /** vorschau: geplant, aber noch nicht losgegangen. */
-let tour: { halte: Ort[][]; nr: number; vorschau: boolean } | null = null;
+let tour: { halte: Ort[][]; nr: number; vorschau: boolean; termine: (number | null)[] } | null = null;
+let etappen: Etappe[] = [];
+const AUSGANG = 'ausgang';
+const planung = { termine: false, ausgang: true, ...lies().planung };
 // Handys verwerfen Seiten im Hintergrund. Die Tour soll das überstehen.
 const alt = lies().tour;
-if (alt?.halte?.[alt.nr] && alt.halte.every((h) => h.length && h.every((id) => nachId.get(id)?.punkte.length))) tour = { nr: alt.nr, vorschau: !!alt.vorschau, halte: alt.halte.map((h) => h.map((id) => nachId.get(id)!)) };
-const sichere = () => merke({ tour: tour ? { nr: tour.nr, halte: tour.halte.map((h) => h.map((o) => o.id)), ...(tour.vorschau ? { vorschau: true } : {}) } : undefined });
+if (alt?.halte?.[alt.nr] && alt.halte.every((h) => h.length && h.every((id) => nachId.get(id)?.punkte.length))) tour = { nr: alt.nr, vorschau: !!alt.vorschau, termine: alt.termine ?? [], halte: alt.halte.map((h) => h.map((id) => nachId.get(id)!)) };
+const sichere = () => merke({ tour: tour ? { nr: tour.nr, halte: tour.halte.map((h) => h.map((o) => o.id)), ...(tour.vorschau ? { vorschau: true } : {}), ...(tour.termine.some((x) => x !== null) ? { termine: tour.termine } : {}) } : undefined });
 
 /** Orte mit denselben Sichtpunkten, etwa zwei Tiere in einem Gehege, sind ein einziger Halt. */
 function halte(): Ort[][] {
   const nachPunkt = new Map<string, Ort[]>();
-  for (const id of gemerkt) { const o = nachId.get(id)!, k = JSON.stringify(o.punkte); nachPunkt.set(k, [...(nachPunkt.get(k) ?? []), o]); }
+  for (const id of gemerkt) {
+    // Manche Termine finden woanders statt als am Gehege, etwa an der Felsentribüne. Dann führt die Tour dorthin.
+    const o = nachId.get(id)!, statt = planung.termine ? termine.find((x) => x.tier === id && minuten(x.zeit) >= beginn().start) : undefined;
+    const da = statt ? [nachId.get(statt.ziel)!, o] : [o], k = JSON.stringify(da[0].punkte);
+    nachPunkt.set(k, [...new Set([...(nachPunkt.get(k) ?? []), ...da])]);
+  }
   return [...nachPunkt.values()];
 }
+/** Ab wann die Tour gerechnet wird: jetzt oder ab der nächsten Öffnung. */
+function beginn() {
+  const z = zeitlage(oeffnung, jetzt(), 0, 1);
+  return { start: z.wann === 'offen' ? zooMinuten(jetzt()) : minuten(z.auf), schluss: minuten(z.zu) };
+}
+const termineVon = (h: Ort[]) => termine.filter((x) => h.some((o) => o.id === x.ziel));
+const zeitenVon = (h: Ort[]) => termineVon(h).map((x) => minuten(x.zeit)).sort((a, b) => a - b);
+/** Gibt es für die angekreuzten Tiere heute noch etwas einzuplanen? */
+const hatTermine = () => { const { start } = beginn(); return termine.some((x) => minuten(x.zeit) >= start && (gemerkt.has(x.ziel) || (x.tier && gemerkt.has(x.tier)))); };
+const uhrzeit = (min: number) => `${Math.floor(min / 60)}:${String(Math.round(min) % 60).padStart(2, '0')}`;
+const terminText = (h: Ort[], min: number) => { const x = termineVon(h).find((y) => minuten(y.zeit) === min); return x ? `${x.zeit} ${x.art.includes('F') ? t('Fütterung') : t('Kommentierung')}` : ''; };
 /** Beste Reihenfolge ab dem jetzigen Start. */
 function reihe(h: Ort[][]): Ort[][] {
-  const m = (r: Route | null) => r?.meter ?? Infinity;
-  return ordne(h.map(([o]) => m(u.vomStart(o))), h.map(([a]) => h.map(([b]) => (a === b ? 0 : m(u.zwischen(a, b)))))).map((i) => h[i]);
+  const m = (r: Route | null) => r?.meter ?? Infinity, jeMin = GEHTEMPO_KMH * 1000 / 60, aus = nachId.get(AUSGANG)!;
+  const hinaus = h.map(([o]) => (planung.ausgang ? Math.min(1e5, m(u.zwischen(o, aus))) : 0));
+  const { start, schluss } = beginn(), zeiten = h.map(zeitenVon);
+  const nachZeit = [...h.keys()].sort((a, b) => (zeiten[a].find((x) => x >= start) ?? 1e4) - (zeiten[b].find((x) => x >= start) ?? 1e4));
+  const planer = mitTerminen(start, schluss, zeiten, hinaus.map((x) => x / jeMin));
+  const folge = ordne(h.map(([o]) => m(u.vomStart(o))), h.map(([a]) => h.map(([b]) => (a === b ? 0 : m(u.zwischen(a, b))))),
+    planung.termine ? (tour, weg) => planer(tour, (a, b) => weg(a, b) / jeMin)
+      : (tour, weg) => tour.reduce((x, z, i) => x + weg(i ? tour[i - 1] : -1, z), 0) + (tour.length ? hinaus[tour.at(-1)!] : 0),
+    planung.termine ? nachZeit : undefined).map((i) => h[i]);
+  return planung.ausgang ? [...folge, [aus]] : folge;
 }
 function plane() {
   const start = u.startName() ? null : nachId.get('haupteingang')!;
   if (start) u.startetBei(start);
-  tour = { halte: reihe(halte()), nr: 0, vorschau: true };
+  tour = { halte: reihe(halte()), nr: 0, vorschau: true, termine: [] };
   sichere();
   dialog.close();
   u.zeigePlan();
 }
 /** Vor dem Losgehen: neuer Start, neue Reihenfolge. */
 export function ordneNeu() {
-  if (tour?.vorschau) { tour.halte = reihe(tour.halte); sichere(); }
+  if (tour?.vorschau && gemerkt.size) { tour.halte = reihe(halte()); tour.termine = []; sichere(); }
 }
 /** Geplante Tour, solange sie noch nicht läuft. */
 export const tourPlan = () => (tour?.vorschau ? {
   halte: tour.halte.map((h) => h[0]),
+  zumAusgang: tour.halte.at(-1)![0].id === AUSGANG,
+  /** Uhrzeiten zu den genauen Wegen, in Minuten je Abschnitt. */
+  rechne: (wege: number[]) => {
+    const { start } = beginn();
+    etappen = ablauf(start, wege, tour!.halte.map((h) => (planung.termine ? zeitenVon(h) : [])), tour!.halte.map((h) => (h[0].id === AUSGANG ? 0 : HALT_MIN)));
+    tour!.termine = etappen.map((e) => e.termin);
+  },
   los: () => { tour!.vorschau = false; sichere(); u.waehleZiel(tour!.halte[0][0]); },
   schliesse: () => { tour = null; sichere(); u.aktualisiere(); },
 } : null);
 /** Was nach dem jetzigen Halt noch kommt. */
 export const tourRest = (): Ort[] => (tour && !tour.vorschau ? tour.halte.slice(tour.nr + 1).map((h) => h[0]) : []);
 
-const oeffnung = oeffnungJson as Oeffnungszeiten;
+/** Haken in der Vorschau. */
+export const optionen = {
+  zeige() { $('mit-terminen').parentElement!.hidden = !hatTermine(); $<HTMLInputElement>('mit-terminen').checked = planung.termine; $<HTMLInputElement>('zum-ausgang').checked = planung.ausgang; },
+  mitTerminen: () => planung.termine && hatTermine(),
+};
+/** Fahrplan mit Terminen: was wann drankommt, was nicht klappt und ob es bis zur Schließung reicht. */
+export function planText(hinaus: number): { text: string; warnt: boolean }[] {
+  const h = tour!.halte, { start, schluss } = beginn(), z = zeitlage(oeffnung, jetzt(), 0, 1), ende = (etappen.at(-1)?.ab ?? start) + hinaus;
+  const da = etappen.flatMap((e, i) => (e.termin === null ? [] : [`${uhrzeit(e.termin)} ${haltName([h[i][0]])}`])), weg = etappen.flatMap((e, i) => (e.verpasst ? [haltName([h[i][0]])] : []));
+  const warten = etappen.reduce((x, e) => x + (e.termin === null ? 0 : e.termin - e.an), 0);
+  return [
+    ...(da.length ? [{ text: t('Termine: {0}.', da.join(', ')), warnt: false }] : []),
+    ...(weg.length ? [{ text: t('Termin nicht zu schaffen: {0}.', weg.join(', ')), warnt: true }] : []),
+    { text: [z.wann === 'offen' ? '' : t(z.wann === 'heute' ? 'Ab Öffnung um {0} Uhr.' : 'Für morgen ab {0} Uhr.', uhr(z.auf)), t('Fertig gegen {0}, der Zoo schließt um {1} Uhr.', uhrzeit(ende), uhr(z.zu)),
+      warten >= 10 ? t('Dazwischen bleiben {0} frei.', dauerText(Math.floor(warten / 5) * 5)) : ''].filter(Boolean).join(' '), warnt: ende > schluss },
+  ];
+}
 export const dauerText = (min: number) => (min < 60 ? t('{0} Min.', min) : t('{0} Std. {1} Min.', Math.floor(min / 60), min % 60));
 const uhr = (z: string) => z.replace(/^0|:00$/g, '');
 /** Passt die Gehzeit samt Weg zum Ausgang noch in die Öffnungszeit? */
@@ -221,13 +273,14 @@ const haltName = (h: Ort[]) => h.map((o) => o.name).join(', ');
 function tourInhalt(): Node[] {
   const aus: Node[] = [];
   if (tour) {
-    const l = tour.halte.map((h, i) => { const li = zeile(h[0], `${i + 1}. ${haltName(h)}`, i < tour!.nr ? t('gesehen') : i === tour!.nr && !tour!.vorschau ? t('nächstes Ziel') : '', () => { tour!.nr = i; tour!.vorschau = false; sichere(); geheZu(h[0]); }); if (i < tour!.nr) li.className = 'vorbei'; return li; });
+    const l = tour.halte.map((h, i) => { const li = zeile(h[0], `${i + 1}. ${haltName(h)}`, [i < tour!.nr ? t('gesehen') : i === tour!.nr && !tour!.vorschau ? t('nächstes Ziel') : '', planung.termine && tour!.vorschau && etappen[i] ? t('gegen {0}', uhrzeit(etappen[i].an)) : '', tour!.termine[i] ? terminText(h, tour!.termine[i]!) : ''].filter(Boolean).join(' · '), () => { tour!.nr = i; tour!.vorschau = false; sichere(); geheZu(h[0]); }); if (i < tour!.nr) li.className = 'vorbei'; return li; });
     aus.push(...abschnitt(t('Deine Reihenfolge'), l));
   }
   const zahl = halte().length, los = el('button', 'haupt', t(tour ? 'Tour neu planen' : 'Tour planen'), zahl ? ` (${zahl})` : '') as HTMLButtonElement;
   los.type = 'button';
   los.disabled = !zahl || zahl > TOUR_MAX_ZIELE;
   los.onclick = plane;
+  if (planung.termine) aus.push(absatz(t('Mit Terminen rechnet die App {0} Min. je Fütterung oder Kommentierung und {1} Min. für jeden anderen Halt.', TERMIN_MIN, HALT_MIN)));
   aus.push(absatz(t('Kreuze an, was du sehen möchtest. Die App sucht eine Reihenfolge mit wenig Laufweg, ab deinem Start oder ab dem Haupteingang.')));
   // Klebt am unteren Rand der Liste und ist so an jeder Stelle erreichbar.
   const leiste = el('div', 'fussleiste', ...(zahl > TOUR_MAX_ZIELE ? [el('p', 'achtung', t('Höchstens {0} Ziele auf einmal.', TOUR_MAX_ZIELE))] : []), los);
@@ -244,7 +297,8 @@ function tourInhalt(): Node[] {
       k.toggleAttribute('checked', gemerkt.has(o.id));
       k.value = o.id;
       k.onchange = () => { if (k.checked) gemerkt.add(o.id); else gemerkt.delete(o.id); merke({ merkliste: [...gemerkt] }); frischeAuf(); };
-      return el('li', '', el('label', 'zeile', k, abzeichen(o), el('span', '', o.name)));
+      const zeiten = termine.filter((x) => x.ziel === o.id || x.tier === o.id).map((x) => x.zeit);
+      return el('li', '', el('label', 'zeile', k, abzeichen(o), el('span', '', o.name, ...(zeiten.length ? [el('small', '', t('Fütterung oder Kommentierung: {0}', zeiten.join(', ')))] : []))));
     });
     aus.push(...abschnitt(t(bereich), l));
   }
@@ -254,14 +308,15 @@ function tourInhalt(): Node[] {
 export const zeigeTour = () => zeige(t('Meine Tour'), tourInhalt);
 
 /** Leiste im Bedienfeld während einer Tour. */
-export function tourLeiste(ziel: Ort | null): { bild: Node; text: string; kurz: string; da: boolean; knopf: string; weiter: () => void } | null {
+export function tourLeiste(ziel: Ort | null): { bild: Node; text: string; kurz: string; da: boolean; termin: number | null; knopf: string; weiter: () => void } | null {
   if (!tour) return null;
-  if (tour.vorschau) return ziel ? { bild: abzeichen(ziel), da: false, kurz: '', text: t('Deine Tour ist geplant.'), knopf: t('Zurück zur Tour'), weiter: () => u.zeigePlan() } : null;
+  if (tour.vorschau) return ziel ? { bild: abzeichen(ziel), da: false, termin: null, kurz: '', text: t('Deine Tour ist geplant.'), knopf: t('Zurück zur Tour'), weiter: () => u.zeigePlan() } : null;
   const { halte: h, nr } = tour, da = h[nr].some((o) => o.id === ziel?.id), letzter = nr === h.length - 1;
+  const hinaus = h[nr][0].id === AUSGANG, zahl = h.length - (h.at(-1)![0].id === AUSGANG ? 1 : 0), termin = tour.termine[nr] ?? null, wann = termin === null ? '' : terminText(h[nr], termin);
   return {
-    bild: abzeichen(h[nr][0]),
-    da, kurz: `${nr + 1}/${h.length} ${haltName(h[nr])}`,
-    text: t('Ziel {0} von {1}: {2}', nr + 1, h.length, haltName(h[nr])),
+    bild: abzeichen(h[nr][0]), termin,
+    da, kurz: hinaus ? t('Zum Ausgang') : [wann, `${nr + 1}/${zahl} ${haltName(h[nr])}`].filter(Boolean).join(' · '),
+    text: hinaus ? t('Zum Ausgang') : [t('Ziel {0} von {1}: {2}', nr + 1, zahl, haltName(h[nr])), wann].filter(Boolean).join(' · '),
     knopf: t(!da ? 'Zurück zur Tour' : letzter ? 'Tour beenden' : 'Gesehen, weiter'),
     weiter: () => {
       if (!da) { u.waehleZiel(h[nr][0]); return; }
@@ -274,7 +329,7 @@ export function tourLeiste(ziel: Ort | null): { bild: Node; text: string; kurz: 
   };
 }
 export const tourSchilder = (): Schild[] => (tour?.halte ?? []).map((h, i) => ({
-  ort: h[0].id, klasse: i < tour!.nr ? 'halt gesehen' : 'halt', zeichen: h[0].zeichen ?? ZEICHEN[h[0].id], bild: BILDER[h[0].id], text: String(i + 1), ansage: t('Halt {0}: {1}', i + 1, haltName(h)),
+  ort: h[0].id, klasse: i < tour!.nr ? 'halt gesehen' : 'halt', zeichen: h[0].zeichen ?? ZEICHEN[h[0].id], bild: BILDER[h[0].id], text: h[0].id === AUSGANG ? '' : String(i + 1), ansage: t('Halt {0}: {1}', i + 1, haltName(h)),
   klick: () => { if (!tour!.vorschau) { tour!.nr = i; sichere(); } u.waehleZiel(h[0]); },
 }));
 
@@ -301,6 +356,12 @@ export function starteListen(umfeld: Umfeld) {
   $('jetzt').addEventListener('click', zeigeHeute);
   $('naehe-auf').addEventListener('click', zeigeNaehe);
   $('tour-auf').addEventListener('click', zeigeTour);
+  for (const [id, was] of [['mit-terminen', 'termine'], ['zum-ausgang', 'ausgang']] as const) $<HTMLInputElement>(id).addEventListener('change', (e) => {
+    planung[was] = (e.target as HTMLInputElement).checked;
+    merke({ planung });
+    ordneNeu();
+    u.zeigePlan();
+  });
   $('plan-aendern').addEventListener('click', zeigeTour);
   $('zeiten-stand').textContent = oeffnung.stand.split('-').reverse().join('.');
   $('tour-kurz').addEventListener('click', zeigeTour);

@@ -97,6 +97,14 @@ export async function starte(fremd) {
     const sprache = (l) => sende('Page.addScriptToEvaluateOnNewDocument', { source: `Object.defineProperty(navigator, 'language', { get: () => '${l}' });` });
     await sprache('de-DE');
 
+    // Jeder Test beginnt ohne Start, Ziel und Ausschnitt vom vorigen. Mit weiter() bleibt alles wie nach einem Neustart der App.
+    const ohneStand = "try { const g = JSON.parse(localStorage.getItem('zoopfad')); if (g?.stand) { delete g.stand; if (Object.keys(g).some((k) => k !== 'tag')) localStorage.setItem('zoopfad', JSON.stringify(g)); else localStorage.removeItem('zoopfad'); } } catch {}";
+    const lade = async (zusatz, frisch) => {
+      const { identifier } = frisch ? await sende('Page.addScriptToEvaluateOnNewDocument', { source: ohneStand }) : {};
+      await sende('Page.navigate', { url: url + zusatz });
+      await bis("location.pathname !== 'blank' && !!document.querySelector('#karte canvas')");
+      if (identifier) await sende('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    };
     const text = (id) => js(`document.getElementById('${id}').innerText`);
     const klick = (id) => js(`document.getElementById('${id}').click()`);
     const tippe = async (x, y) => {
@@ -126,10 +134,8 @@ export async function starte(fremd) {
     };
     return {
       stelleUhr, sprache, ort, ziehe, tippe, url, herkunft, sende, js, bis, text, klick, beende,
-      oeffne: async (zusatz = '') => {
-        await sende('Page.navigate', { url: url + zusatz });
-        await bis("location.pathname !== 'blank' && !!document.querySelector('#karte canvas')");
-      },
+      oeffne: (zusatz = '') => lade(zusatz, true),
+      weiter: (zusatz = '') => lade(zusatz, false),
       waehle: async (seite, eingabe) => {
         await klick(seite);
         await sende('Input.insertText', { text: eingabe });

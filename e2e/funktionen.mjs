@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { starte } from './browser.mjs';
 
-test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 150_000 }, async (t) => {
+test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 240_000 }, async (t) => {
   const b = await starte();
   t.after(b.beende);
   const liste = () => b.text('liste-inhalt');
@@ -61,8 +61,8 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 150_000 }, 
     await b.js("document.querySelector('#liste-inhalt .haupt').click()");
     // Vorschau um 14:05: ganze Strecke, Gehzeit, Länge und Schließzeit am 26. Dezember.
     assert.ok(await sichtbar('plan') && !await sichtbar('kompakt'));
-    assert.match(await b.text('plan-text'), /^\d+ Min\. · (\d,\d km|\d+ m)\s+Nur Gehzeit, dazu \d+ Min\. zum Ausgang[^]*schließt heute um 17 Uhr\. Zum Anschauen bleiben etwa \d Std\./);
-    assert.equal((await schilder('halt')).length, 4);
+    assert.match(await b.text('plan-text'), /^\d+ Min\. · (\d,\d km|\d+ m)\s+Nur Gehzeit, bis zum Ausgang[^]*schließt heute um 17 Uhr\. Zum Anschauen bleiben etwa \d Std\./);
+    assert.equal((await schilder('halt')).length, 5);
     assert.ok(await b.js("!!document.querySelector('.marke.start') && !document.querySelector('.marke.ziel')"));
     assert.ok(await b.js("document.getElementById('plan-start').getBoundingClientRect().right < innerWidth - 5"));
     // Auch die Vorschau lässt der Karte Platz, und Terminschilder verdecken die Strecke nicht.
@@ -82,7 +82,7 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 150_000 }, 
     assert.match(await b.text('kompakt'), /1\/4[^]*Gesehen, weiter/);
     assert.match(await b.text('tour'), /Ziel 1 von 4/);
     assert.ok(await b.js("!!document.querySelector('#tour .abzeichen')"));
-    assert.equal((await schilder('halt')).length, 4);
+    assert.equal((await schilder('halt')).length, 5);
     await b.klick('los');
     assert.match(await b.text('tour'), /Ziel 2 von 4/);
     await b.oeffne('?neu=1');
@@ -90,11 +90,13 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 150_000 }, 
     await b.klick('tour-weiter');
     await b.klick('tour-weiter');
     await b.klick('tour-weiter');
-    assert.match(await b.text('tour'), /Ziel 4 von 4[^]*Tour beenden/);
+    assert.match(await b.text('tour'), /Ziel 4 von 4[^]*Gesehen, weiter/);
+    await b.klick('tour-weiter');
+    assert.match(await b.text('tour'), /Zum Ausgang\s*Tour beenden/);
     await b.klick('tour-auf');
     await b.js("document.querySelector('#liste-inhalt .neben').click()");
     await b.klick('liste-zu');
-    assert.equal(await b.js('localStorage.length'), 0);
+    assert.deepEqual(await b.js("['tour', 'merkliste'].filter((k) => k in JSON.parse(localStorage.zoopfad ?? '{}'))"), []);
     assert.ok(await b.js("document.getElementById('tour').hidden"));
   });
 
@@ -102,9 +104,16 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 150_000 }, 
     const recht = (setting) => b.sende('Browser.setPermission', { permission: { name: 'geolocation' }, setting, origin: b.herkunft });
     // Lage einer Marke in der Gesamtansicht, dort sind Schritte vergleichbar.
     const lage = async (m) => {
-      await b.js("document.getElementById('uebersicht').click()");
-      await new Promise((ok) => setTimeout(ok, 900));
-      return b.js(`(() => { const r = document.querySelector('.marke.${m}').getBoundingClientRect(); return [r.x + r.width / 2, ${m === 'ziel' ? 'r.bottom' : 'r.y + r.height / 2'}]; })()`);
+      const wo = () => b.js(`(() => { const r = document.querySelector('.marke.${m}').getBoundingClientRect(); return [r.x + r.width / 2, ${m === 'ziel' ? 'r.bottom' : 'r.y + r.height / 2'}]; })()`);
+      // Erst wenn die Gesamtansicht erreicht ist und die Karte steht.
+      for (let i = 0, alt = '', ruhig = 0; i < 80 && ruhig < 4; i++) {
+        if (!await b.js("document.getElementById('uebersicht').hidden")) await b.klick('uebersicht');
+        await new Promise((ok) => setTimeout(ok, 150));
+        const neu = `${await wo()}`;
+        ruhig = neu === alt && await b.js("document.getElementById('uebersicht').hidden") ? ruhig + 1 : 0;
+        alt = neu;
+      }
+      return wo();
     };
     await recht('denied');
     await b.oeffne('?neu=4');
@@ -174,6 +183,92 @@ test('Termine, Nähe, Tour, Wegtext, Kontrast, Englisch', { timeout: 150_000 }, 
     await b.klick('liste-zu');
     await b.stelleUhr('2026-12-26T14:05:00+01:00');
     await b.oeffne('?neu=7');
+  });
+
+  await t.test('Tour mit Terminen und Ausgang', async () => {
+    await b.stelleUhr('2026-12-27T10:20:00+01:00');
+    await b.oeffne('?neu=t');
+    await b.klick('tour-auf');
+    assert.match(await b.js("document.querySelector('input[value=riesenotter]').closest('label').innerText"), /Fütterung oder Kommentierung: 11:00, 14:00/);
+    for (const id of ['riesenotter', 'okapi', 'schuppentier', 'kalifornischer-seeloewe']) await b.js(`document.querySelector('#liste-inhalt input[value="${id}"]').click()`);
+    await b.js("document.querySelector('#liste-inhalt .haupt').click()");
+    const reihe = () => schilder('halt');
+    assert.match((await reihe()).at(-1), /Ausgang/);
+    await b.klick('mit-terminen');
+    const text = await b.text('plan-text');
+    assert.match(text, /Termine: 10:30 Felsentribüne, 11:00 Riesenotter, 13:15 Schuppentier\./);
+    assert.match(text, /Fertig gegen 1[3-5]:\d\d, der Zoo schließt um 17 Uhr/);
+    assert.ok((await reihe()).some((x) => /Felsentribüne, Kalifornischer Seelöwe/.test(x)));
+    // Ohne Haken endet die Tour beim letzten Tier.
+    await b.klick('zum-ausgang');
+    assert.ok(!(await reihe()).some((x) => /Ausgang/.test(x)));
+    await b.klick('zum-ausgang');
+    await b.klick('plan-los');
+    assert.match(await b.text('kompakt'), /10:30 Kommentierung · 1\/4 Felsentribüne/);
+  });
+
+  await t.test('App vom System geschlossen: alles wie vorher, am nächsten Tag leer', async () => {
+    await b.klick('los');
+    await b.js(`document.querySelector('[data-gruppe^="Toil"]').click()`);
+    const sieht = () => b.js("[document.getElementById('kompakt').innerText, document.getElementById('start').innerText, document.querySelector('[data-gruppe^=Toil]').ariaPressed].join('|')");
+    const vorher = await sieht();
+    assert.match(vorher, /2\/4/);
+    await b.weiter('?wieder');
+    assert.equal(await sieht(), vorher);
+    // Ohne Tour: Ziel und verschobener Ausschnitt.
+    await b.klick('neu-anfangen');
+    await b.bis("!!document.querySelector('#karte canvas') && !document.getElementById('wohin').hidden && document.getElementById('lage').hidden");
+    await b.waehle('start', 'koala');
+    await b.waehle('ziel', 'okapi');
+    await new Promise((ok) => setTimeout(ok, 1500));
+    await b.ziehe([150, 400], [40, -120]);
+    await new Promise((ok) => setTimeout(ok, 1200));
+    const sicht = () => b.js("JSON.stringify(JSON.parse(localStorage.zoopfad).stand.sicht.map((x) => x.toFixed(4)))");
+    const alt = await sicht();
+    await b.weiter('?wieder2');
+    await new Promise((ok) => setTimeout(ok, 1500));
+    assert.match(await b.text('ziel'), /Okapi/);
+    assert.equal(await sicht(), alt);
+    await b.stelleUhr('2026-12-28T09:30:00+01:00');
+    await b.weiter('?morgen');
+    assert.ok(await sichtbar('wohin'));
+    assert.deepEqual(await b.js("['tour', 'merkliste', 'stand', 'tag'].filter((k) => k in JSON.parse(localStorage.zoopfad ?? '{}'))"), []);
+    await b.klick('zum-ausgang'); await b.klick('zum-ausgang');
+    await b.js("localStorage.clear()");
+    await b.stelleUhr('2026-12-26T14:05:00+01:00');
+    await b.oeffne('?neu=8');
+  });
+
+  await t.test('Ich-Perspektive: dreht und neigt sich mit dem Handy, ohne Kompass mit der Route', async () => {
+    await b.waehle('start', 'haupteingang');
+    await b.waehle('ziel', 'okapi');
+    await b.klick('perspektive');
+    await b.bis("!document.getElementById('ich-hinweis').hidden");
+    assert.match(await b.text('ich-hinweis'), /Kein Kompass/);
+    assert.ok(!await sichtbar('leiste'));
+    const lage = (a, be) => b.js(`dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute', { alpha: ${a}, beta: ${be}, gamma: 0, absolute: true }))`);
+    const karte = () => b.js("document.getElementById('karte').dataset.blick?.split(',').map(Number)");
+    const bis = async (richtung, neigung) => { for (let i = 0; i < 40; i++) { await lage(360 - richtung, neigung[0]); await new Promise((ok) => setTimeout(ok, 80)); const [r, n] = await karte(); if (Math.abs(((r - richtung + 540) % 360) - 180) < 3 && Math.abs(n - neigung[1]) < 3) return; } assert.fail(`${await karte()}`); };
+    await bis(90, [45, 56]);
+    await bis(300, [0, 0]);
+    assert.doesNotMatch(await b.text('ich-hinweis'), /Kompass/);
+    await b.klick('perspektive');
+    await b.bis("document.getElementById('karte').dataset.blick === undefined");
+    assert.ok(await sichtbar('leiste'));
+  });
+
+  await t.test('Untere Leiste bleibt im Bild: verschobene Seite, Tastatur, Drehen, falsche Höhe', async () => {
+    const drin = () => b.js("(() => { const r = document.getElementById('kompakt').getBoundingClientRect(); return r.height > 55 && r.bottom <= visualViewport.height + 1 && r.top >= 0; })()");
+    const groesse = (width, height) => b.sende('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: true });
+    for (const [w, h] of [[390, 780], [390, 420], [390, 780], [780, 360], [390, 700], [390, 780]]) { await groesse(w, h); await new Promise((ok) => setTimeout(ok, 250)); assert.ok(await drin(), `${w}x${h}`); }
+    // Seite höher als der Bildschirm und verschoben, wie nach einer Tastatur auf iOS.
+    await b.js("document.documentElement.style.overflow = document.body.style.overflow = 'visible'; document.body.style.height = '1500px'; scrollTo(0, 300)");
+    await b.klick('ziel');
+    await b.klick('suche-zu');
+    await new Promise((ok) => setTimeout(ok, 800));
+    assert.equal(await b.js('scrollY'), 0);
+    assert.ok(await drin());
+    await b.oeffne('?neu=9');
   });
 
   await t.test('Hoher Kontrast bleibt nach dem Neuladen', async () => {
