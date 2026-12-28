@@ -16,7 +16,7 @@ Nicht aus dem Zooplan ausgemessen (er ist verzerrt), sondern aus der Nachbarscha
 - Meerschweinchen (55): Wegende zwischen Hacienda und Pantanal
 - Streichelkral Pongoland (40): im Urwalddorf, genaue Stelle unbekannt
 - Weitere Hirschart (41): nördlichstes Waldgehege, way/35680859
-- Pudu (61): Südspitze Feuerland, way/1376676854
+- Pudu (61): Südspitze Feuerland, way/1376676854. Laut Zoo seit Dezember 2026 geöffnet, dort leben auch zwei Truthahngeier; Chiletinamus sollen folgen ([Meldung](https://www.zoo-leipzig.de/artikel/pudu-gehege-komplettiert-faszinierendes-feuerland-1950/))
 
 Alle 18 Einträge in Gondwanaland (Plan 11 bis 28) haben einen ungefähren Platz am Rundweg der Halle, abgeleitet aus der Reihenfolge der Stationen im Plan. Routen führen auf den Hallenwegen bis dorthin. Vor Ort prüfen: Plätze, Einbahnrichtung und ob der kurze Weg über die Dorfplätze zu Gavial, Komodowaran und Tapir erlaubt ist.
 

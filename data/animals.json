@@ -646,8 +646,8 @@
   "id": "pudu",
   "name": "Pudu",
   "zone": "Südamerika",
-  "status": "rebuilding",
-  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet. Anlage wird laut Zooplan noch umgestaltet.",
+  "status": "active",
+  "hint": "Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.",
   "viewpoints": [
    {"lat":51.34729,"lon":12.368685,"verified":false}
   ]

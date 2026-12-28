@@ -221,7 +221,7 @@ Zuordnung von Hand in `data/zoo-map-comparison.json`. Ohne Gondwanaland 57 Eintr
 | Nandu | Südamerika | 57 | image | animal | [1056923371](https://www.openstreetmap.org/way/1056923371) | 3 m | – | In OSM als Darwin-Nandu |
 | Humboldtpinguin | Südamerika | 59 | text | animal | [1558483502](https://www.openstreetmap.org/way/1558483502) | 0 m | – | – |
 | Seevögel/Pelikan (Feuerland) | Südamerika | 59 | text | structure | [1376676856](https://www.openstreetmap.org/way/1376676856) | 0 m | – | OSM kennt die Küstenvoliere ohne Arten |
-| Pudu | Südamerika | 61 | text | structure | [1376676854](https://www.openstreetmap.org/way/1376676854) | 1 m | rebuilding | Im Plan an der Südspitze von Feuerland, passt zu einem Gehege, das in OSM widersprüchlich als Papagei/Mähnenrobbe erfasst ist |
+| Pudu | Südamerika | 61 | text | structure | [1376676854](https://www.openstreetmap.org/way/1376676854) | 1 m | – | Im Plan an der Südspitze von Feuerland, passt zu einem Gehege, das in OSM widersprüchlich als Papagei/Mähnenrobbe erfasst ist. Laut Zoo-Meldung vom Dezember 2026 eröffnet |
 | Kalifornischer Seelöwe | Südamerika | 62 | text | animal | [1376676855](https://www.openstreetmap.org/way/1376676855) | 0 m | – | – |
 | Ziegen (El Ranchito) | Südamerika | 65 | image | structure | [35680286](https://www.openstreetmap.org/way/35680286) | 5 m | – | Streichelzoo ohne Tierart |
 | Flamingo (Südamerika) | Südamerika | 66 | text | structure | [957082048](https://www.openstreetmap.org/way/957082048), [305198649](https://www.openstreetmap.org/way/305198649) | 0 m | – | Lagune erfasst, Art nicht |
