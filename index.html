@@ -18,15 +18,14 @@
       <p id="map-error" hidden>Die Karte lässt sich auf diesem Gerät nicht anzeigen. Strecke und Gehzeit funktionieren trotzdem.</p>
       <p id="attribution"><span>Inoffizielle App</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a></p>
       <div id="top">
-        <div id="top-bar"><button id="now" type="button" aria-haspopup="dialog"><b></b><span></span></button></div>
+        <div id="top-bar"><button id="now" type="button" aria-haspopup="dialog"><b></b><span></span></button><div id="groups" role="group" aria-label="Orte einblenden"><button type="button" data-group="Essen und Trinken" aria-pressed="false" aria-label="Essen und Trinken"><i aria-hidden="true">🍴</i><span>Essen</span></button><button type="button" data-group="Toiletten (WC)" aria-pressed="false" aria-label="Toiletten (WC)"><i aria-hidden="true">🚻</i><span>WC</span></button><button type="button" data-group="Spielplätze" aria-pressed="false" aria-label="Spielplätze"><i aria-hidden="true">🛝</i><span>Spielplätze</span></button><button type="button" data-group="Erlebnisse" aria-pressed="false" aria-label="Erlebnisse"><i aria-hidden="true">⭐</i><span>Erlebnisse</span></button><button type="button" data-group="Service" aria-pressed="false" aria-label="Service"><i aria-hidden="true">ℹ️</i><span>Service</span></button></div></div>
         <div id="update" role="status" hidden><span>Neue Version verfügbar.</span><button id="update-load" type="button">Jetzt laden</button></div>
         <p id="first-person-hint" role="status" hidden></p>
         <div id="notice" role="status" hidden><p></p><button id="pick-start" type="button">Start von Hand wählen</button><button id="notice-close" type="button" class="close" aria-label="Schließen" title="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
       </div>
-      <div id="groups" role="group" aria-label="Orte einblenden"><button type="button" data-group="Essen und Trinken" aria-pressed="false" title="Essen und Trinken"><i aria-hidden="true">🍴</i><span>Essen und Trinken</span></button><button type="button" data-group="Toiletten (WC)" aria-pressed="false" title="Toiletten (WC)"><i aria-hidden="true">🚻</i><span>Toiletten (WC)</span></button><button type="button" data-group="Spielplätze" aria-pressed="false" title="Spielplätze"><i aria-hidden="true">🛝</i><span>Spielplätze</span></button><button type="button" data-group="Erlebnisse" aria-pressed="false" title="Erlebnisse"><i aria-hidden="true">⭐</i><span>Erlebnisse</span></button><button type="button" data-group="Service" aria-pressed="false" title="Service"><i aria-hidden="true">ℹ️</i><span>Service</span></button></div>
       <div id="map-buttons">
+        <button id="compass" type="button" aria-label="Karte nach Norden ausrichten" title="Karte nach Norden ausrichten" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="north" d="M12 2 16 12H8z"/><path class="south" d="M12 22 8 12h8z"/></svg></button>
         <button id="overview" type="button" aria-label="Ganzer Zoo" title="Ganzer Zoo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-        <button id="groups-toggle" type="button" aria-label="Orte einblenden" title="Orte einblenden" aria-expanded="false" aria-controls="groups"><span aria-hidden="true"><i>🍴</i><i>🚻</i><i>🛝</i><i>⭐</i></span></button>
         <button id="perspective" type="button" aria-label="Ich-Perspektive" title="Ich-Perspektive" aria-pressed="false" hidden><span aria-hidden="true">3D</span></button>
         <button id="me" type="button" aria-label="Mein Standort auf der Karte" title="Mein Standort auf der Karte" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.500"/><circle class="details" cx="12" cy="12" r="2.500"/><path d="M12 2v3.500M12 18.500V22M2 12h3.500M18.500 12H22"/></svg></button>
       </div>
@@ -39,6 +38,11 @@
         <button id="clear-target" type="button" aria-label="Ziel entfernen" title="Ziel entfernen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
         <button id="tour-shortcut" type="button">Meine Tour</button>
         <button id="panel-open" type="button" aria-label="Menü" title="Menü" aria-expanded="false" aria-controls="details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+      <div id="card" role="group" aria-labelledby="card-name" hidden>
+        <div id="card-head"><span id="card-image"></span><div aria-live="polite"><h2 id="card-name"></h2><p id="card-text"></p><p id="card-sessions"></p></div></div>
+        <div id="card-buttons"><button id="card-route" type="button" class="strong">Route</button><button id="card-start" type="button">Start hier</button><button id="card-tour" type="button"></button><button id="card-info" type="button" aria-haspopup="dialog">Info</button></div>
+        <button id="card-close" type="button" class="close" aria-label="Schließen" title="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
       <div id="plan" role="group" aria-label="Geplante Tour" hidden>
         <div id="plan-text" aria-live="polite"></div>

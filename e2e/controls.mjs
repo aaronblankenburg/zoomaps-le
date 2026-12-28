@@ -12,16 +12,89 @@ test('Controls in phone format', { timeout: 90_000 }, async (t) => {
 
   await t.test('Map fills the screen, panel and places open and close', async () => {
     assert.ok(await share() > 0.9, `${await share()}`);
-    assert.ok(!await visible('details') && !await visible('groups') && !await visible('go') && await visible('where-to'));
+    assert.ok(!await visible('details') && await visible('groups') && !await visible('go') && await visible('where-to'));
     await b.click('panel-open');
     assert.ok(await visible('details') && await visible('unofficial') && await visible('legal'));
     assert.ok(await share() > 0.9);
     await b.click('panel-close');
     assert.ok(!await visible('details'));
-    await b.click('groups-toggle');
-    assert.ok(await visible('groups'));
-    await b.click('groups-toggle');
-    assert.ok(!await visible('groups'));
+  });
+
+  await t.test('Pull the bar up and down in three steps', async () => {
+    const height = () => b.js("document.getElementById('details').offsetHeight"), settled = () => new Promise((ok) => setTimeout(ok, 350));
+    const top = () => b.js("document.getElementById('details').getBoundingClientRect().top");
+    // Slowly by a good third of the screen: half. Then further: everything.
+    await b.touch([[190, 755]], [[190, 540]], { hold: 150 });
+    await settled();
+    const half = await height();
+    assert.ok(await visible('details') && half > 220 && half < 290, `${half}`);
+    await b.touch([[190, await top() + 20]], [[190, 200]], { hold: 150 });
+    await settled();
+    const full = await height();
+    assert.ok(full > half + 50, `${half} ${full}`);
+    // A quick swipe down goes one step, a second one closes.
+    await b.touch([[190, await top() + 20]], [[190, await top() + 90]], { steps: 3 });
+    await settled();
+    assert.ok(Math.abs(await height() - half) < 3, `${await height()}`);
+    await b.touch([[190, await top() + 20]], [[190, await top() + 90]], { steps: 3 });
+    await settled();
+    assert.ok(!await visible('details'));
+    // The buttons still work and open everything.
+    await b.click('panel-open');
+    assert.ok(Math.abs(await height() - full) < 3);
+    await b.click('panel-close');
+  });
+
+  await t.test('Turn and tilt with two fingers, the compass turns back', async () => {
+    assert.ok(!await visible('compass'));
+    await b.touch([[130, 400], [260, 400]], [[195, 330], [195, 470]]);
+    await b.waitFor("document.getElementById('compass').checkVisibility()");
+    assert.match(await b.js("document.querySelector('#compass svg').style.transform"), /rotate\(-?[1-9]/);
+    await new Promise((ok) => setTimeout(ok, 700));
+    await b.click('compass');
+    await b.waitFor("document.getElementById('compass').hidden");
+    await new Promise((ok) => setTimeout(ok, 500));
+    await b.touch([[150, 450], [240, 450]], [[150, 330], [240, 330]]);
+    await b.waitFor("!document.getElementById('compass').hidden");
+    await new Promise((ok) => setTimeout(ok, 700));
+    await b.click('compass');
+    await b.waitFor("document.getElementById('compass').hidden");
+  });
+
+  await t.test('Filters swipe sideways and step back while the map moves', async () => {
+    const shade = () => b.js("Number(getComputedStyle(document.getElementById('top-bar')).opacity)");
+    await b.touch([[200, 400]], [[200, 330]], { release: false });
+    await b.waitFor("Number(getComputedStyle(document.getElementById('top-bar')).opacity) === 0");
+    await b.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await b.waitFor("Number(getComputedStyle(document.getElementById('top-bar')).opacity) === 1");
+    assert.equal(await shade(), 1);
+    await b.touch([[350, 35]], [[80, 35]]);
+    await b.waitFor("document.getElementById('top-bar').scrollLeft > 100");
+    await b.js("document.getElementById('top-bar').scrollLeft = 0");
+    assert.ok(await b.js('document.documentElement.scrollWidth <= innerWidth'));
+  });
+
+  await t.test('Press the map for longer: pin as target or start, kept after a restart', async () => {
+    await b.openPage();
+    await new Promise((ok) => setTimeout(ok, 800));
+    const [x, y] = await b.place('kiwara-lodge');
+    await b.touch([[x, y]], undefined, { hold: 750 });
+    assert.ok(await visible('card'));
+    assert.match(await b.text('card'), /Punkt auf der Karte/);
+    assert.ok(await visible('card-start') && !await visible('card-tour') && !await visible('card-info'));
+    await b.click('card-start');
+    assert.match(await b.text('start'), /Punkt auf der Karte/);
+    await b.choose('target', 'koala');
+    const there = await b.text('compact');
+    assert.match(there, /\d+ Min\./);
+    await b.next();
+    assert.equal(await b.text('compact'), there);
+    // A short touch sets no pin.
+    await b.click('clear-target');
+    await b.touch([[x, y]]);
+    await new Promise((ok) => setTimeout(ok, 700));
+    assert.doesNotMatch(await b.text('card-name'), /Punkt auf der Karte/);
+    await b.openPage();
   });
 
   await t.test('Tap an animal on the map', async () => {
@@ -34,7 +107,19 @@ test('Controls in phone format', { timeout: 90_000 }, async (t) => {
       }
       assert.fail(`Tapping at ${x},${y} had no effect: ${await b.text('target')}`);
     };
-    await tapUntil(...await b.place('gondwanaland'), "document.getElementById('target').innerText.includes('Gondwanaland')");
+    await tapUntil(...await b.place('gondwanaland'), "document.getElementById('card').innerText.includes('Gondwanaland')");
+    // Tapping only shows the card, the route comes with its button.
+    assert.ok(!(await b.text('target')).includes('Gondwanaland') && !await visible('compact'));
+    await b.click('card-tour');
+    assert.match(await b.text('card-tour'), /In der Tour/);
+    await b.click('card-tour');
+    await b.click('card-close');
+    assert.ok(!await visible('card') && await visible('compact'));
+    await tapUntil(...await b.place('gondwanaland'), "document.getElementById('card').innerText.includes('Gondwanaland')");
+    // Swiping down closes it as well.
+    const cardTop = await b.js("document.getElementById('card').getBoundingClientRect().top");
+    await b.touch([[190, cardTop + 30]], [[190, cardTop + 110]]);
+    assert.ok(!await visible('card'));
     // Only while both stand in the same enclosure and have not been moved separately.
     const enclosure = await b.place('guanako,nandu');
     if (!enclosure) return;
@@ -89,8 +174,10 @@ test('Controls in phone format', { timeout: 90_000 }, async (t) => {
     assert.equal(await b.js("document.querySelector('[data-group=\"Essen und Trinken\"]').getAttribute('aria-pressed')"), 'true');
     // Kiwara-Lodge in the initial view; it stands clear enough to be hit reliably.
     const p = await b.place('kiwara-lodge');
-    for (let i = 0; i < 40 && !(await b.text('target')).includes('Kiwara-Lodge'); i++) { await b.tap(...p); await new Promise((ok) => setTimeout(ok, 150)); }
+    for (let i = 0; i < 40 && !(await b.text('card')).includes('Kiwara-Lodge'); i++) { await b.tap(...p); await new Promise((ok) => setTimeout(ok, 150)); }
+    await b.click('card-route');
     assert.match(await b.text('target'), /Kiwara-Lodge/);
+    assert.ok(!await visible('card'));
     await toggleGroup('Essen und Trinken');
     await b.choose('start', 'koala');
     await b.choose('target', 'nächste toi');
@@ -147,6 +234,14 @@ test('Controls in phone format', { timeout: 90_000 }, async (t) => {
     await place(51.3498, 12.3695, 10);
     await b.waitFor(centred);
     assert.equal(await following(), 'true');
+    // A second tap changes to the 3D view, its button leads back and the map keeps following.
+    await b.click('me');
+    await b.waitFor("document.body.classList.contains('first-person')");
+    await b.waitFor("!!document.getElementById('map').dataset.heading");
+    await b.click('perspective');
+    await b.waitFor("!document.body.classList.contains('first-person')");
+    assert.equal(await following(), 'true');
+    await b.waitFor(centred);
     await new Promise((ok) => setTimeout(ok, 700));
     await b.drag([150, 400], [60, 60]);
     assert.equal(await following(), 'false');

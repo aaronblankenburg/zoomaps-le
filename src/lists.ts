@@ -24,6 +24,8 @@ export interface Host {
   /** Chooses GPS as the start if there is none yet. */
   needsStart(): void;
   chooseTarget(o: Place): void;
+  /** Card of the place below the map, without a route yet. */
+  showPlace(o: Place): void;
   startsAt(o: Place): void;
   /** Next section of the tour: from the position, without GPS exactly from the last end point. */
   startsHere(): void;
@@ -124,12 +126,12 @@ export function sessionStatus(): { top: string; below: string; signs: Sign[] } {
   const p = dayPlan(sessions, zooMinutes(now()));
   const n = p.nearest[0];
   const texts = p.ongoing.length ? [t('{0} jetzt: {1}', shortKind(p.ongoing), names(p.ongoing)), n ? `${n.time} ${names(p.nearest)}` : t('Danach heute nichts mehr')]
-    : n ? [`${shortKind(p.nearest)} ${duration(inMin(n))}`, `${n.time} ${names(p.nearest)}`] : [t('Fütterungen & Kommentierungen'), t('Für heute vorbei, alle Zeiten ansehen')];
+    : n ? [`${shortKind(p.nearest)} ${duration(inMin(n))}`, `${n.time} ${names(p.nearest)}`] : [t('Fütterungen'), t('Für heute vorbei')];
   const signs = new Map<string, Sign>();
   const add = (x: Session, className: string) => {
     if (signs.has(x.target)) return;
     const o = byId.get(x.target)!, time = className === 'running' ? t('Jetzt') : x.time;
-    signs.set(x.target, { place: x.target, className, icon: ICONS[x.animal ?? x.target], image: IMAGES[x.animal ?? x.target], text: time, extra: t(x.name), announcement: `${time}, ${t(x.name)}, ${kindText(x)}, ${t(x.where)}`, click: () => u.chooseTarget(o) });
+    signs.set(x.target, { place: x.target, className, icon: ICONS[x.animal ?? x.target], image: IMAGES[x.animal ?? x.target], text: time, extra: t(x.name), announcement: `${time}, ${t(x.name)}, ${kindText(x)}, ${t(x.where)}`, click: () => u.showPlace(o) });
   };
   for (const x of p.ongoing) add(x, 'running');
   for (const x of p.nearest) add(x, 'next');

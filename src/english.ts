@@ -3,7 +3,8 @@ export const TEXTS: Record<string, string> = {
   // Page
   'Zoopfad LE – inoffizieller Wegweiser für den Zoo Leipzig': 'Zoopfad LE – unofficial guide to Leipzig Zoo',
   'Die Karte lässt sich auf diesem Gerät nicht anzeigen. Strecke und Gehzeit funktionieren trotzdem.': 'The map cannot be shown on this device. Distance and walking time still work.',
-  '© OpenStreetMap-Mitwirkende': '© OpenStreetMap contributors', 'Ganzer Zoo': 'Whole zoo', 'Orte einblenden': 'Show places',
+  '© OpenStreetMap-Mitwirkende': '© OpenStreetMap contributors', 'Ganzer Zoo': 'Whole zoo', 'Orte einblenden': 'Show places', Essen: 'Food', WC: 'Toilets', 'Karte nach Norden ausrichten': 'Turn map to north', Route: 'Route', 'Start hier': 'Start here', Info: 'Info',
+  'Punkt auf der Karte': 'Point on the map', 'Hier ist kein Weg in der Nähe.': 'There is no path nearby.', '{0} Min. ab {1}': '{0} min from {1}',
   'Route planen': 'Plan a route', 'Neue Version verfügbar.': 'New version available.', 'Jetzt laden': 'Load now', 'Start von Hand wählen': 'Choose start manually',
   'Geplante Tour': 'Planned tour', Starten: 'Start', Ändern: 'Change', 'Tour verwerfen': 'Discard tour', 'Öffnungszeiten laut': 'Opening hours according to the', 'Website des Zoos': 'zoo’s website (German)', ', Stand': ', as of',
   'ab {0}': 'from {0}', 'Deine Tour ist geplant.': 'Your tour is planned.', '{0} Std. {1} Min.': '{0} h {1} min', 'Kein Weg bekannt zu: {0}.': 'No known path to: {0}.',
@@ -61,7 +62,7 @@ export const TEXTS: Record<string, string> = {
   'Wo startest du?': 'Where do you start?', 'Wohin möchtest du?': 'Where would you like to go?',
   // Sessions
   '{0} Min. Weg': '{0} min walk', '{0} Min. Weg, das wird zu knapp': '{0} min walk, you will be late', 'in {0} Min.': 'in {0} min', 'in {0} Std. {1} Min.': 'in {0} h {1} min',
-  Fütterung: 'Feeding', Kommentierung: 'Keeper talk', '{0} jetzt: {1}': '{0} now: {1}', Termine: 'Events', 'Fütterungen & Kommentierungen': 'Feedings & keeper talks', 'Für heute vorbei, alle Zeiten ansehen': 'Over for today, see all times',
+  Fütterung: 'Feeding', Kommentierung: 'Keeper talk', '{0} jetzt: {1}': '{0} now: {1}', Termine: 'Events', 'Fütterungen & Kommentierungen': 'Feedings & keeper talks', Fütterungen: 'Feedings', 'Für heute vorbei': 'Over for today',
   'Für heute sind alle Termine vorbei.': 'All events are over for today.',
   'Gerade begonnen': 'Just started', 'Als Nächstes': 'Up next', Später: 'Later', Vorbei: 'Over', Jetzt: 'Now', 'Danach heute nichts mehr': 'Nothing more after that today',
   'Heute hier: {0}.': 'Here today: {0}.', 'Zeiten auf der Seite des Zoos': 'Times on the zoo’s website (German)',

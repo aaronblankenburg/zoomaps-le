@@ -116,6 +116,14 @@ export async function startBrowser(externalUrl) {
       for (let i = 1; i <= 5; i++) await mouse('mouseMoved', x + (dx * i) / 5, y + (dy * i) / 5);
       await mouse('mouseReleased', x + dx, y + dy);
     };
+    /** Moves fingers from one list of points to another. hold: rest before letting go. */
+    const touch = async (from, to = from, { steps = 8, hold = 0, release = true } = {}) => {
+      const send1 = (type, points) => send('Input.dispatchTouchEvent', { type, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
+      await send1('touchStart', from);
+      for (let i = 1; i <= steps && to !== from; i++) { await send1('touchMove', from.map(([x, y], k) => [x + (to[k][0] - x) * i / steps, y + (to[k][1] - y) * i / steps])); await wait(16); }
+      if (hold) await wait(hold);
+      if (release) await send1('touchEnd', []);
+    };
     // Position of an entry in the initial view: computed from the zoo boundary like fitBounds, with a margin of 12 pixels.
     const place = async (matches) => {
       const readJson = async (d) => JSON.parse(await readFile(new URL(`../data/${d}.json`, import.meta.url), 'utf8'));
@@ -133,7 +141,7 @@ export async function startBrowser(externalUrl) {
       return [r[0] + r[2] / 2 + (x(lon) - (x0 + x1) / 2) * k, r[1] + r[3] / 2 + (y(lat) - (y0 + y1) / 2) * k];
     };
     return {
-      setClock, language, place, drag, tap, url, origin, send, js, waitFor, text, click, shutDown,
+      setClock, language, place, drag, touch, tap, url, origin, send, js, waitFor, text, click, shutDown,
       openPage: (extra = '') => load(extra, true),
       next: (extra = '') => load(extra, false),
       choose: async (page, input) => {

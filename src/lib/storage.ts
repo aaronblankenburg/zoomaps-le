@@ -3,7 +3,7 @@ import { validDay, today } from './day.ts';
 import type { Point } from './geo.ts';
 
 /** What to continue with after closing the app. One's own position is never in it, only the fact that it was the start. */
-export interface Snapshot { start?: string; startPoint?: Point; provisional?: boolean; target?: string; groups?: string[]; view?: [number, number, number]; follow?: boolean }
+export interface Snapshot { start?: string; startPoint?: Point; provisional?: boolean; target?: string; targetPoint?: Point; groups?: string[]; view?: [number, number, number]; follow?: boolean }
 /** On this device only. Without a choice of one's own nothing is stored. */
 export interface Saved {
   // Settings, permanent

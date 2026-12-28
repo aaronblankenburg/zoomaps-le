@@ -1,4 +1,4 @@
-import { LngLatBounds, Map as MapView, Marker, setWorkerUrl, type GeoJSONSource, type StyleSpecification } from 'maplibre-gl';
+import { LngLatBounds, Map as MapView, type LngLat, Marker, setWorkerUrl, type GeoJSONSource, type StyleSpecification } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import type { Feature, FeatureCollection } from 'geojson';
 import { facilityMap, map as mapData, mapPosition, places } from './data.ts';
@@ -183,20 +183,19 @@ function pin(className: string): HTMLElement {
 export class MapHandle {
   readonly map: MapView;
   private loaded: Promise<unknown>;
-  private markers = { start: new Marker({ element: pin('start') }), target: new Marker({ element: pin('target'), anchor: 'bottom' }), me: new Marker({ element: pin('me') }) };
+  private markers = { start: new Marker({ element: pin('start') }), target: new Marker({ element: pin('target'), anchor: 'bottom' }), me: new Marker({ element: pin('me') }), card: new Marker({ element: pin('target'), anchor: 'bottom' }) };
   private limits: LngLatBounds;
 
-  constructor(container: HTMLElement, onAnimalTap: (ids: string[]) => void, onMove: (byHand: boolean, wholeZoo: boolean) => void) {
+  /** onTap: ids of the animals or facility, empty beside them. onHold: pressed for longer or clicked with the right button. */
+  constructor(container: HTMLElement, onTap: (ids: string[]) => void, onHold: (p: Point) => void, onMove: (byHand: boolean, wholeZoo: boolean) => void) {
     this.limits = mapData.boundary.reduce((b, p) => b.extend(p), new LngLatBounds());
     const [w, s, e, n] = this.limits.toArray().flat();
     this.map = new MapView({
       container, style: styleSpec, bounds: this.limits, fitBoundsOptions: { padding: 12 },
       maxBounds: [[w - 0.006, s - 0.004], [e + 0.006, n + 0.004]], minZoom: 13, maxZoom: 20.5,
-      maxPitch: 75, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+      maxPitch: 75, attributionControl: false,
       locale: { 'Map.Title': t('Karte des Zoogeländes') },
     });
-    this.map.touchZoomRotate.disableRotation();
-    this.map.keyboard.disableRotation();
     this.loaded = new Promise((ok) => this.map.once('load', ok));
     this.map.once('style.load', () => { for (const [id, image] of images) this.map.addImage(id, image, { pixelRatio: 2 }); });
     // In the overview signs only show time and image, otherwise they cover each other.
@@ -204,20 +203,64 @@ export class MapHandle {
     this.map.on('zoom', near);
     // The whole zoo is visible as long as the view is no closer than after fitting.
     const whole = () => this.map.getZoom() <= (this.map.cameraForBounds(this.limits, { padding: 12 })?.zoom ?? 0) + 0.3;
-    this.map.on('dragstart', () => { if (this.me) this.me.free = true; onMove(true, whole()); });
+    this.map.on('dragstart', () => { if (this.me) { this.me.free = true; this.setTurning(true); } onMove(true, whole()); });
     this.map.on('moveend', () => { if (!this.me) onMove(false, whole()); });
     for (const [e, on] of [['touchstart', true], ['touchend', false], ['touchcancel', false]] as const) this.map.getCanvasContainer().addEventListener(e, () => { this.pointers = on; }, { passive: true });
     const tappable = [...ANIMALS, 'places-on', 'places-near'];
-    this.map.on('click', tappable, (e) => {
+    // In the haze of the 3D view nothing invisible reacts.
+    const inHaze = (p: LngLat) => !!this.me && haversine([p.lng, p.lat], this.map.getCenter().toArray()) > HAZE[1];
+    // The release after a long press is not a tap.
+    let held = false;
+    this.map.on('click', (e) => {
+      if (held) return;
       // Depending on the MapLibre version, lists come back as an array or as JSON text.
-      // In the haze of the 3D view nothing invisible reacts.
-      if (this.me && haversine([e.lngLat.lng, e.lngLat.lat], this.map.getCenter().toArray()) > HAZE[1]) return;
-      const t = e.features?.[0]?.properties.animals as string[] | string | undefined;
-      if (t) onAnimalTap(typeof t === 'string' ? JSON.parse(t) as string[] : t);
+      const t = inHaze(e.lngLat) || !this.map.getLayer('gates') ? undefined : this.map.queryRenderedFeatures(e.point, { layers: tappable })[0]?.properties.animals as string[] | string | undefined;
+      onTap(!t ? [] : typeof t === 'string' ? JSON.parse(t) as string[] : t);
     });
+    const box = this.map.getCanvasContainer();
+    let timer = 0, finger: [number, number] | null = null;
+    const hold = (at: LngLat) => { if (!inHaze(at)) onHold([at.lng, at.lat]); };
+    const holdFinger = () => {
+      clearTimeout(timer);
+      if (!finger || held) return;
+      const r = box.getBoundingClientRect();
+      held = true;
+      if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(15);
+      hold(this.map.unproject([finger[0] - r.left, finger[1] - r.top]));
+    };
+    const letGo = () => { clearTimeout(timer); finger = null; };
+    box.addEventListener('touchstart', (e) => {
+      letGo();
+      held = false;
+      if (e.touches.length !== 1 || (e.target as Element).closest('.maplibregl-marker')) return;
+      finger = [e.touches[0].clientX, e.touches[0].clientY];
+      timer = setTimeout(holdFinger, 500);
+    }, { passive: true });
+    box.addEventListener('touchmove', (e) => { if (finger && Math.hypot(e.touches[0].clientX - finger[0], e.touches[0].clientY - finger[1]) > 8) letGo(); }, { passive: true });
+    for (const e of ['touchend', 'touchcancel']) box.addEventListener(e, letGo);
+    // Android reports a long press itself, usually a little earlier. With a mouse it is the right button.
+    this.map.on('contextmenu', (e) => { if (finger) holdFinger(); else if (!held) hold(e.lngLat); });
+    // Everything above the map steps back while a hand moves it.
+    let calm = 0;
+    this.map.on('movestart', (e) => { if (!e.originalEvent) return; clearTimeout(calm); container.parentElement!.classList.add('moving'); });
+    this.map.on('moveend', () => { clearTimeout(calm); calm = setTimeout(() => container.parentElement!.classList.remove('moving'), 600); });
+    const compass = () => {
+      const b = document.getElementById('compass')!, turned = Math.abs(this.map.getBearing()) > 0.5 || this.map.getPitch() > 0.5;
+      b.hidden = !turned;
+      b.querySelector('svg')!.style.transform = `rotate(${-this.map.getBearing()}deg)`;
+    };
+    for (const e of ['rotate', 'pitch'] as const) this.map.on(e, compass);
     this.map.on('mouseenter', tappable, () => { this.map.getCanvas().style.cursor = 'pointer'; });
     this.map.on('mouseleave', tappable, () => { this.map.getCanvas().style.cursor = ''; });
   }
+
+  /** In the 3D view the map turns by itself. Only whoever looks around freely turns it by hand. */
+  private setTurning(on: boolean) {
+    const { map } = this;
+    for (const x of [map.dragRotate, map.touchPitch]) if (on) x.enable(); else x.disable();
+    for (const x of [map.touchZoomRotate, map.keyboard]) if (on) x.enableRotation(); else x.disableRotation();
+  }
+  north() { this.map.easeTo({ bearing: 0, pitch: 0, animate: !matchMedia('(prefers-reduced-motion: reduce)').matches, duration: 400 }); }
 
   private signs = new Map<string, { key: string; markers: Marker[] }>();
   /** Replaces the signs of a group, but only on change, so that the focus does not jump. */
@@ -276,6 +319,16 @@ export class MapHandle {
     this.setPin(this.markers.start, start);
     this.setPin(this.markers.target, target);
   }
+  /** Pin of the place whose card is open. Moves the map if the card would cover it. */
+  showCard(o: { id: string; points: { point: Point }[] } | null) {
+    const p = o && (mapPosition(o.id) ?? o.points[0]?.point ?? null);
+    this.setPin(this.markers.card, p);
+    if (p) requestAnimationFrame(() => {
+      this.map.resize();
+      const { x, y } = this.map.project(p), { clientWidth: w, clientHeight: h } = this.map.getContainer();
+      if (!this.me && (x < 30 || x > w - 30 || y < 90 || y > h - 30)) this.centreOn(p, false);
+    });
+  }
   showPosition(p: Position | null) {
     void this.setSource('accuracy', p ? { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [circle(p.point, p.accuracy)] } } : empty);
     this.setPin(this.markers.me, p?.point ?? null);
@@ -295,6 +348,7 @@ export class MapHandle {
     const { map } = this;
     map.stop();
     this.me = { point, direction, tilt: 60, zoom: 19.3, free: false };
+    this.setTurning(false);
     if (!this.buildings) {
       // Only now, as the flat map does without them. Without them the view still works.
       const module = await import('./buildings.ts').catch((f: unknown) => { console.error(f); return null; });
@@ -312,11 +366,13 @@ export class MapHandle {
     if (!this.me?.free) return false;
     this.map.stop();
     Object.assign(this.me, { free: false, zoom: 19.3 });
+    this.setTurning(false);
     return true;
   }
   leaveFirstPerson() {
     if (!this.me) return;
     this.me = null;
+    this.setTurning(true);
     delete this.map.getContainer().dataset.heading;
     delete this.map.getContainer().dataset.roof;
     const { map } = this;
@@ -383,6 +439,6 @@ export class MapHandle {
     const b = points.length ? points.reduce((x, p) => x.extend(p), new LngLatBounds()) : this.limits;
     const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Only after layout: the panel may just have changed its height.
-    requestAnimationFrame(() => { if (this.me) return; this.map.resize(); this.map.fitBounds(b, { padding: points.length ? { top: 110, bottom: 40, left: 40, right: 75 } : 12, maxZoom: 18.5, animate: !quiet, duration: 600 }); });
+    requestAnimationFrame(() => { if (this.me) return; this.map.resize(); this.map.fitBounds(b, { bearing: 0, pitch: 0, padding: points.length ? { top: 110, bottom: 40, left: 40, right: 75 } : 12, maxZoom: 18.5, animate: !quiet, duration: 600 }); });
   }
 }

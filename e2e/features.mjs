@@ -18,7 +18,7 @@ test('Sessions, nearby, tour, directions, contrast, English', { timeout: 240_000
   await t.test('Nothing is stored without a choice of one\'s own', async () => {
     await b.openPage();
     assert.equal(await b.js('localStorage.length'), 0);
-    assert.match(await b.text('now'), /Fütterungen & Kommentierungen\s+Für heute vorbei/);
+    assert.match(await b.text('now'), /Fütterungen\s+Für heute vorbei/);
     assert.deepEqual(await signs('next'), []);
   });
 
@@ -37,6 +37,9 @@ test('Sessions, nearby, tour, directions, contrast, English', { timeout: 240_000
     assert.match(await b.text('target'), /Humboldtpinguin/);
     assert.match(await b.text('result'), /Heute hier: 14:30 Kommentierung/);
     await b.js("document.querySelector('.sign.running').click()");
+    assert.match(await b.text('card'), /Löwe|Riesenotter/);
+    assert.match(await b.text('card'), /\d+ Min\. ab Haupteingang/);
+    await b.click('card-route');
     assert.match(await b.text('target'), /Löwe|Riesenotter/);
   });
 

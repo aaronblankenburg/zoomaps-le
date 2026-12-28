@@ -17,8 +17,9 @@ import { zooMinutes } from './lib/sessions.ts';
 import type { MapHandle, Sign } from './map.ts';
 import { IMAGES } from './images.ts';
 import { ZONES, ICONS, badgeColor } from './zones.ts';
-import { badge, begin, refreshList, startLists, sessionStatus, sessionsAt, durationText, options as planOptions, reorder, planText, tourBar, tourPlan, tourRemaining, tourSigns, tourTime, tourTimes, showDirections } from './lists.ts';
+import { badge, isWanted, toggleWanted, begin, refreshList, startLists, sessionStatus, sessionsAt, durationText, options as planOptions, reorder, planText, tourBar, tourPlan, tourRemaining, tourSigns, tourTime, tourTimes, showDirections } from './lists.ts';
 import { startOffline } from './offline.ts';
+import { startSheet } from './sheet.ts';
 import { isEnglish, t, translatePage } from './language.ts';
 
 translatePage();
@@ -37,6 +38,10 @@ let dismissed = ''; // notice that has already been closed
 let latest: Point | null = null; // inaccurate ones too, as shown on the map
 let follow = false; // map stays on the position until someone moves it
 let mapView: MapHandle | null = null;
+let shown: Place | null = null; // place whose card is open
+const PIN = 'pin';
+/** A point on the map that was pressed for longer. */
+const makePin = (point: Point): Place => ({ id: PIN, name: t('Punkt auf der Karte'), zone: 'Service', hint: '', icon: '📍', points: [{ point, verified: true }] });
 
 // ---------- Route ----------
 interface Candidate { snap: Snap; place: Point; verified: boolean }
@@ -232,6 +237,7 @@ function rerender(fitAll = true) {
   $('tour').hidden = !tour;
   if (tour) { $('tour').firstElementChild!.replaceChildren(tour.image, tour.text); $('tour-next').textContent = tour.button; $('tour-next').onclick = tour.next; }
   showCompact(route, tour, tooLate);
+  if (shown) fillCard(shown);
   mapView?.showSigns('tour', tourSigns());
   showSessionSigns();
   refreshList();
@@ -248,13 +254,52 @@ function togglePanel(open: boolean) {
   const inside = $('details').contains(document.activeElement);
   document.body.classList.toggle('open', open);
   for (const id of ['panel-open', 'summary-toggle']) $(id).setAttribute('aria-expanded', String(open));
-  if (open) { toggleGroups(false); $('details').scrollTop = 0; $('panel-close').focus(); }
+  resetSheet();
+  if (open) { $('details').scrollTop = 0; $('panel-close').focus(); }
   else if (inside) $($('summary').hidden ? 'panel-open' : 'summary-toggle').focus();
 }
-function toggleGroups(open: boolean) {
-  $('groups').classList.toggle('open', open);
-  $('groups-toggle').setAttribute('aria-expanded', String(open));
+const wide = matchMedia('(min-width: 800px) and (min-height: 500px)');
+const resetSheet = startSheet({
+  panel: $('panel'), line: $('compact'), sheet: $('details'), card: $('card'),
+  isWide: () => wide.matches, isOpen: () => document.body.classList.contains('open'), setOpen: togglePanel,
+  closeCard: () => showCard(null), expandCard: () => { if (!$('card-info').hidden) $('card-info').click(); },
+});
+
+// ---------- Card of a place ----------
+/** Tapping only shows what is there. The route begins with the button on the card. */
+function showCard(o: Place | null) {
+  if (!o && !shown) return;
+  shown = o;
+  document.body.classList.toggle('previewing', !!o);
+  $('card').hidden = !o;
+  if (o) { togglePanel(false); fillCard(o); }
+  mapView?.showCard(o);
 }
+function fillCard(o: Place) {
+  const near = snaps(o).length > 0, from = state.start === 'gps' ? (position ? t('Mein Standort') : null) : state.start?.name ?? null;
+  const r = near && from ? pathBetween(state.start, o) : null, bookmark = $('card-tour');
+  const set = (id: string, text: string) => { if ($(id).textContent !== text) $(id).textContent = text; };
+  if ($('card-image').dataset.id !== o.id) { $('card-image').dataset.id = o.id; $('card-image').replaceChildren(badge(o)); }
+  set('card-name', o.name);
+  set('card-text', !near ? t('Hier ist kein Weg in der Nähe.') : [r ? t('{0} Min. ab {1}', walkMinutes(r.metres, WALKING_SPEED_KMH), from!) : '', o.id === PIN || o.id === 'main-entrance' || o.id === 'exit' ? '' : t(o.zone)].filter(Boolean).join(' · '));
+  set('card-sessions', sessionsAt(o));
+  $<HTMLButtonElement>('card-route').disabled = !near;
+  $('card-start').hidden = o.id !== PIN || !near;
+  $('card-info').hidden = !hasInfo(o);
+  bookmark.hidden = o.id === PIN || !!(o.kind && o.kind !== 'attraction') || o.zone === 'Eingang und Ausgang';
+  set('card-tour', isWanted(o.id) ? t('✓ In der Tour') : t('Zur Tour'));
+  bookmark.setAttribute('aria-pressed', String(isWanted(o.id)));
+}
+$('card-close').addEventListener('click', () => showCard(null));
+$('card-info').addEventListener('click', () => { if (shown) showInfo(shown); });
+$('card-tour').addEventListener('click', () => { if (shown) { toggleWanted(shown.id); fillCard(shown); } });
+$('card-start').addEventListener('click', () => { if (shown) choose('start', shown); });
+$('card-route').addEventListener('click', () => {
+  if (!shown) return;
+  // Without a start it begins where one stands.
+  if (!state.start) { state.start = 'gps'; if (!position) startGps(); }
+  choose('target', shown);
+});
 /** The line below the map: search or, with a target, walking time and next step. */
 function showCompact(route: Route | null, tour: ReturnType<typeof tourBar>, tooLate: string) {
   const { start, target, stepFree } = state, taken = !!target || !!tour;
@@ -357,6 +402,7 @@ function startGps() {
 }
 
 function choose(side: Side, w: Choice) {
+  showCard(null);
   if (side === 'start') {
     provisional = false;
     // The dot on the map stays even with a start chosen by hand.
@@ -380,8 +426,8 @@ function saveSnapshot() {
   const { start, target } = state, byHand = start !== 'gps' ? start : null;
   const something = target || byHand || groups.size || moved || follow || tourPlan() || tourBar(null);
   const snapshot: Snapshot | undefined = !something ? undefined : {
-    ...(start ? { start: start === 'gps' ? 'gps' : start.id } : {}), ...(byHand && provisional && byHand.points.length === 1 ? { startPoint: byHand.points[0].point } : {}), ...(provisional ? { provisional } : {}),
-    ...(target ? { target: target.id } : {}), ...(groups.size ? { groups: [...groups] } : {}), ...(follow ? { follow } : mapView && !me ? { view: mapView.view() } : {}),
+    ...(start ? { start: start === 'gps' ? 'gps' : start.id } : {}), ...(byHand && (provisional || byHand.id === PIN) && byHand.points.length === 1 ? { startPoint: byHand.points[0].point } : {}), ...(provisional ? { provisional } : {}),
+    ...(target ? { target: target.id, ...(target.id === PIN ? { targetPoint: target.points[0].point } : {}) } : {}), ...(groups.size ? { groups: [...groups] } : {}), ...(follow ? { follow } : mapView && !me ? { view: mapView.view() } : {}),
   };
   const fresh = JSON.stringify(snapshot) ?? '';
   if (fresh === savedSnapshot) return;
@@ -397,8 +443,8 @@ function restore() {
   const s = previousState, place = (id?: string) => places.find((o) => o.id === id && o.points.length) ?? null;
   if (!s) return;
   const from = place(s.start);
-  state.start = s.start === 'gps' ? 'gps' : from && s.startPoint ? { ...from, points: [from.points.find((p) => p.point.join() === s.startPoint!.join()) ?? { point: s.startPoint, verified: false }] } : from;
-  state.target = place(s.target);
+  state.start = s.start === 'gps' ? 'gps' : s.start === PIN && s.startPoint ? makePin(s.startPoint) : from && s.startPoint ? { ...from, points: [from.points.find((p) => p.point.join() === s.startPoint!.join()) ?? { point: s.startPoint, verified: false }] } : from;
+  state.target = s.target === PIN && s.targetPoint ? makePin(s.targetPoint) : place(s.target);
   provisional = !!s.provisional;
   for (const g of s.groups ?? []) document.querySelector<HTMLButtonElement>(`#groups [data-group="${CSS.escape(g)}"]`)?.click();
   if (s.follow) { asked = true; setFollow(true); }
@@ -439,14 +485,15 @@ function leaveFirstPerson() {
   $('first-person-hint').hidden = true;
   void awake?.release().catch(() => {}); awake = null;
 }
-$('perspective').addEventListener('click', async () => {
-  if (me) { leaveFirstPerson(); rerender(); return; }
+async function togglePerspective() {
+  // Whoever follows the position keeps doing so on the flat map.
+  if (me) { leaveFirstPerson(); rerender(!follow); if (follow && latest) mapView?.centreOn(latest, true); return; }
   // Before anything else: iOS demands the question right after the tap.
   const allowed = await requestSensors();
   const point = mePoint();
   if (!mapView || !point) return;
   me = true; compassWorks = false; compassChecked = false;
-  togglePanel(false); toggleGroups(false);
+  togglePanel(false);
   document.body.classList.add('first-person');
   $('perspective').setAttribute('aria-pressed', 'true');
   await mapView.startFirstPerson(point, pathDirection() ?? 0);
@@ -459,11 +506,12 @@ $('perspective').addEventListener('click', async () => {
   setTimeout(() => { compassChecked = true; alignFirstPerson(); }, 1500);
   if (gpsTimer === null) startGps();
   void keepAwake();
-});
+}
+$('perspective').addEventListener('click', () => void togglePerspective());
 
 // ---------- Search ----------
 const dialog = $<HTMLDialogElement>('search'), input = $<HTMLInputElement>('search-input');
-let side: Side = 'start';
+let side: Side = 'start', pick = (w: Choice) => choose(side, w);
 
 /** only: selection after a tap on an enclosure with several animals. */
 function showHits(only?: Place[]) {
@@ -477,7 +525,7 @@ function showHits(only?: Place[]) {
     z.setAttribute('aria-hidden', 'true');
     if (w && w !== 'gps') { z.dataset.icon = w.icon ?? ICONS[w.id] ?? ''; z.style.setProperty('--zone', badgeColor(w.id, w.zone)); if (IMAGES[w.id]) { z.dataset.image = ''; z.style.setProperty('--image', `url("${IMAGES[w.id]}")`); } }
     b.append(z, s, k);
-    b.onclick = () => { dialog.close(); choose(side, w); };
+    b.onclick = () => { dialog.close(); pick(w); };
     li.append(b);
     return li;
   };
@@ -512,6 +560,7 @@ function showHits(only?: Place[]) {
 }
 function openSearch(s: Side, only?: Place[]) {
   side = s;
+  pick = only ? (w) => showCard(w as Place) : (w) => choose(s, w);
   $('search-title').textContent = s === 'start' ? t('Wo startest du?') : t('Wohin möchtest du?');
   input.value = '';
   showHits(only);
@@ -562,23 +611,23 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('#groups button')) 
   if (on) groups.add(g);
   saveSnapshot();
   b.setAttribute('aria-pressed', String(on));
-  $('groups-toggle').classList.toggle('on', groups.size > 0);
   showGroups();
 });
-$('groups-toggle').addEventListener('click', () => toggleGroups(!$('groups').classList.contains('open')));
+$('compass').addEventListener('click', () => mapView?.north());
 $('overview').addEventListener('click', () => { setFollow(false); mapView?.fitView([]); });
 $('plan-start').addEventListener('click', () => openSearch('start'));
 $('where-to').addEventListener('click', () => openSearch('target'));
 $('clear-target').addEventListener('click', () => { state.target = null; rerender(); $($('summary').hidden ? 'where-to' : 'summary-toggle').focus(); });
 for (const id of ['panel-open', 'summary-toggle']) $(id).addEventListener('click', () => togglePanel(true));
 $('panel-close').addEventListener('click', () => togglePanel(false));
-$('map').addEventListener('click', () => { togglePanel(false); toggleGroups(false); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { togglePanel(false); toggleGroups(false); } });
+$('map').addEventListener('click', () => togglePanel(false));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { togglePanel(false); showCard(null); } });
 $('notice-close').addEventListener('click', () => { dismissed = gpsMessage; rerender(false); });
 $('me').addEventListener('click', () => {
   // In the 3D view after moving the map by hand: back to one's own position, which needs no GPS there.
   if (me && mapView?.resume()) { document.body.classList.remove('moved'); return; }
-  if (follow && latest) { setFollow(false); return; }
+  // The second tap looks ahead from one's own position, the third is the 3D button right beside it.
+  if (follow && latest) { void togglePerspective(); return; }
   asked = true;
   setFollow(true);
   if (latest) mapView?.centreOn(latest, true);
@@ -591,10 +640,9 @@ $('as-of').textContent = asOf;
 $('animal-info').addEventListener('click', () => { if (state.target) showInfo(state.target); });
 $('encyclopedia-open').addEventListener('click', () => showEncyclopedia());
 
-function tapAnimal(ids: string[]) {
+function tapMap(ids: string[]) {
   const choice = places.filter((o) => ids.includes(o.id) && o.points.length);
-  if (choice.length === 1) choose('target', choice[0]);
-  else if (choice.length) openSearch('target', choice);
+  if (choice.length > 1) openSearch('target', choice); else showCard(choice[0] ?? null);
 }
 
 startLists({
@@ -602,9 +650,10 @@ startLists({
   startName: () => (state.start === 'gps' ? (position ? t('Mein Standort') : null) : state.start?.name ?? null),
   needsStart: () => { if (!state.start) choose('start', 'gps'); },
   chooseTarget: (o) => choose('target', o),
+  showPlace: (o) => showCard(o),
   // Whoever walks with GPS keeps it.
   startsAt: (o) => { if (state.start !== 'gps' || !position) { choose('start', o); provisional = true; } },
-  showPlan: () => { state.target = null; togglePanel(false); rerender(); if (!$('plan').hidden) $('plan-go').focus(); },
+  showPlan: () => { showCard(null); state.target = null; togglePanel(false); rerender(); if (!$('plan').hidden) $('plan-go').focus(); },
   startsHere: () => {
     if (exact) { state.start = 'gps'; provisional = false; return; }
     const o = state.target!;
@@ -623,7 +672,7 @@ setInterval(() => { showSessions(); if (!$('plan').hidden) rerender(false); }, 1
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (isExpired()) { ready = false; location.reload(); return; } showSessions(); if (me) void keepAwake(); });
 // The map is large and needs WebGL. Search and track work without it.
 import('./map.ts').then(({ MapHandle }) => {
-  mapView = new MapHandle($('map'), tapAnimal, (byHand, whole) => { if (byHand) { moved = true; setFollow(false); if (me) document.body.classList.add('moved'); } $('overview').hidden = whole; saveSnapshot(); });
+  mapView = new MapHandle($('map'), tapMap, (p) => showCard(makePin(p)), (byHand, whole) => { if (byHand) { moved = true; setFollow(false); if (me) document.body.classList.add('moved'); } $('overview').hidden = whole; saveSnapshot(); });
   rerender(!previousState?.view);
   if (previousState?.view) mapView.setView(previousState.view);
   if (groups.size || state.stepFree) showGroups();
