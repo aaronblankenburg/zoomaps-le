@@ -97,6 +97,10 @@ test('Sessions, nearby, tour, directions, contrast, English', { timeout: 240_000
 
   await t.test('Tour: plan, next, reload, clear', async () => {
     await b.click('tour-open');
+    // Alphabetical within each themed zone. The name is the first text of the row.
+    const zones = await b.js("Object.values(Object.groupBy([...document.querySelectorAll('#list-content label')], (l) => [...document.querySelectorAll('#list-content li')].indexOf(l.closest('li')) - [...l.closest('li').parentElement.children].indexOf(l.closest('li')))).map((g) => g.map((l) => l.querySelector('.badge + span').firstChild.textContent))");
+    assert.ok(zones.length >= 6 && zones.flat().length > 70);
+    for (const l of zones) assert.deepEqual(l, [...l].sort((x, y) => x.localeCompare(y, 'de')));
     for (const id of ['okapi', 'koala', 'ozelot', 'riesenotter']) await b.js(`document.querySelector('#list-content input[value="${id}"]').click()`);
     assert.ok(await b.js("[...document.querySelectorAll('#list-content label')].every((l) => l.querySelector('.badge'))"));
     assert.match(await b.js("getComputedStyle(document.querySelector('input[value=okapi] + .badge')).backgroundImage"), /^url\("data:image\/svg/);

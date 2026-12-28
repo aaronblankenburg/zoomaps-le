@@ -302,7 +302,7 @@ function tourContent(): Node[] {
     bar.append(reset);
   }
   for (const zone of Object.keys(ZONES)) {
-    const l = places.filter((o) => o.zone === zone && o.points.length && (!o.kind || o.kind === 'attraction') && zone !== 'Eingang und Ausgang').map((o) => {
+    const l = places.filter((o) => o.zone === zone && o.points.length && (!o.kind || o.kind === 'attraction') && zone !== 'Eingang und Ausgang').sort((a, b) => a.name.localeCompare(b.name, 'de')).map((o) => {
       const k = document.createElement('input');
       k.type = 'checkbox';
       k.toggleAttribute('checked', wanted.has(o.id));
