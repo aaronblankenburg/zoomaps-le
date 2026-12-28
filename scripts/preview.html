@@ -102,7 +102,7 @@ for (const s of D.viewpoints) {
   show(el('circle', { cx: s.a[0], cy: s.a[1], r: 2.5, fill: s.tags.verified ? '#c2410c' : '#fff', stroke: '#c2410c', 'stroke-width': 2 }, G.view), s.name, s.tags);
 }
 const start = el('circle', { cx: D.entranceId[0], cy: D.entranceId[1], r: 5, fill: '#111', stroke: '#fff' }, svg);
-show(start, 'Haupteingang');
+show(start, 'Eingang');
 
 const gr = D.features.find((f) => f.kind === 'boundary').c[0];
 const xs = gr.map((p) => p[0]), ys = gr.map((p) => p[1]);

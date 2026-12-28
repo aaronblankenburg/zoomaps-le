@@ -60,8 +60,8 @@ export const GATES = ['main-entrance', 'exit', 'shop-exit'];
 export const NEAREST_WC = 'nearest-toilet';
 
 export const places: Place[] = [
-  gate('main-entrance', 'Haupteingang', graph.vertices[meta.entranceId]),
-  gate('exit', 'Ausgang', graph.vertices[meta.exit]),
+  gate('main-entrance', 'Eingang', graph.vertices[meta.entranceId]),
+  gate('exit', 'Ausgang Spät', graph.vertices[meta.exit]),
   // A place of its own: tours end at the turnstile, because the opening hours of the shop are not known.
   gate('shop-exit', 'Ausgang Zooshop', meta.shopExit),
   ...animals.map((e) => ({ ...details(e), zone: e.zone })),

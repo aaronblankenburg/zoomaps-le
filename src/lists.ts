@@ -294,7 +294,7 @@ function tourContent(): Node[] {
   go.disabled = !count || count > TOUR_MAX_STOPS;
   go.onclick = planNow;
   if (planning.sessions) out.push(paragraph(t('Mit Terminen rechnet die App {0} Min. je Fütterung oder Kommentierung und {1} Min. für jeden anderen Halt.', SESSION_MIN, STOP_MIN)));
-  out.push(paragraph(t('Kreuze an, was du sehen möchtest. Die App sucht eine Reihenfolge mit wenig Laufweg, ab deinem Start oder ab dem Haupteingang.')));
+  out.push(paragraph(t('Kreuze an, was du sehen möchtest. Die App sucht eine Reihenfolge mit wenig Laufweg, ab deinem Start oder ab dem Eingang.')));
   // Sticks to the bottom of the list and can be reached from every scroll position.
   const bar = el('div', 'bottom-bar', ...(count > TOUR_MAX_STOPS ? [el('p', 'warning', t('Höchstens {0} Ziele auf einmal.', TOUR_MAX_STOPS))] : []), go);
   if (wanted.size || seen.size) {

@@ -258,7 +258,7 @@ test('Controls in phone format', { timeout: 90_000 }, async (t) => {
     for (const [name, lat, lon, exact] of [['außerhalb', 51.3, 12.3, 10], ['inaccurate', 51.3505, 12.3683, 90], ['im Zoo', 51.3505, 12.3683, 10]]) {
       await place(lat, lon, exact);
       await b.openPage(`?fresh=${encodeURIComponent(name)}`);
-      await b.choose('start', 'haupteingang');
+      await b.choose('start', 'eingang');
       await b.choose('target', 'koala');
       await b.waitFor("!document.getElementById('overview').hidden");
       await new Promise((ok) => setTimeout(ok, 800));

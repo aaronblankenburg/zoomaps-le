@@ -80,7 +80,7 @@ export const TEXTS: Record<string, string> = {
   'nicht gefährdet': 'least concern', 'potenziell gefährdet': 'near threatened', gefährdet: 'vulnerable', 'stark gefährdet': 'endangered', 'vom Aussterben bedroht': 'critically endangered', 'in der Natur ausgestorben': 'extinct in the wild', 'zu wenig bekannt': 'data deficient',
   Säugetier: 'Mammal', Vogel: 'Bird', Reptil: 'Reptile', Amphibie: 'Amphibian', Fisch: 'Fish', Wirbelloses: 'Invertebrate', Säugetiere: 'Mammals', Vögel: 'Birds', Reptilien: 'Reptiles', Amphibien: 'Amphibians', Fische: 'Fish', Wirbellose: 'Invertebrates',
   gesehen: 'seen', 'heute gesehen': 'seen today', 'nächstes Ziel': 'next stop', 'Deine Reihenfolge': 'Your order', 'Tour planen': 'Plan tour', 'Tour neu planen': 'Plan tour again',
-  'Kreuze an, was du sehen möchtest. Die App sucht eine Reihenfolge mit wenig Laufweg, ab deinem Start oder ab dem Haupteingang.': 'Tick what you want to see. The app looks for an order with little walking, from your start or from the main entrance.',
+  'Kreuze an, was du sehen möchtest. Die App sucht eine Reihenfolge mit wenig Laufweg, ab deinem Start oder ab dem Eingang.': 'Tick what you want to see. The app looks for an order with little walking, from your start or from the entrance.',
   'Höchstens {0} Ziele auf einmal.': 'No more than {0} stops at a time.', 'Auswahl löschen': 'Clear selection',
   'Ziel {0} von {1}: {2}': 'Stop {0} of {1}: {2}', 'Halt {0}: {1}': 'Stop {0}: {1}', 'Zurück zur Tour': 'Back to tour', 'Tour beenden': 'End tour', 'Gesehen, weiter': 'Seen, next',
   // Directions as text
@@ -94,7 +94,7 @@ export const TEXTS: Record<string, string> = {
 export const NAMES: Record<string, string> = {
   'Eingang und Ausgang': 'Entrance and exit', 'Gründer-Garten': 'Founders’ Garden', Asien: 'Asia', Pongoland: 'Pongoland', Afrika: 'Africa', Südamerika: 'South America', Gondwanaland: 'Gondwanaland',
   'Essen und Trinken': 'Food and drink', 'Toiletten (WC)': 'Toilets', Spielplätze: 'Playgrounds', Erlebnisse: 'Attractions', Service: 'Services',
-  Haupteingang: 'Main entrance', Ausgang: 'Exit', 'Ausgang Zooshop': 'Zoo shop exit', 'Nächste Toilette': 'Nearest toilet',
+  Eingang: 'Entrance', 'Ausgang Spät': 'Late exit', 'Ausgang Zooshop': 'Zoo shop exit', 'Nächste Toilette': 'Nearest toilet',
   Krallenaffen: 'Marmosets and tamarins', Quallen: 'Jellyfish', 'Fische (Aquarium)': 'Fish (aquarium)', 'Krokodile/Reptilien (Terrarium)': 'Crocodiles/reptiles (terrarium)', Koala: 'Koala', Wellensittich: 'Budgerigar',
   Lippenbär: 'Sloth bear', Rhesusaffe: 'Rhesus macaque', Loris: 'Lorikeets', Schneeleopard: 'Snow leopard', 'Roter Panda': 'Red panda', Gänsegeier: 'Griffon vulture', Pfau: 'Peafowl',
   'Asiatischer Elefant': 'Asian elephant', Schuppentier: 'Pangolin', Anoa: 'Anoa', Pustelschwein: 'Warty pig', Wildpferd: 'Wild horse', Amurtiger: 'Amur tiger', Amurleopard: 'Amur leopard',

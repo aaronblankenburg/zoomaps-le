@@ -30,7 +30,7 @@ test('Sessions, nearby, tour, directions, contrast, English', { timeout: 240_000
     assert.deepEqual((await signs('next')).sort(), ['14:30, Pinguine, Kommentierung, Pinguinküste', '14:30, Schabrackentapir, Kommentierung, Gondwanaland']);
     assert.match(await b.text('now'), /Termine jetzt: Afrikanische Raubtiere, Riesenotter\s+14:30 Schabrackentapir, Pinguine/);
     assert.ok(await b.js("document.getElementById('now').getBoundingClientRect().right <= innerWidth"));
-    await b.choose('start', 'haupteingang');
+    await b.choose('start', 'eingang');
     await b.click('now');
     assert.match(await list(), /Gerade begonnen[^]*Als Nächstes[^]*in 25 Min\. · \d+ Min\. Weg[^]*Später[^]*Vorbei/);
     await row('Pinguine');
@@ -38,7 +38,7 @@ test('Sessions, nearby, tour, directions, contrast, English', { timeout: 240_000
     assert.match(await b.text('result'), /Heute hier: 14:30 Kommentierung/);
     await b.js("document.querySelector('.sign.running').click()");
     assert.match(await b.text('card'), /Löwe|Riesenotter/);
-    assert.match(await b.text('card'), /\d+ Min\. ab Haupteingang/);
+    assert.match(await b.text('card'), /\d+ Min\. ab Eingang/);
     await b.click('card-route');
     assert.match(await b.text('target'), /Löwe|Riesenotter/);
   });
@@ -252,7 +252,7 @@ test('Sessions, nearby, tour, directions, contrast, English', { timeout: 240_000
         for (const id of ['okapi', 'koala', 'ozelot', 'capybara', 'schuppentier']) await b.js(`(() => { const k = document.querySelector('#list-content input[value="${id}"]'); if (!k.checked) k.click(); })()`);
         await b.js("document.querySelector('#list-content .primary').click()");
       }
-      await b.choose('start', 'haupteingang');
+      await b.choose('start', 'eingang');
       assert.match(await b.text('plan-text'), matches, time);
     };
     await at('2026-12-30T12:00:00+01:00', /schließt heute um 17 Uhr\. Zum Anschauen/);
@@ -333,7 +333,7 @@ test('Sessions, nearby, tour, directions, contrast, English', { timeout: 240_000
     await b.js('localStorage.clear()');
     await b.next('?fresh=b2');
     // On its own the route leads to the nearest viewpoint.
-    await b.choose('start', 'haupteingang');
+    await b.choose('start', 'eingang');
     await b.choose('target', 'bonobo');
     const individually = await metres();
     // With the giraffe afterwards a more distant one pays off.
@@ -348,7 +348,7 @@ test('Sessions, nearby, tour, directions, contrast, English', { timeout: 240_000
   });
 
   await t.test('First-person view: turns and tilts with the phone, without a compass with the route', async () => {
-    await b.choose('start', 'haupteingang');
+    await b.choose('start', 'eingang');
     await b.choose('target', 'okapi');
     await b.click('perspective');
     await b.waitFor("!document.getElementById('first-person-hint').hidden");
