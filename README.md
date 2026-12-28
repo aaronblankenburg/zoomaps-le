@@ -1,4 +1,4 @@
-# Zoopfad LE
+# ZooMaps LE
 
 Fußgänger-Navigation für den Zoo Leipzig. Inoffizielles Projekt, nicht mit der Zoo Leipzig GmbH verbunden.
 

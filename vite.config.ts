@@ -9,7 +9,7 @@ import { defineConfig, type Plugin } from 'vite';
 function offline(): Plugin {
   let target = 'dist';
   return {
-    name: 'zoopfad-offline',
+    name: 'zoomaps-offline',
     apply: 'build',
     configResolved(c) { target = c.build.outDir; },
     async closeBundle() {
@@ -32,7 +32,7 @@ function editing(): Plugin {
   let quietUntil = 0;
   let queue: Promise<unknown> = Promise.resolve();
   return {
-    name: 'zoopfad-editing',
+    name: 'zoomaps-editing',
     apply: 'serve',
     configureServer(server) {
       const applyEdit = async (input: string) => {

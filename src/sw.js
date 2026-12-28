@@ -1,6 +1,6 @@
 // Template. vite.config.ts fills in the file list and version during the build.
 const FILES = /*FILES*/[];
-const PREFIX = 'zoopfad-';
+const PREFIX = 'zoomaps-';
 const CACHE = PREFIX + /*VERSION*/'';
 
 self.addEventListener('install', (e) => {

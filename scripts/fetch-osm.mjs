@@ -13,7 +13,7 @@ const query = await readFile(new URL('./overpass.ql', import.meta.url), 'utf8');
 
 const response = await fetch(ENDPOINT, {
   method: 'POST',
-  headers: { 'User-Agent': 'zoopfad-datencheck/0.1' },
+  headers: { 'User-Agent': 'zoomaps-datencheck/0.1' },
   body: new URLSearchParams({ data: query }),
   signal: AbortSignal.timeout(120_000),
 });

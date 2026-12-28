@@ -1,7 +1,7 @@
 /** English texts, keyed by the German text. test/english.test.ts checks that none is missing. */
 export const TEXTS: Record<string, string> = {
   // Page
-  'Zoopfad LE – inoffizieller Wegweiser für den Zoo Leipzig': 'Zoopfad LE – unofficial guide to Leipzig Zoo',
+  'ZooMaps LE – inoffizieller Wegweiser für den Zoo Leipzig': 'ZooMaps LE – unofficial guide to Leipzig Zoo',
   'Die Karte lässt sich auf diesem Gerät nicht anzeigen. Strecke und Gehzeit funktionieren trotzdem.': 'The map cannot be shown on this device. Distance and walking time still work.',
   '© OpenStreetMap-Mitwirkende': '© OpenStreetMap contributors', 'Ganzer Zoo': 'Whole zoo', 'Orte einblenden': 'Show places', Essen: 'Food', WC: 'Toilets', 'Karte nach Norden ausrichten': 'Turn map to north', Route: 'Route', 'Start hier': 'Start here', Info: 'Info',
   'Punkt auf der Karte': 'Point on the map', 'Hier ist kein Weg in der Nähe.': 'There is no path nearby.', '{0} Min. ab {1}': '{0} min from {1}',
@@ -33,14 +33,14 @@ export const TEXTS: Record<string, string> = {
   'Laut Zoo sind die meisten Wege breit und Höhenunterschiede über Rampen erreichbar. Aufzüge gibt es im Elefantentempel und in Gondwanaland, auch die Bootsfahrt ist rollstuhlgerecht. Der Zoo verleiht Rollstühle kostenfrei gegen Kaution, mit Voranmeldung unter':
     'According to the zoo, most paths are wide and height differences have ramps. There are lifts in the elephant temple and in Gondwanaland, and the boat ride is wheelchair accessible. The zoo lends wheelchairs free of charge against a deposit, booked in advance on',
   '0341 5933-385': '+49 341 5933-385', 'Barrierefreiheit im Zoo': 'Accessibility at the zoo (German)',
-  'Über Zoopfad LE': 'About Zoopfad LE', 'Inoffizielles Projekt, nicht mit der Zoo Leipzig GmbH verbunden.': 'Unofficial project, not affiliated with Zoo Leipzig GmbH.',
+  'Über ZooMaps LE': 'About ZooMaps LE', 'Inoffizielles Projekt, nicht mit der Zoo Leipzig GmbH verbunden.': 'Unofficial project, not affiliated with Zoo Leipzig GmbH.',
   'Die Wege stammen aus OpenStreetMap, Stand': 'Paths come from OpenStreetMap, as of',
   '. Sperrungen und Umbauten vor Ort können abweichen. Es gilt die Beschilderung im Zoo.': '. Closures and building work may differ on site. Always follow the signs in the zoo.',
   'Dein Standort bleibt im Browser und wird weder gespeichert noch gesendet. Es gibt kein Tracking und keine Cookies. Merkliste und Einstellungen bleiben auf diesem Gerät.':
     'Your location stays in the browser and is neither stored nor sent. No tracking, no cookies. Your list and settings stay on this device.',
   Datenschutzerklärung: 'Privacy policy (German)', 'Kartendaten:': 'Map data:',
   '. Einzelne Orte sind von Hand gesetzt, teils nach Luftbildern. Luftbilder und Gebäudemodelle (geändert): GeoSN,': '. Some places were set by hand, partly from aerial images. Aerial images and building models (modified): GeoSN,',
-  '. Kartendarstellung:': '. Map rendering:', '. Überschriften:': '. Headings:', 'Zoopfad LE braucht JavaScript.': 'Zoopfad LE needs JavaScript.',
+  '. Kartendarstellung:': '. Map rendering:', '. Überschriften:': '. Headings:', 'ZooMaps LE braucht JavaScript.': 'ZooMaps LE needs JavaScript.',
   // Route and position
   'Karte des Zoogeländes': 'Map of the zoo', 'Tier oder Standort wählen': 'Choose animal or location', 'Tier oder Ort wählen': 'Choose animal or place',
   'Mein Standort': 'My location', 'Du bist schon da': 'You are already there', '{0} Min.': '{0} min', 'Route führt über Treppen.': 'This route uses stairs.',

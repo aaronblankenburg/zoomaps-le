@@ -1,6 +1,6 @@
 {
-  "name": "Zoopfad LE – inoffizieller Wegweiser für den Zoo Leipzig",
-  "short_name": "Zoopfad",
+  "name": "ZooMaps LE – inoffizieller Wegweiser für den Zoo Leipzig",
+  "short_name": "ZooMaps",
   "description": "Kürzester Fußweg von Tier zu Tier, auch offline. Inoffizielles Projekt.",
   "lang": "de",
   "start_url": "./",

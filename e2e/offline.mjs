@@ -39,7 +39,7 @@ test('Offline and new version', { timeout: 90_000 }, async (t) => {
     assert.doesNotMatch(await b.js('document.title'), /^V2/);
     await b.click('update-load');
     await b.waitFor("document.title.startsWith('V2')");
-    assert.deepEqual(await b.js('caches.keys()'), ['zoopfad-v2']);
+    assert.deepEqual(await b.js('caches.keys()'), ['zoomaps-v2']);
     assert.deepEqual(b.errors(), []);
   });
 });

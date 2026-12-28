@@ -7,13 +7,13 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize } from 'node:path';
 
-const PATHNAME = '/zoopfad-le/';
+const PATHNAME = '/zoomaps-le/';
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 /** externalUrl: address of a server that is already running, instead of dist/. */
 export async function startBrowser(externalUrl) {
-  const profileFolder = await mkdtemp(join(tmpdir(), 'zoopfad-'));
+  const profileFolder = await mkdtemp(join(tmpdir(), 'zoomaps-'));
   const site = join(profileFolder, 'site');
   if (!externalUrl) await cp(new URL('../dist', import.meta.url), site, { recursive: true });
   const server = createServer(async (q, r) => {

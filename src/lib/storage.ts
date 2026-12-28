@@ -11,6 +11,7 @@ export interface Saved {
   // Zoo visit, valid for the day only
   day?: string; wishlist?: string[]; seen?: string[]; tour?: { stops: string[][]; index: number; preview?: boolean; sessions?: (number | null)[] }; snapshot?: Snapshot;
 }
+/** Former name of the app. Kept, so that saved tours survive the renaming. */
 const STORAGE_KEY = 'zoopfad-le';
 // Key of earlier versions with German field names. Its settings are not carried over.
 try { globalThis.localStorage?.removeItem('zoopfad'); } catch { /* private mode */ }
