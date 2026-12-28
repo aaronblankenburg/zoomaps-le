@@ -7,7 +7,8 @@ npm install
 npm run dev      # Entwicklung, mit „Orte bearbeiten“ auf der Karte
 npm run build    # fertige Seite in dist/
 npm run preview  # dist/ lokal ansehen, auch offline
-npm test         # Routing, Graph und Daten
+npm test         # Unit-Tests: Routing, Daten und Oberfläche im simulierten Browser
+npm run test:coverage # dasselbe mit Testabdeckung, unter 90 % ein Fehler
 npm run test:app # App in Chrome: Bedienung, GPS, offline (vorher bauen)
 ```
 
@@ -25,7 +26,7 @@ Voraussetzung ist Node ab Version 22.18, für `test:app` zusätzlich Chrome (and
 | `data/osm/` | OSM-Rohdaten und Zuschnitt auf das Zoogelände, nie von Hand ändern |
 | `data/animals.json`, `data/facilities.json`, `data/sessions.json`, `data/opening-hours.json`, `data/corrections.geojson`, `data/zoo-map-comparison.json` | Von Hand gepflegt |
 | `data/graph.json`, `data/map.json`, `data/REPORT.md` | Erzeugt, aber eingecheckt |
-| `test/`, `e2e/` | Tests ohne und mit Browser |
+| `test/`, `e2e/` | Unit-Tests (`test/ui/` mit simuliertem Browser und nachgebauter Karte) und Tests in Chrome |
 
 ## Daten-Befehle
 
