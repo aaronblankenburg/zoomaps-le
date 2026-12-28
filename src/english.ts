@@ -102,7 +102,7 @@ export const NAMES: Record<string, string> = {
   'Weitere Hirschart (Waldgehege)': 'Another deer species (forest enclosure)', Okapi: 'Okapi', Giraffe: 'Giraffe', 'Flamingo (Afrika)': 'Flamingo (Africa)', Zebra: 'Zebra', Säbelantilope: 'Scimitar oryx', Löwe: 'Lion',
   Erdmännchen: 'Meerkat', Hyäne: 'Hyena', 'Ziegen (Streichelkral Kiwara-Dorf)': 'Goats (petting enclosure, Kiwara village)', Thomsongazelle: 'Thomson’s gazelle', Spitzmaulnashorn: 'Black rhinoceros', Gepard: 'Cheetah',
   Husarenaffe: 'Patas monkey', Stachelschwein: 'Porcupine', Lama: 'Llama', 'Aras (Amazonien)': 'Macaws (Amazonia)', Meerschweinchen: 'Guinea pig', Capybara: 'Capybara', 'Chaco-Pekari': 'Chacoan peccary',
-  Mähnenwolf: 'Maned wolf', 'Großer Ameisenbär': 'Giant anteater', Guanako: 'Guanaco', Nandu: 'Rhea', Humboldtpinguin: 'Humboldt penguin', 'Seevögel/Pelikan (Feuerland)': 'Seabirds/pelican (Tierra del Fuego)', Pudu: 'Pudu',
+  Mähnenwolf: 'Maned wolf', 'Großer Ameisenbär': 'Giant anteater', Guanako: 'Guanaco', Nandu: 'Rhea', Humboldtpinguin: 'Humboldt penguin', 'Seevögel/Pelikan (Feuerland)': 'Seabirds/pelican (Tierra del Fuego)', Pudu: 'Pudu', Truthahngeier: 'Turkey vulture',
   'Kalifornischer Seelöwe': 'California sea lion', 'Ziegen (El Ranchito)': 'Goats (El Ranchito)', 'Flamingo (Südamerika)': 'Flamingo (South America)', Faultier: 'Sloth', Riesenotter: 'Giant otter', Ozelot: 'Ocelot',
   Kronenmaki: 'Crowned lemur', Strahlenschildkröte: 'Radiated tortoise', 'Kirk-Dikdik': 'Kirk’s dik-dik', Eulenkopfmeerkatze: 'Owl-faced monkey', Zwergflusspferd: 'Pygmy hippopotamus', Dianameerkatze: 'Diana monkey',
   Fischkatze: 'Fishing cat', Zwergotter: 'Small-clawed otter', 'Braune Landschildkröte': 'Asian forest tortoise', 'Sunda-Gavial': 'False gharial', Komodowaran: 'Komodo dragon', Schabrackentapir: 'Malayan tapir',
@@ -132,6 +132,7 @@ export const NAMES: Record<string, string> = {
 export const HINTS: [de: string, en: string][] = [
   ['Ziel ist der Eingang der Halle.', 'The route ends at the entrance of the hall.'],
   ['Im Winter eventuell nur eingeschränkt zu sehen.', 'May be visible only at times in winter.'],
+  ['Standort nur ungefähr, aus der Lage der Pudu-Anlage abgeleitet.', 'Approximate location, derived from the position of the pudu enclosure.'],
   ['Anlage wird laut Zooplan noch umgestaltet.', 'According to the zoo map, this enclosure is still being redesigned.'],
   ['Standort nur ungefähr, aus der Nachbarschaft im Zooplan abgeleitet.', 'Approximate location, derived from its neighbours on the zoo map.'],
   ['In der Halle Gondwanaland.', 'Inside the Gondwanaland hall.'], ['Platz in der Halle nur ungefähr.', 'Position inside the hall is approximate.'],

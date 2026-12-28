@@ -23,6 +23,7 @@ const FILE_NAMES: Record<string, string> = {
   'seevoegel-pelikan-feuerland': 'pelican',
   stachelschwein: 'porcupine',
   thomsongazelle: 'thomsons-gazelle',
+  truthahngeier: 'turkey-vulture',
   weissnackenkranich: 'white-naped-crane',
 };
 export const IMAGES: Record<string, string> = Object.fromEntries(Object.entries(FILE_NAMES).map(([id, name]) => [id, files[`./animal-images/${name}.svg`]]));

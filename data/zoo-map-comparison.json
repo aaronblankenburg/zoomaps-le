@@ -1,5 +1,5 @@
 {
- "_note": "Von Hand gepflegt. Fakten (Namen, Bereiche, Einschränkungen) aus dem Zooplan, Stand Oktober 2026. source: text = im Plan benannt, image = nur abgebildet, Bestimmung unsicher. match: animal = Tier in OSM benannt, structure = nur Gebäude/Anlage, missing = nichts gefunden. status: winter = im Winter evtl. eingeschränkt, rebuilding = Anlage soll umgestaltet werden (kann trotzdem offen sein). lookouts: Aussichtspunkte und Eingänge aus OSM, an denen man das Tier vermutlich sieht. placement: neighbour = Standort nicht gemessen, sondern aus der Nachbarschaft im Plan abgeleitet und an einem OSM-Objekt verankert. hall: Wegpunkt in Gondwanaland, abgeleitet aus der Reihenfolge der Stationen am Rundweg im Plan, nicht gemessen. facilities: Orte aus Legende und Symbolen des Plans, osm = Objekt an dieser Stelle. Mit placement: neighbour ist es nur der Anker, shift verschiebt um Meter nach Ost/Nord.",
+ "_note": "Von Hand gepflegt. Fakten (Namen, Bereiche, Einschränkungen) aus dem Zooplan, Stand Oktober 2026. source: text = im Plan benannt, image = nur abgebildet, Bestimmung unsicher, news = Meldung auf der Zoo-Website. match: animal = Tier in OSM benannt, structure = nur Gebäude/Anlage, missing = nichts gefunden. status: winter = im Winter evtl. eingeschränkt, rebuilding = Anlage soll umgestaltet werden (kann trotzdem offen sein). lookouts: Aussichtspunkte und Eingänge aus OSM, an denen man das Tier vermutlich sieht. placement: neighbour = Standort nicht gemessen, sondern aus der Nachbarschaft im Plan abgeleitet und an einem OSM-Objekt verankert. hall: Wegpunkt in Gondwanaland, abgeleitet aus der Reihenfolge der Stationen am Rundweg im Plan, nicht gemessen. facilities: Orte aus Legende und Symbolen des Plans, osm = Objekt an dieser Stelle. Mit placement: neighbour ist es nur der Anker, shift verschiebt um Meter nach Ost/Nord.",
  "zoo_map_as_of": "2026-10",
  "animals": [
   {
@@ -674,6 +674,18 @@
    ],
    "placement": "neighbour",
    "hint": "Im Plan an der Südspitze von Feuerland, passt zu einem Gehege, das in OSM widersprüchlich als Papagei/Mähnenrobbe erfasst ist. Laut Zoo-Meldung vom Dezember 2026 eröffnet"
+  },
+  {
+   "name": "Truthahngeier",
+   "zone": "Südamerika",
+   "plan_no": "–",
+   "source": "news",
+   "match": "structure",
+   "osm": [
+    "way/1376676854"
+   ],
+   "placement": "neighbour",
+   "hint": "Nicht im Plan. Laut Zoo-Meldung vom Dezember 2026 zwei Tiere in der neuen Pudu-Anlage"
   },
   {
    "name": "Kalifornischer Seelöwe",

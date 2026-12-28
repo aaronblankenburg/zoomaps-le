@@ -1680,6 +1680,43 @@
    ]
   },
   {
+   "id": "truthahngeier",
+   "name": "Truthahngeier",
+   "name_en": "Turkey vulture",
+   "scientific": "Cathartes aura",
+   "group": "Vogel",
+   "zone": "Südamerika",
+   "target": "truthahngeier",
+   "status": "LC",
+   "text": [
+    "Er findet Aas mit der Nase, was unter Vögeln selten ist. Königsgeier und Kondore riechen nicht so weit und fliegen ihm einfach hinterher. Sein kahler, roter Kopf erinnert an einen Truthahn.",
+    "It sniffs out carrion, a rare skill among birds. King vultures and condors cannot smell as far, so they simply follow it. Its bald red head resembles that of a turkey."
+   ],
+   "facts": {
+    "habitat": [
+     "Offenes Land, Wälder und Wüsten vom Süden Kanadas bis Feuerland",
+     "Open country, forests and deserts from southern Canada to Tierra del Fuego"
+    ],
+    "size": [
+     "Etwa 64 bis 76 cm lang, bis 2 m Spannweite",
+     "About 64 to 76 cm long, wingspan up to 2 m"
+    ],
+    "weight": [
+     "0,85 bis 2 kg",
+     "0.85 to 2 kg"
+    ],
+    "diet": [
+     "Fast nur Aas",
+     "Almost only carrion"
+    ]
+   },
+   "sources": [
+    "https://de.wikipedia.org/wiki/Truthahngeier",
+    "https://en.wikipedia.org/wiki/Turkey_vulture",
+    "https://www.wikidata.org/wiki/Q245181"
+   ]
+  },
+  {
    "id": "orang-utan",
    "name": "Sumatra-Orang-Utan",
    "name_en": "Sumatran orangutan",

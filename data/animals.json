@@ -653,6 +653,16 @@
   ]
  },
  {
+  "id": "truthahngeier",
+  "name": "Truthahngeier",
+  "zone": "Südamerika",
+  "status": "active",
+  "hint": "Standort nur ungefähr, aus der Lage der Pudu-Anlage abgeleitet.",
+  "viewpoints": [
+   {"lat":51.34729,"lon":12.368685,"verified":false}
+  ]
+ },
+ {
   "id": "kalifornischer-seeloewe",
   "name": "Kalifornischer Seelöwe",
   "zone": "Südamerika",
