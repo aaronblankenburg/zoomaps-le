@@ -52,7 +52,7 @@ export const TEXTS: Record<string, string> = {
   'Zwischen diesen Punkten ist kein offener Weg bekannt.': 'No open path between these points is known.',
   'In deiner Nähe ist kein Weg bekannt. Bitte wähle den Start von Hand.': 'No path is known near you. Please choose the start manually.',
   'Dieser Browser gibt hier keinen Standort frei. Bitte wähle den Start von Hand.': 'This browser does not share your location here. Please choose the start manually.',
-  'Standort wird gesucht …': 'Finding your location …', 'Du bist gerade nicht im Zoo. Bitte wähle den Start von Hand.': 'You are not in the zoo right now. Please choose the start manually.',
+  'Standort wird gesucht …': 'Finding your location …', 'Du bist gerade nicht im Zoo.': 'You are not in the zoo right now.', 'Du bist gerade nicht im Zoo. Die Route beginnt am Eingang.': 'You are not in the zoo right now. The route starts at the entrance.', 'Bis dahin beginnt die Route am Eingang.': 'Until then the route starts at the entrance.',
   'Dein Standort ist nur auf {0} m genau.': 'Your location is only accurate to {0} m.', 'Die Route beginnt am letzten genauen Standort.': 'The route starts at your last accurate location.',
   'Warte kurz im Freien oder wähle den Start von Hand.': 'Wait a moment outdoors or choose the start manually.',
   'Der Zugriff auf den Standort ist nicht erlaubt. Du kannst ihn in den Browser-Einstellungen freigeben oder den Start von Hand wählen.': 'Location access is not allowed. You can enable it in your browser settings or choose the start manually.',

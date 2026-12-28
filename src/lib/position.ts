@@ -3,13 +3,13 @@ import { inRing, projectPoint, type Point } from './geo.ts';
 export interface Position { point: Point; accuracy: number }
 export type Verdict = 'good' | 'inaccurate' | 'outside';
 
-/** Outside only counts if the accuracy circle no longer touches the grounds either. */
-export function assess({ point, accuracy }: Position, boundary: Point[], maxError: number): Verdict {
-  if (!inRing(point, boundary)) {
-    let border = Infinity;
-    for (let i = 1; i < boundary.length; i++) border = Math.min(border, projectPoint(point, boundary[i - 1], boundary[i]).offset);
-    if (border > accuracy) return 'outside';
-  }
+/** Metres to the grounds, 0 inside. */
+export const distanceToZoo = (point: Point, boundary: Point[]) =>
+  (inRing(point, boundary) ? 0 : Math.min(...boundary.slice(1).map((p, i) => projectPoint(point, boundary[i], p).offset)));
+
+/** Outside only counts beyond the buffer and if the accuracy circle no longer touches the grounds either. */
+export function assess({ point, accuracy }: Position, boundary: Point[], maxError: number, buffer: number): Verdict {
+  if (distanceToZoo(point, boundary) > Math.max(accuracy, buffer)) return 'outside';
   return accuracy > maxError ? 'inaccurate' : 'good';
 }
 

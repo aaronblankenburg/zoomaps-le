@@ -123,14 +123,14 @@ test('Without route and compass the walking direction counts', async () => {
   await p.settle();
 });
 
-test('Outside the zoo: notice, no following, no route', () => {
+test('Outside the zoo: notice, no following, route from the entrance', () => {
   p.choose('target', 'Koala');
   if (!following()) p.click('me');
   assert.equal(following(), true);
   p.gps(OUTSIDE);
-  assert.match(p.text('notice'), /Du bist gerade nicht im Zoo/);
+  assert.match(p.text('notice'), /Du bist gerade nicht im Zoo\. Die Route beginnt am Eingang\./);
   assert.equal(following(), false);
-  assert.match(p.text('summary'), /Koala Standort wird gesucht/);
+  assert.match(p.text('summary'), /^\d+ Min\. · \d+ m Koala$/);
 });
 
 test('Permission refused: explains and stops asking', () => {

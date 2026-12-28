@@ -215,7 +215,9 @@ test('Controls in phone format', { timeout: 90_000 }, async (t) => {
     await setPermission('granted');
     await place(51.34, 12.38, 10);
     await gps();
-    await notice('nicht im Zoo');
+    await notice('Die Route beginnt am Eingang');
+    assert.match(await b.text('start'), /Eingang/);
+    assert.match(await b.text('result'), /Min\./);
     await place(51.3505, 12.3683, 85);
     await gps();
     await notice('85 m genau');

@@ -12,7 +12,7 @@ npm run test:coverage # dasselbe mit Testabdeckung, unter 90 % ein Fehler
 npm run test:app # App in Chrome: Bedienung, GPS, offline (vorher bauen)
 ```
 
-Die App kommt ohne Server aus und lädt nichts von Dritten. Alle Pfade sind relativ, deshalb läuft sie unter jedem Unterpfad von GitHub Pages. Gehtempo und GPS-Grenzen stehen in `src/config.ts`.
+Die App kommt ohne Server aus und lädt nichts von Dritten. Alle Pfade sind relativ, deshalb läuft sie unter jedem Unterpfad von GitHub Pages. Gehtempo und GPS-Grenzen stehen in `src/config.ts`. Wer mehr als 100 m vom Zoo entfernt ist, plant wohl zu Hause: Dann beginnt die Route am Eingang, bis ein Standort im Zoo oder ein anderer Start vorliegt.
 
 Voraussetzung ist Node ab Version 22.18, für `test:app` zusätzlich Chrome (anderer Pfad über `CHROME=…`).
 

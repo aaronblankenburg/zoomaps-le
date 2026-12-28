@@ -1,7 +1,7 @@
 // Here instead of in map.ts: if loading it failed there, the whole map would not appear.
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
-import { WALKING_SPEED_KMH, GPS_MAX_OFFSET_M, GPS_MAX_ERROR_M, MAX_OFFSET_M } from './config.ts';
+import { AWAY_M, WALKING_SPEED_KMH, GPS_MAX_OFFSET_M, GPS_MAX_ERROR_M, MAX_OFFSET_M } from './config.ts';
 import { GATES, graph, hall, map as mapData, NEAREST_WC, places, wheelchairWc, asOf, type Place } from './data.ts';
 import { haversine, inRing, type Point } from './lib/geo.ts';
 import { snapToEdge, usable, findRoute, walkMinutes, pathsFrom, type Offset, type Snap, type Route } from './lib/route.ts';
@@ -10,7 +10,7 @@ import { STOP_MIN } from './lib/schedule.ts';
 import { isExpired, loadSaved, saveState, type Snapshot } from './lib/storage.ts';
 import { rotation, mapPitch, rounded } from './lib/heading.ts';
 import { watchAttitude, requestSensors } from './attitude.ts';
-import { assess, type Position } from './lib/position.ts';
+import { assess, distanceToZoo, type Position } from './lib/position.ts';
 import { search } from './lib/search.ts';
 import { hasInfo, minorSpecies, loadSpecies, whereText, showSpecies, showInfo, showEncyclopedia } from './encyclopedia.ts';
 import { zooMinutes } from './lib/sessions.ts';
@@ -33,6 +33,7 @@ let gpsMessage = '';
 let gpsTimer: number | null = null;
 let exact = false; // the last report was usable, so position is up to date
 let provisional = false; // start only set as a substitute, the next good position replaces it
+let away = false; // far from the zoo: the entrance stands in for the position
 let asked = false; // position requested through the button on the map
 let dismissed = ''; // notice that has already been closed
 let latest: Point | null = null; // inaccurate ones too, as shown on the map
@@ -47,10 +48,11 @@ const makePin = (point: Point): Place => ({ id: PIN, name: t('Punkt auf der Kart
 interface Candidate { snap: Snap; place: Point; verified: boolean }
 const options = () => ({ stepFree: state.stepFree });
 
+const snapPosition = (p: Point) => snapToEdge(graph, p, { ...options(), max: GPS_MAX_OFFSET_M, indoorPenalty: inRing(p, hall) ? 0 : 10 });
 function snaps(w: Choice): Candidate[] {
   if (w === 'gps') {
     if (!position) return [];
-    const snap = snapToEdge(graph, position.point, { ...options(), max: GPS_MAX_OFFSET_M, indoorPenalty: inRing(position.point, hall) ? 0 : 10 });
+    const snap = snapPosition(position.point);
     return snap ? [{ snap, place: position.point, verified: true }] : [];
   }
   const points = w?.id === NEAREST_WC && state.stepFree ? wheelchairWc : w?.points ?? [];
@@ -105,7 +107,7 @@ function track(from: Choice, stops: Place[]) {
   }
   return { ...s, end: from };
 }
-const exit = places.find((o) => o.id === 'exit')!;
+const exit = places.find((o) => o.id === 'exit')!, entrance = places.find((o) => o.id === 'main-entrance')!;
 /** With 25 stops the calculation is not free, but GPS reports every second. */
 function cachedLegs() {
   let old = '', value: { tour: ReturnType<typeof track>; wayOut: ReturnType<typeof track> };
@@ -122,7 +124,7 @@ const planLegs = cachedLegs(), remainingLegs = cachedLegs();
 /** Preview of the whole tour: track on the map, walking time, length and whether the opening hours suffice. */
 function showPlan(plan: NonNullable<ReturnType<typeof tourPlan>>, fitAll: boolean) {
   // After a reload no start has been chosen yet.
-  if (!state.start) { state.start = places.find((o) => o.id === 'main-entrance')!; provisional = true; $('start').querySelector('span')!.textContent = state.start.name; $('start').classList.remove('empty'); }
+  if (!state.start) { state.start = entrance; provisional = true; $('start').querySelector('span')!.textContent = state.start.name; $('start').classList.remove('empty'); }
   const { start } = state, searches = start === 'gps' && !position;
   const { tour, wayOut } = planLegs(start, assignViewpoints(start, plan.stops, plan.times)), present = plan.stops.length - tour.missing.length - (plan.toExit ? 1 : 0);
   planOptions.show();
@@ -167,7 +169,7 @@ function rerender(fitAll = true) {
   $<HTMLButtonElement>('swap').disabled = start === 'gps' || (!start && !target);
 
   const m = $('notice');
-  m.hidden = !(start === 'gps' || asked) || !gpsMessage || gpsMessage === dismissed;
+  m.hidden = !(start === 'gps' || asked || (away && target)) || !gpsMessage || gpsMessage === dismissed;
   if (m.firstElementChild!.textContent !== gpsMessage) m.firstElementChild!.textContent = gpsMessage;
 
   const box = $('result');
@@ -369,7 +371,10 @@ function startGps() {
   gpsMessage = t('Standort wird gesucht …');
   gpsTimer = navigator.geolocation.watchPosition((g) => {
     const fresh: Position = { point: [g.coords.longitude, g.coords.latitude], accuracy: g.coords.accuracy };
-    const verdict = assess(fresh, mapData.boundary, GPS_MAX_ERROR_M);
+    let verdict = assess(fresh, mapData.boundary, GPS_MAX_ERROR_M, AWAY_M);
+    const distance = distanceToZoo(fresh.point, mapData.boundary);
+    // Beside the zoo without a way in, such as behind the turnstile of the exit: no use as a start either.
+    if (verdict === 'good' && distance && !hasWayIn(fresh.point)) verdict = 'outside';
     exact = verdict === 'good';
     // Only the first usable position may change the view, not every further report.
     const previous = latest, first = exact && (!position || provisional);
@@ -377,15 +382,19 @@ function startGps() {
     mapView?.showPosition(latest && fresh);
     if (exact && me && lastPoint) turnWithWalking(lastPoint, fresh.point);
     if (exact) lastPoint = fresh.point;
-    if (verdict === 'good') { position = fresh; gpsMessage = ''; dismissed = ''; if (!state.start || provisional) { state.start = 'gps'; provisional = false; } if (first && state.start === 'gps') reorder(); }
-    else if (verdict === 'outside') { position = null; gpsMessage = t('Du bist gerade nicht im Zoo. Bitte wähle den Start von Hand.'); }
-    else {
+    if (verdict === 'good') { position = fresh; away = false; gpsMessage = ''; dismissed = ''; if (!state.start || provisional) { state.start = 'gps'; provisional = false; } if (first && state.start === 'gps') reorder(); }
+    else if (verdict === 'outside') position = null;
+    // Whoever prepares the visit at home wants to know the way from the entrance. A start chosen by hand stays.
+    const standIn = !position && (verdict === 'outside' || distance > AWAY_M) && (!state.start || state.start === 'gps');
+    if (standIn) { state.start = entrance; provisional = away = true; reorder(); }
+    if (verdict === 'outside') gpsMessage = t(away ? 'Du bist gerade nicht im Zoo. Die Route beginnt am Eingang.' : 'Du bist gerade nicht im Zoo.');
+    else if (verdict === 'inaccurate') {
       gpsMessage = t('Dein Standort ist nur auf {0} m genau.', Math.round(fresh.accuracy)) + ' ' +
-        (position ? t('Die Route beginnt am letzten genauen Standort.') : t('Warte kurz im Freien oder wähle den Start von Hand.'));
+        (position ? t('Die Route beginnt am letzten genauen Standort.') : away ? t('Bis dahin beginnt die Route am Eingang.') : t('Warte kurz im Freien oder wähle den Start von Hand.'));
     }
     if (verdict === 'outside') setFollow(false);
     const following = follow;
-    rerender(first && state.start === 'gps' && !following && !keepView);
+    rerender((standIn || (first && state.start === 'gps')) && !following && !keepView);
     if (exact) keepView = false;
     if (following && latest) mapView?.centreOn(latest, !previous);
   }, (f) => {
@@ -394,17 +403,19 @@ function startGps() {
       setFollow(false);
       stopGps();
       gpsMessage = t('Der Zugriff auf den Standort ist nicht erlaubt. Du kannst ihn in den Browser-Einstellungen freigeben oder den Start von Hand wählen.');
-    } else {
+    } else if (!away) {
       gpsMessage = position ? t('Kein neuer Standort. Die Route beginnt am letzten genauen Standort.') : t('Dein Standort lässt sich gerade nicht bestimmen. Bitte wähle den Start von Hand.');
     }
     rerender(false);
   }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
 }
 
+const hasWayIn = (p: Point) => { const s = snapPosition(p); return !!s && !!findRoute(graph, [s], snaps(entrance).map((k) => k.snap), options()); };
+
 function choose(side: Side, w: Choice) {
   showCard(null);
   if (side === 'start') {
-    provisional = false;
+    provisional = away = false;
     // The dot on the map stays even with a start chosen by hand.
     if (w !== 'gps') asked = false; else if (!position) startGps(); else dismissed = '';
     state.start = w;
@@ -423,10 +434,11 @@ let savedSnapshot = '', ready = false;
 function saveSnapshot() {
   // If the app keeps running overnight, it must not save yesterday's state as today's.
   if (!ready || isExpired()) return;
-  const { start, target } = state, byHand = start !== 'gps' ? start : null;
+  // Standing in for the position, the entrance is not a choice of one's own.
+  const start = away ? 'gps' : state.start, { target } = state, byHand = start !== 'gps' ? start : null;
   const something = target || byHand || groups.size || moved || follow || tourPlan() || tourBar(null);
   const snapshot: Snapshot | undefined = !something ? undefined : {
-    ...(start ? { start: start === 'gps' ? 'gps' : start.id } : {}), ...(byHand && (provisional || byHand.id === PIN) && byHand.points.length === 1 ? { startPoint: byHand.points[0].point } : {}), ...(provisional ? { provisional } : {}),
+    ...(start ? { start: start === 'gps' ? 'gps' : start.id } : {}), ...(byHand && (provisional || byHand.id === PIN) && byHand.points.length === 1 ? { startPoint: byHand.points[0].point } : {}), ...(provisional && !away ? { provisional } : {}),
     ...(target ? { target: target.id, ...(target.id === PIN ? { targetPoint: target.points[0].point } : {}) } : {}), ...(groups.size ? { groups: [...groups] } : {}), ...(follow ? { follow } : mapView && !me ? { view: mapView.view() } : {}),
   };
   const fresh = JSON.stringify(snapshot) ?? '';
@@ -588,6 +600,7 @@ $('pick-start').addEventListener('click', () => openSearch('start'));
 $('swap').addEventListener('click', () => {
   if (state.start === 'gps') return;
   [state.start, state.target] = [state.target, state.start];
+  provisional = away = false;
   rerender();
 });
 const checkbox = (id: string, on: boolean, act: (on: boolean) => void) => {
