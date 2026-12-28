@@ -14,7 +14,7 @@ const graph = await readJson('graph.json');
 const { animals } = await readJson('animals.json');
 const { facilities } = await readJson('facilities.json');
 const all = [...animals, ...facilities];
-const { entranceId, exit } = graph.meta;
+const { entranceId, exit, shopExit } = graph.meta;
 
 test('Edges: length > 0, matches the geometry, vertices exist, ids unique', () => {
   assert.equal(new Set(graph.edges.map((k) => k.id)).size, graph.edges.length);
@@ -82,6 +82,7 @@ test('Navigate in Gondwanaland: from the main entrance, between places and to th
   const indoor = all.filter(inHall).map((t) => [t.id, t.viewpoints.map((s) => placement([s.lon, s.lat]))]);
   assert.ok(indoor.length > 25);
   const [entry, exitSnap] = [entranceId, exit].map((k) => [placement(graph.vertices[k])]);
+  assert.ok(findRoute(graph, entry, [placement(shopExit)]), 'entrance → exit through the shop');
   for (const [id, l] of indoor) {
     assert.ok(findRoute(graph, entry, l), `entrance → ${id}`);
     assert.ok(findRoute(graph, l, exitSnap), `${id} → exit`);

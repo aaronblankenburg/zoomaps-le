@@ -94,7 +94,7 @@ export const TEXTS: Record<string, string> = {
 export const NAMES: Record<string, string> = {
   'Eingang und Ausgang': 'Entrance and exit', 'Gründer-Garten': 'Founders’ Garden', Asien: 'Asia', Pongoland: 'Pongoland', Afrika: 'Africa', Südamerika: 'South America', Gondwanaland: 'Gondwanaland',
   'Essen und Trinken': 'Food and drink', 'Toiletten (WC)': 'Toilets', Spielplätze: 'Playgrounds', Erlebnisse: 'Attractions', Service: 'Services',
-  Haupteingang: 'Main entrance', Ausgang: 'Exit', 'Nächste Toilette': 'Nearest toilet',
+  Haupteingang: 'Main entrance', Ausgang: 'Exit', 'Ausgang Zooshop': 'Zoo shop exit', 'Nächste Toilette': 'Nearest toilet',
   Krallenaffen: 'Marmosets and tamarins', Quallen: 'Jellyfish', 'Fische (Aquarium)': 'Fish (aquarium)', 'Krokodile/Reptilien (Terrarium)': 'Crocodiles/reptiles (terrarium)', Koala: 'Koala', Wellensittich: 'Budgerigar',
   Lippenbär: 'Sloth bear', Rhesusaffe: 'Rhesus macaque', Loris: 'Lorikeets', Schneeleopard: 'Snow leopard', 'Roter Panda': 'Red panda', Gänsegeier: 'Griffon vulture', Pfau: 'Peafowl',
   'Asiatischer Elefant': 'Asian elephant', Schuppentier: 'Pangolin', Anoa: 'Anoa', Pustelschwein: 'Warty pig', Wildpferd: 'Wild horse', Amurtiger: 'Amur tiger', Amurleopard: 'Amur leopard',

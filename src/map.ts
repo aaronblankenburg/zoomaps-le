@@ -1,7 +1,7 @@
 import { LngLatBounds, Map as MapView, type LngLat, Marker, setWorkerUrl, type GeoJSONSource, type StyleSpecification } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import type { Feature, FeatureCollection } from 'geojson';
-import { facilityMap, map as mapData, mapPosition, places } from './data.ts';
+import { facilityMap, GATES, map as mapData, mapPosition, places } from './data.ts';
 import { haversine, type Point } from './lib/geo.ts';
 import { circle, type Position } from './lib/position.ts';
 import { isEnglish, t } from './language.ts';
@@ -38,8 +38,8 @@ for (const { features } of [mapData.areas, mapData.points]) for (const { propert
   if (!images.has(p.image)) images.set(p.image, badge(id && iconOf(id), ZONES[p.zone].strong));
 }
 
-/** Main entrance and exit are always on the map. */
-const gates: FeatureCollection = { type: 'FeatureCollection', features: places.filter((o) => o.id === 'main-entrance' || o.id === 'exit').map((o) => {
+/** Main entrance and exits are always on the map. */
+const gates: FeatureCollection = { type: 'FeatureCollection', features: places.filter((o) => GATES.includes(o.id)).map((o) => {
   images.set(o.id, badge(iconOf(o.id), badgeColor(o.id, o.zone)));
   return { type: 'Feature', properties: { name: o.name, animals: [o.id], image: o.id }, geometry: { type: 'Point', coordinates: o.points[0].point } };
 }) };

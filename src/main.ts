@@ -2,7 +2,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
 import { WALKING_SPEED_KMH, GPS_MAX_OFFSET_M, GPS_MAX_ERROR_M, MAX_OFFSET_M } from './config.ts';
-import { graph, hall, map as mapData, NEAREST_WC, places, wheelchairWc, asOf, type Place } from './data.ts';
+import { GATES, graph, hall, map as mapData, NEAREST_WC, places, wheelchairWc, asOf, type Place } from './data.ts';
 import { haversine, inRing, type Point } from './lib/geo.ts';
 import { snapToEdge, usable, findRoute, walkMinutes, pathsFrom, type Offset, type Snap, type Route } from './lib/route.ts';
 import { chooseViewpoints, type Distances } from './lib/tour.ts';
@@ -281,7 +281,7 @@ function fillCard(o: Place) {
   const set = (id: string, text: string) => { if ($(id).textContent !== text) $(id).textContent = text; };
   if ($('card-image').dataset.id !== o.id) { $('card-image').dataset.id = o.id; $('card-image').replaceChildren(badge(o)); }
   set('card-name', o.name);
-  set('card-text', !near ? t('Hier ist kein Weg in der Nähe.') : [r ? t('{0} Min. ab {1}', walkMinutes(r.metres, WALKING_SPEED_KMH), from!) : '', o.id === PIN || o.id === 'main-entrance' || o.id === 'exit' ? '' : t(o.zone)].filter(Boolean).join(' · '));
+  set('card-text', !near ? t('Hier ist kein Weg in der Nähe.') : [r ? t('{0} Min. ab {1}', walkMinutes(r.metres, WALKING_SPEED_KMH), from!) : '', o.id === PIN || GATES.includes(o.id) ? '' : t(o.zone)].filter(Boolean).join(' · '));
   set('card-sessions', sessionsAt(o));
   $<HTMLButtonElement>('card-route').disabled = !near;
   $('card-start').hidden = o.id !== PIN || !near;

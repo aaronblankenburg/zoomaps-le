@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds data/graph.json from raw OSM data and data/corrections.geojson (offline).
 import { readFile, writeFile } from 'node:fs/promises';
-import { EXIT, ENTRANCE, GONDWANALAND, buildGraph } from './lib/graph.mjs';
+import { EXIT, SHOP_EXIT, ENTRANCE, GONDWANALAND, buildGraph } from './lib/graph.mjs';
 import { loadOsm, point } from './lib/osm.mjs';
 import { loadPaths } from './lib/paths.mjs';
 
@@ -19,7 +19,7 @@ const graph = buildGraph(paths, {
 });
 
 const rows = (o) => o.map((x) => ' ' + JSON.stringify(x)).join(',\n');
-const head = { source: '© OpenStreetMap-Mitwirkende, ODbL 1.0', osm_as_of: osm.asOf, entranceId: String(ENTRANCE), exit: String(EXIT) };
+const head = { source: '© OpenStreetMap-Mitwirkende, ODbL 1.0', osm_as_of: osm.asOf, entranceId: String(ENTRANCE), exit: String(EXIT), shopExit: point(osm, osm.node.get(SHOP_EXIT).id) };
 const vertices = Object.entries(graph.vertices).map(([id, p]) => ` ${JSON.stringify(id)}:${JSON.stringify(p)}`).join(',\n');
 await writeFile(new URL('../data/graph.json', import.meta.url),
   `{"meta":${JSON.stringify(head)},\n"vertices":{\n${vertices}\n},\n"plazas":[\n${rows(graph.plazas)}\n],\n"edges":[\n${rows(graph.edges)}\n]}\n`);

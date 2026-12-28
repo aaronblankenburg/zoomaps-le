@@ -27,3 +27,4 @@ const FILE_NAMES: Record<string, string> = {
   weissnackenkranich: 'white-naped-crane',
 };
 export const IMAGES: Record<string, string> = Object.fromEntries(Object.entries(FILE_NAMES).map(([id, name]) => [id, files[`./animal-images/${name}.svg`]]));
+IMAGES['shop-exit'] = IMAGES.exit;

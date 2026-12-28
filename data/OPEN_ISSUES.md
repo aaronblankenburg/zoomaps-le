@@ -82,6 +82,7 @@ Strauß, Nasenbär, Großer Mara, Waldrapp, Schopfhirsch, Skudde, Honigbienen. N
 - `oneway=yes` auf Fußwegen gilt im Graphen als Pflicht. Stimmt das?
 - Loriversum: Eingang laut OSM 20 m vom nächsten Weg entfernt, vermutlich fehlt ein Wegstück
 - Querverbindungen über Plätze sind berechnet, nicht aufgenommen
+- Ausgang durch den Zooshop am Hauptausgang (node/3097882938): Öffnungszeiten des Ladens unbekannt. Touren enden deshalb weiter am Drehkreuz
 
 ## Gebäudehöhen in 3D
 

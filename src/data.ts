@@ -27,7 +27,7 @@ interface Entry { id: string; name: string; hint: string; viewpoints: Spot[] }
 interface Animal extends Entry { zone: string; status: string }
 interface Facility extends Entry { kind: string; places: Spot[] }
 
-const { meta, ...network } = graphJson as unknown as Graph & { meta: { entranceId: string; exit: string; osm_as_of: string } };
+const { meta, ...network } = graphJson as unknown as Graph & { meta: { entranceId: string; exit: string; shopExit: Point; osm_as_of: string } };
 export const graph: Graph = network;
 export const asOf = meta.osm_as_of.slice(0, 10).split('-').reverse().join('.');
 export const map = mapJson as unknown as {
@@ -38,8 +38,8 @@ export const map = mapJson as unknown as {
 export const hall = (map.areas.features.find((f) => f.properties?.animals?.includes('gondwanaland'))!.geometry as Polygon).coordinates[0] as Point[];
 
 const animals = animalsJson.animals as Animal[];
-const gate = (id: string, name: string, vertices: string): Place =>
-  ({ id, name: t(name), zone: 'Eingang und Ausgang', hint: '', points: [{ point: graph.vertices[vertices], verified: true }] });
+const gate = (id: string, name: string, point: Point): Place =>
+  ({ id, name: t(name), zone: 'Eingang und Ausgang', hint: '', points: [{ point, verified: true }] });
 
 const facilities = facilitiesJson.facilities as Facility[];
 export const facilityMap: FeatureCollection = {
@@ -54,12 +54,16 @@ const details = (e: Entry) => ({
   approximate: e.hint.includes('nur ungefähr'), wheelchair: e.hint.includes('Rollstuhlgerecht'),
 });
 const pointsOf = (t: Entry) => t.viewpoints.map((s) => ({ point: [s.lon, s.lat] as Point, verified: s.verified }));
+/** Ids of the entrance and the exits. */
+export const GATES = ['main-entrance', 'exit', 'shop-exit'];
 /** As a target this is all toilets at once: the route ends at the nearest. */
 export const NEAREST_WC = 'nearest-toilet';
 
 export const places: Place[] = [
-  gate('main-entrance', 'Haupteingang', meta.entranceId),
-  gate('exit', 'Ausgang', meta.exit),
+  gate('main-entrance', 'Haupteingang', graph.vertices[meta.entranceId]),
+  gate('exit', 'Ausgang', graph.vertices[meta.exit]),
+  // A place of its own: tours end at the turnstile, because the opening hours of the shop are not known.
+  gate('shop-exit', 'Ausgang Zooshop', meta.shopExit),
   ...animals.map((e) => ({ ...details(e), zone: e.zone })),
   { id: NEAREST_WC, name: t('Nächste Toilette'), kind: 'wc', zone: KINDS.wc.zone, hint: '', icon: KINDS.wc.icon, points: facilities.filter((e) => e.kind === 'wc').flatMap(pointsOf) },
   ...facilities.map((e) => ({ ...details(e), kind: e.kind, zone: KINDS[e.kind].zone, icon: KINDS[e.kind].icon })),

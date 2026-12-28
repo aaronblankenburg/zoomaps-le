@@ -3,6 +3,7 @@ import { onPlaza, hasLineOfSight } from '../../src/lib/plaza.ts';
 
 export const ENTRANCE = 2419480991; // entrance=main at the main entrance
 export const EXIT = 3983731742; // turnstile exit=yes
+export const SHOP_EXIT = 3097882938; // door of the zoo shop, entrance=exit
 export const GONDWANALAND = 760560327;
 
 const CORRECTION_TOLERANCE_M = 2;

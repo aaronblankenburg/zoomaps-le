@@ -15,7 +15,7 @@ export const ZONES: Record<string, { light: string; strong: string }> = {
 };
 
 /** Border of a badge: green for the way in, red for the way out, otherwise the colour of the zone. */
-export const badgeColor = (id: string, zone: string) => ({ 'main-entrance': '#00572d', exit: '#b3261e' })[id] ?? ZONES[zone].strong;
+export const badgeColor = (id: string, zone: string) => ({ 'main-entrance': '#00572d', exit: '#b3261e', 'shop-exit': '#b3261e' })[id] ?? ZONES[zone].strong;
 
 /** Kinds in data/facilities.json: zone in the list and toggle, icon on the map. */
 export const KINDS: Record<string, { zone: string; icon: string }> = {
