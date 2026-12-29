@@ -34,6 +34,7 @@ export const TEXTS: Record<string, string> = {
     'According to the zoo, most paths are wide and height differences have ramps. There are lifts in the elephant temple and in Gondwanaland, and the boat ride is wheelchair accessible. The zoo lends wheelchairs free of charge against a deposit, booked in advance on',
   '0341 5933-385': '+49 341 5933-385', 'Barrierefreiheit im Zoo': 'Accessibility at the zoo (German)',
   'Über ZooMaps LE': 'About ZooMaps LE', 'Inoffizielles Projekt, nicht mit der Zoo Leipzig GmbH verbunden.': 'Unofficial project, not affiliated with Zoo Leipzig GmbH.',
+  'Code und Steckbriefe sind mit Unterstützung von KI (Claude von Anthropic) entstanden.': 'Code and animal profiles were created with the help of AI (Claude by Anthropic).',
   'Die Wege stammen aus OpenStreetMap, Stand': 'Paths come from OpenStreetMap, as of',
   '. Sperrungen und Umbauten vor Ort können abweichen. Es gilt die Beschilderung im Zoo.': '. Closures and building work may differ on site. Always follow the signs in the zoo.',
   'Dein Standort bleibt im Browser und wird weder gespeichert noch gesendet. Es gibt kein Tracking und keine Cookies. Merkliste und Einstellungen bleiben auf diesem Gerät.':

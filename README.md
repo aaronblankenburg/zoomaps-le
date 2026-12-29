@@ -2,6 +2,8 @@
 
 Fußgänger-Navigation für den Zoo Leipzig. Inoffizielles Projekt, nicht mit der Zoo Leipzig GmbH verbunden.
 
+Code und Steckbriefe sind mit Unterstützung von KI (Claude von Anthropic) entstanden.
+
 ```sh
 npm install
 npm run dev      # Entwicklung, mit „Orte bearbeiten“ auf der Karte
