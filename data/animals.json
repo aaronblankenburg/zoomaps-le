@@ -43,6 +43,11 @@
   "zone": "Gründer-Garten",
   "status": "active",
   "hint": "",
+  "places": [
+   {"lat":51.348999,"lon":12.369305,"verified":false},
+   {"lat":51.3489,"lon":12.369632,"verified":false,"hand":true},
+   {"lat":51.348956,"lon":12.369154,"verified":false}
+  ],
   "viewpoints": [
    {"lat":51.348949,"lon":12.369794,"verified":false}
   ]
@@ -113,9 +118,8 @@
   "status": "winter",
   "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
   "viewpoints": [
-   {"lat":51.350111,"lon":12.368571,"verified":false},
-   {"lat":51.350388,"lon":12.3679,"verified":false},
-   {"lat":51.350496,"lon":12.368322,"verified":false}
+   {"lat":51.350126,"lon":12.368587,"verified":false,"hand":true},
+   {"lat":51.3505,"lon":12.368084,"verified":false,"hand":true}
   ]
  },
  {
@@ -147,8 +151,9 @@
   "status": "active",
   "hint": "",
   "viewpoints": [
-   {"lat":51.350967,"lon":12.369618,"verified":false},
-   {"lat":51.351248,"lon":12.36961,"verified":false}
+   {"lat":51.35098,"lon":12.36967,"verified":false,"hand":true},
+   {"lat":51.351248,"lon":12.36961,"verified":false},
+   {"lat":51.35103,"lon":12.369486,"verified":false,"hand":true}
   ]
  },
  {
@@ -205,7 +210,7 @@
   "status": "rebuilding",
   "hint": "Anlage wird laut Zooplan noch umgestaltet.",
   "viewpoints": [
-   {"lat":51.351749,"lon":12.368174,"verified":false}
+   {"lat":51.351813,"lon":12.367974,"verified":false,"hand":true}
   ]
  },
  {
@@ -240,7 +245,8 @@
   "status": "active",
   "hint": "",
   "viewpoints": [
-   {"lat":51.352215,"lon":12.367361,"verified":false}
+   {"lat":51.352155,"lon":12.367345,"verified":false,"hand":true},
+   {"lat":51.352258,"lon":12.367272,"verified":false,"hand":true}
   ]
  },
  {
@@ -347,8 +353,8 @@
   "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
   "viewpoints": [
    {"lat":51.352872,"lon":12.364034,"verified":false},
-   {"lat":51.353308,"lon":12.363701,"verified":false},
-   {"lat":51.35317,"lon":12.363282,"verified":false}
+   {"lat":51.353281,"lon":12.363859,"verified":false,"hand":true},
+   {"lat":51.353308,"lon":12.363397,"verified":false,"hand":true}
   ]
  },
  {
@@ -520,7 +526,7 @@
   "status": "active",
   "hint": "",
   "viewpoints": [
-   {"lat":51.349771,"lon":12.367616,"verified":false}
+   {"lat":51.34975,"lon":12.367676,"verified":false,"hand":true}
   ]
  },
  {
@@ -530,8 +536,8 @@
   "status": "winter",
   "hint": "Im Winter eventuell nur eingeschränkt zu sehen.",
   "viewpoints": [
-   {"lat":51.349675,"lon":12.36808,"verified":false},
-   {"lat":51.349877,"lon":12.368383,"verified":false}
+   {"lat":51.349851,"lon":12.368181,"verified":false,"hand":true},
+   {"lat":51.349652,"lon":12.368265,"verified":false,"hand":true}
   ]
  },
  {
@@ -576,7 +582,7 @@
   ],
   "viewpoints": [
    {"lat":51.348824,"lon":12.367994,"verified":false},
-   {"lat":51.348544,"lon":12.367959,"verified":false}
+   {"lat":51.348486,"lon":12.367975,"verified":false,"hand":true}
   ]
  },
  {
@@ -590,7 +596,7 @@
   ],
   "viewpoints": [
    {"lat":51.348824,"lon":12.367994,"verified":false},
-   {"lat":51.348544,"lon":12.367959,"verified":false}
+   {"lat":51.348498,"lon":12.367972,"verified":false,"hand":true}
   ]
  },
  {
@@ -601,7 +607,7 @@
   "hint": "",
   "viewpoints": [
    {"lat":51.348265,"lon":12.368884,"verified":false},
-   {"lat":51.34817,"lon":12.368474,"verified":false}
+   {"lat":51.348225,"lon":12.368621,"verified":false,"hand":true}
   ]
  },
  {
@@ -612,7 +618,7 @@
   "hint": "",
   "viewpoints": [
    {"lat":51.348265,"lon":12.368884,"verified":false},
-   {"lat":51.34817,"lon":12.368474,"verified":false}
+   {"lat":51.348227,"lon":12.368627,"verified":false,"hand":true}
   ]
  },
  {
@@ -668,8 +674,11 @@
   "zone": "Südamerika",
   "status": "active",
   "hint": "",
+  "places": [
+   {"lat":51.347713,"lon":12.368822,"verified":false,"hand":true}
+  ],
   "viewpoints": [
-   {"lat":51.347839,"lon":12.368984,"verified":false},
+   {"lat":51.347789,"lon":12.368967,"verified":false,"hand":true},
    {"lat":51.34756,"lon":12.368952,"verified":false},
    {"lat":51.347705,"lon":12.368578,"verified":false}
   ]
@@ -681,8 +690,7 @@
   "status": "active",
   "hint": "",
   "viewpoints": [
-   {"lat":51.348183,"lon":12.369692,"verified":false},
-   {"lat":51.348274,"lon":12.370116,"verified":false}
+   {"lat":51.348237,"lon":12.369922,"verified":false,"hand":true}
   ]
  },
  {
