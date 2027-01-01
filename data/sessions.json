@@ -1,6 +1,6 @@
 {
 "source": "https://www.zoo-leipzig.de/zoobesuch-planen/fuetterungen-kommentierungen/",
-"asOf": "2026-12-26",
+"asOf": "2027-01-01",
 "sessions": [
  { "time": "10:00", "name": "Pinguine", "kind": ["K"], "target": "humboldtpinguin", "where": "Pinguinküste" },
  { "time": "10:15", "name": "Elefantenbaden", "kind": ["K"], "target": "asiatischer-elefant", "where": "Elefantentempel, Unterwassereinblick" },

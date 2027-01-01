@@ -1,0 +1,10 @@
+{
+"source": "https://www.zoo-leipzig.de/aktuelles/aktuelle-hinweise/",
+"asOf": "2027-01-01",
+"notices": [
+ { "text": "Feuerland schließt laut Zoo zurzeit schon um 16:30 Uhr (Stand 1. Januar 2027).",
+   "places": ["humboldtpinguin", "kalifornischer-seeloewe", "seevoegel-pelikan-feuerland", "pudu", "truthahngeier", "unterwassertunnel", "felsentribuene", "expeditionswrack"] },
+ { "text": "Vom 8. bis 25. Januar fahren laut Zoo keine Boote.", "until": "2027-01-25",
+   "places": ["bootsfahrt-durch-die-erdgeschichte"] }
+]
+}

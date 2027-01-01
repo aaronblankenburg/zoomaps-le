@@ -17,7 +17,7 @@ import { zooMinutes } from './lib/sessions.ts';
 import type { MapHandle, Sign } from './map.ts';
 import { IMAGES } from './images.ts';
 import { ZONES, ICONS, badgeColor } from './zones.ts';
-import { badge, isWanted, toggleWanted, begin, refreshList, startLists, sessionStatus, sessionsAt, durationText, options as planOptions, reorder, planText, tourBar, tourPlan, tourRemaining, tourSigns, tourTime, tourTimes, showDirections } from './lists.ts';
+import { badge, isWanted, toggleWanted, begin, refreshList, startLists, sessionStatus, sessionsAt, noticesAt, durationText, options as planOptions, reorder, planText, tourBar, tourPlan, tourRemaining, tourSigns, tourTime, tourTimes, showDirections } from './lists.ts';
 import { startOffline } from './offline.ts';
 import { startSheet } from './sheet.ts';
 import { isEnglish, t, translatePage } from './language.ts';
@@ -141,6 +141,7 @@ function showPlan(plan: NonNullable<ReturnType<typeof tourPlan>>, fitAll: boolea
       plan.toExit ? t('Nur Gehzeit, bis zum Ausgang') : t('Nur Gehzeit, dazu {0} Min. zum Ausgang', exitMin), tour.stairways ? t('Treppen') : '',
     ].filter(Boolean).join(' · ')));
     if (tour.missing.length) content.push(paragraph('warning', t('Kein Weg bekannt zu: {0}.', tour.missing.map((o) => o.name).join(', '))));
+    content.push(...noticesAt(plan.stops).map((x) => paragraph('hint', x)));
     plan.compute(tour.legs.map((m) => m / (WALKING_SPEED_KMH * 1000 / 60)));
     if (present && planOptions.withSessions()) content.push(...planText(exitMin).map((x) => paragraph(x.warns ? 'warning' : 'hint', x.text)));
     else if (present) { const z = tourTime(min + exitMin, present); content.push(paragraph(z.warns ? 'warning' : 'hint', z.text)); }
@@ -204,7 +205,7 @@ function rerender(fitAll = true) {
     }
     const hints = [
       tooLate ? t('Der ganze Rest der Tour ist bis {0} Uhr nicht mehr zu schaffen.', tooLate) : '',
-      sessionsAt(target!), route.stairways ? t('Route führt über Treppen.') : '',
+      ...noticesAt([target!]), sessionsAt(target!), route.stairways ? t('Route führt über Treppen.') : '',
       state.stepFree && route.rough >= 5 ? t('Davon etwa {0} m auf unebenem Belag.', Math.round(route.rough)) : '',
       state.stepFree && route.unknown >= 10 ? t('Auf {0} m ist der Belag nicht bekannt.', Math.round(route.unknown)) : '',
       state.stepFree ? t('Steigungen sind nicht erfasst.') : '',
@@ -284,7 +285,7 @@ function fillCard(o: Place) {
   if ($('card-image').dataset.id !== o.id) { $('card-image').dataset.id = o.id; $('card-image').replaceChildren(badge(o)); }
   set('card-name', o.name);
   set('card-text', !near ? t('Hier ist kein Weg in der Nähe.') : [r ? t('{0} Min. ab {1}', walkMinutes(r.metres, WALKING_SPEED_KMH), from!) : '', o.id === PIN || GATES.includes(o.id) ? '' : t(o.zone)].filter(Boolean).join(' · '));
-  set('card-sessions', sessionsAt(o));
+  set('card-sessions', [...noticesAt([o]), sessionsAt(o)].filter(Boolean).join(' '));
   $<HTMLButtonElement>('card-route').disabled = !near;
   $('card-start').hidden = o.id !== PIN || !near;
   $('card-info').hidden = !hasInfo(o);

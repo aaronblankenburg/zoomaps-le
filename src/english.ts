@@ -34,7 +34,9 @@ export const TEXTS: Record<string, string> = {
     'According to the zoo, most paths are wide and height differences have ramps. There are lifts in the elephant temple and in Gondwanaland, and the boat ride is wheelchair accessible. The zoo lends wheelchairs free of charge against a deposit, booked in advance on',
   '0341 5933-385': '+49 341 5933-385', 'Barrierefreiheit im Zoo': 'Accessibility at the zoo (German)',
   'Über ZooMaps LE': 'About ZooMaps LE', 'Inoffizielles Projekt, nicht mit der Zoo Leipzig GmbH verbunden.': 'Unofficial project, not affiliated with Zoo Leipzig GmbH.',
-  'Code und Steckbriefe sind mit Unterstützung von KI (Claude von Anthropic) entstanden.': 'Code and animal profiles were created with the help of AI (Claude by Anthropic).',
+  'Code, Steckbriefe und Tierbilder sind mit Unterstützung von KI (Claude von Anthropic) entstanden.': 'Code, animal profiles and animal images were created with the help of AI (Claude by Anthropic).',
+  'Feuerland schließt laut Zoo zurzeit schon um 16:30 Uhr (Stand 1. Januar 2027).': 'According to the zoo, Feuerland currently closes at 4:30 pm already (as of 1 January 2027).',
+  'Vom 8. bis 25. Januar fahren laut Zoo keine Boote.': 'According to the zoo, there are no boat rides from 8 to 25 January.',
   'Die Wege stammen aus OpenStreetMap, Stand': 'Paths come from OpenStreetMap, as of',
   '. Sperrungen und Umbauten vor Ort können abweichen. Es gilt die Beschilderung im Zoo.': '. Closures and building work may differ on site. Always follow the signs in the zoo.',
   'Dein Standort bleibt im Browser und wird weder gespeichert noch gesendet. Es gibt kein Tracking und keine Cookies. Merkliste und Einstellungen bleiben auf diesem Gerät.':

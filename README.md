@@ -2,7 +2,7 @@
 
 Fußgänger-Navigation für den Zoo Leipzig. Inoffizielles Projekt, nicht mit der Zoo Leipzig GmbH verbunden.
 
-Code und Steckbriefe sind mit Unterstützung von KI (Claude von Anthropic) entstanden.
+Code, Steckbriefe und Tierbilder sind mit Unterstützung von KI (Claude von Anthropic) entstanden.
 
 ```sh
 npm install
@@ -73,6 +73,8 @@ Verschobene Punkte tragen `hand: true`. `npm run viewpoints -- --recompute` rech
 
 **Steckbriefe** (`src/encyclopedia.ts`, `data/species.json`): Tiere mit eigenem Platz auf der Karte. Texte selbst geschrieben, Quellen stehen je Art dabei.
 
+**Hinweise des Zoos** (`data/notices.json`): befristete Meldungen wie Wartungen, von Hand eingetragen. Sie stehen beim Ort, bei der Route und in der Tourvorschau, bis zum Tag in `until`.
+
 **Zustand:** Start, Ziel, Tour, eingeblendete Orte und Kartenausschnitt gelten für einen Tag (`src/lib/storage.ts`, `src/lib/day.ts`), nach Zooschluss Geplantes für den nächsten. Der Standort selbst wird nie gespeichert.
 
 **Bedienung** wie bei gängigen Karten-Apps: Ein Tipp auf ein Tier oder einen Ort öffnet unten dessen Karte, erst „Route“ macht es zum Ziel. Die untere Leiste lässt sich in drei Stufen ziehen (`src/sheet.ts`). Zwei Finger drehen und kippen die Karte, der Kompass-Knopf richtet sie wieder nach Norden. Langes Drücken (Maus: rechte Taste) setzt einen Punkt als Ziel oder Start. Die Filterreihe oben blendet sich beim Verschieben aus. Der Standort-Knopf folgt beim ersten Tipp dem Standort, beim zweiten öffnet er die Ich-Perspektive.
@@ -115,7 +117,7 @@ Impressum und Datenschutzerklärung stehen in `public/imprint.html` und `public/
 - Code: MIT (`LICENSE`)
 - Alles unter `data/` sowie die daraus eingebetteten Daten in `preview/index.html` und in der gebauten App: ODbL 1.0 (`data/LICENSE`), © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright)
 - MapLibre GL JS: BSD-3-Clause, der Lizenztext liegt der gebauten App bei
-- Tierbilder in `src/animal-images/`: eigene Zeichnungen, MIT. Die Körperform von `pangolin.svg` orientiert sich an einer Silhouette von Steven Traver, [PhyloPic](https://www.phylopic.org/images/f628f6fe-6e2d-4173-a20f-265dc7d2d04f), CC0
+- Tierbilder in `src/animal-images/`: für dieses Projekt mit KI gezeichnet, MIT. Die Körperform von `pangolin.svg` orientiert sich an einer Silhouette von Steven Traver, [PhyloPic](https://www.phylopic.org/images/f628f6fe-6e2d-4173-a20f-265dc7d2d04f), CC0
 - Schrift Chelsea Market: SIL Open Font License, liegt ebenfalls bei
 
 Die Farben je Themenwelt und die Bildzeichen (Emojis des Geräts) stehen in `src/zones.ts`. Die Gestaltung lehnt sich an die Stimmung des Zooplans an, übernimmt aber keine seiner Grafiken, Icons oder Logos.

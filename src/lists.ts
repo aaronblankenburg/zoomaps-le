@@ -9,6 +9,8 @@ import { planTour, type Stop, type Distances } from './lib/tour.ts';
 import { schedule, STOP_MIN, SESSION_MIN, type Leg } from './lib/schedule.ts';
 import { timeStatus, type OpeningHours } from './lib/opening-hours.ts';
 import openingHoursJson from '../data/opening-hours.json';
+import noticesJson from '../data/notices.json';
+import { noticesFor } from './lib/notices.ts';
 import { describe } from './lib/directions.ts';
 import type { Sign } from './map.ts';
 import { IMAGES } from './images.ts';
@@ -139,6 +141,8 @@ export function sessionStatus(): { top: string; below: string; signs: Sign[] } {
   return { top: texts[0], below: texts[1], signs: [...signs.values()] };
 }
 /** What still takes place today at the chosen target. */
+/** What the zoo currently announces for these places. */
+export const noticesAt = (l: Place[]) => noticesFor(noticesJson.notices, l.map((o) => o.id), now()).map((x) => t(x));
 export function sessionsAt(o: Place): string {
   const l = sessions.filter((x) => x.target === o.id && inMin(x) > 0);
   return l.length ? t('Heute hier: {0}.', l.map((x) => `${x.time} ${kindText(x)}`).join(', ')) : '';

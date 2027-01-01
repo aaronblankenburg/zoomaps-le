@@ -1,6 +1,6 @@
 {
 "source": "https://www.zoo-leipzig.de/zoobesuch-planen/oeffnungszeiten/",
-"asOf": "2026-12-27",
+"asOf": "2027-01-01",
 "exceptions": [
  { "from": "12-24", "until": "12-24", "open": "09:00", "closed": "15:00" },
  { "from": "12-31", "until": "12-31", "open": "09:00", "closed": "15:00" }
